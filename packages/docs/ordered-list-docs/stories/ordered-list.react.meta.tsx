@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react-vite';
-import { OrderedList } from '@nl-design-system-candidate/ordered-list-react/css';
+import { OrderedList, OrderedListItem } from '@nl-design-system-candidate/ordered-list-react/css';
 
 const PROPS = 'Props';
 const API = 'API';
@@ -32,6 +32,7 @@ const meta = {
     // TODO: Ontwikkelfase: aanvullen adhv acceptance-criteria
   },
   component: OrderedList,
+  subcomponents: { OrderedListItem },
 } satisfies Meta<typeof OrderedList>;
 
 export default meta;
