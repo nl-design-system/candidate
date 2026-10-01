@@ -12,3 +12,8 @@
   --nl-form-field-description-color: currentColor;
   --nl-form-field-description-disabled-color: currentColor;
 }
+
+[data-forced-colors="active"] .nl-ordered-list {
+  --nl-ordered-list-color: currentColor;
+  --nl-ordered-list-marker-color: currentColor;
+}
