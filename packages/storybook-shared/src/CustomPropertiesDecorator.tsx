@@ -10,7 +10,7 @@ import type { CSSProperties } from 'react';
  * decorators: [createCustomPropertiesDecorator({ '--nl-ordered-list-color': '10px' })]
  */
 export const createCustomPropertiesDecorator =
-  (properties: CSSProperties): Decorator =>
+  (properties: CSSProperties | Record<`--${string}`, string>): Decorator =>
   (Story) => (
     <div style={properties as CSSProperties}>
       <Story />
