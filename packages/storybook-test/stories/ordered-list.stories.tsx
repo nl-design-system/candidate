@@ -21,14 +21,10 @@ import { WCAG22_AA_LEVEL } from '@nl-design-system-candidate/storybook-shared/sr
 // import { } from '@nl-design-system-candidate/storybook-shared/src/WcagTests'; // Vul aan door toegankelijkheidsexpert
 
 const meta = {
-  argTypes: {
-    // Vul aan door developer
-  },
   component: OrderedList,
+  subcomponents: { OrderedListItem },
   decorators: ExampleBodyTextDecorator,
   parameters: {
-    // TODO: When component is implemented, enable Chromatic
-    chromatic: { disableSnapshot: true },
     docs: {
       components: {
         DocsStory: CustomDocsStory,
@@ -36,22 +32,25 @@ const meta = {
       description: {
         component: componentMarkdown,
       },
-      externalLinks: [
-        {
-          name: 'Open op NL Design System',
-          url: 'https://nldesignsystem.nl/ordered-list',
-        },
-        {
-          name: 'Open op GitHub',
-          url: packageJSON.homepage,
-        },
-      ],
-      notTested: [
-        // TODO: Configure `notTested` with WCAG SC's that must explicitly be marked as "tested" for each story
-        ...WCAG22_AA_LEVEL,
-      ],
-      pass: [],
+      source: {
+        type: 'dynamic',
+      },
     },
+    externalLinks: [
+      {
+        name: 'Open op NL Design System',
+        url: 'https://nldesignsystem.nl/ordered-list',
+      },
+      {
+        name: 'Open op GitHub',
+        url: packageJSON.homepage,
+      },
+    ],
+    notTested: [
+      // TODO: Configure `notTested` with WCAG SC's that must explicitly be marked as "tested" for each story
+      ...WCAG22_AA_LEVEL,
+    ],
+    pass: [],
   },
   title: 'Componenten/Ordered List',
 } satisfies Meta<typeof OrderedList>;
@@ -103,7 +102,7 @@ export const OrderedListNestedOrderedList: Story = {
     <OrderedList {...args}>
       <OrderedListItem>
         Verzamel de benodigde documenten
-        <OrderedList role="list">
+        <OrderedList>
           <OrderedListItem>Geldig identiteitsbewijs</OrderedListItem>
           <OrderedListItem>Bewijs van inschrijving</OrderedListItem>
         </OrderedList>
@@ -181,10 +180,10 @@ export const OrderedListThreeLevelsNesting: Story = {
     <OrderedList {...args}>
       <OrderedListItem>
         Fase 1: Voorbereiding
-        <OrderedList role="list">
+        <OrderedList>
           <OrderedListItem>
             Verzamel documenten
-            <OrderedList role="list">
+            <OrderedList>
               <OrderedListItem>Identiteitsbewijs</OrderedListItem>
               <OrderedListItem>Bewijs van inschrijving</OrderedListItem>
             </OrderedList>
@@ -902,19 +901,19 @@ export const OrderedListHorizontalScrollMobile: Story = {
     <OrderedList {...args}>
       <OrderedListItem>
         Hoofdstuk Aanvraag van een reisdocument
-        <OrderedList role="list">
+        <OrderedList>
           <OrderedListItem>
             Afdeling Benodigde documenten
-            <OrderedList role="list">
+            <OrderedList>
               <OrderedListItem>
                 Paragraaf Identiteit van de aanvrager
-                <OrderedList role="list">
+                <OrderedList>
                   <OrderedListItem>
                     Artikel Geldig identiteitsbewijs
-                    <OrderedList role="list">
+                    <OrderedList>
                       <OrderedListItem>
                         Lid Het identiteitsbewijs is niet ouder dan 10 jaar
-                        <OrderedList role="list">
+                        <OrderedList>
                           <OrderedListItem>Onderdeel Paspoort of identiteitskaart</OrderedListItem>
                           <OrderedListItem>Onderdeel Rijbewijs</OrderedListItem>
                         </OrderedList>
