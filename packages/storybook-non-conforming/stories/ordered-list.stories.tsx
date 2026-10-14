@@ -1,18 +1,22 @@
-import { merge } from 'lodash-es';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import componentMarkdown from '../../docs/ordered-list-docs/docs/component.md?raw';
 import { IconNumber1, IconNumber2, IconNumber3, IconPointFilled } from '@tabler/icons-react';
 import '../../components-css/icon-css/src/icon.scss';
 import '../../components-css/ordered-list-css/src/ordered-list.scss';
+import '../../components-css/ordered-list-css/src/test.scss';
 import packageJSON from '../../components-react/ordered-list-react/package.json';
-import { OrderedList, type OrderedListProps } from '../../components-react/ordered-list-react/src/ordered-list';
-import reactMeta from '../../docs/ordered-list-docs/stories/ordered-list.react.meta';
 import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 import {
   WCAG22_111_NON_TEXT_CONTENT,
   WCAG22_131_INFO_AND_RELATIONSHIPS,
   WCAG22_243_FOCUS_ORDER,
 } from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
+import {
+  OrderedList,
+  OrderedListItem,
+  type OrderedListProps,
+} from '../../components-react/ordered-list-react/src/ordered-list';
+import { Icon } from '../../components-react/icon-react/src/icon';
 
 const meta = {
   argTypes: {
@@ -266,7 +270,6 @@ Het probleem ontstaat omdat de emoji als marker is gebruikt zonder toegankelijke
 // Original: Ordered List met custom marker (Unicode emoji) via CSS `content`
 export const OrderedListEmojiAltInCssContent: Story = {
   name: 'Fout: Ordered List met Unicode emoji Custom Marker via CSS-eigenschap content',
-  decorators: [OrderedListExampleMarkersDecorator],
   render: (args) => (
     <OrderedList {...args} className="nl-ordered-list--example-emoji-marker">
       <OrderedListItem>Verzamel documenten.</OrderedListItem>
@@ -298,7 +301,6 @@ Het probleem ontstaat omdat de marker via de CSS-eigenschap \`content\` is toege
 // Original: Ordered List met custom marker via `list-style-image` gecombineerd met `::marker`
 export const OrderedListListStyleImage: Story = {
   name: 'Fout: Ordered List met Custom Marker via CSS-eigenschap list-style-image en pseudo-element marker',
-  decorators: [OrderedListExampleMarkersDecorator],
   render: (args) => (
     <OrderedList {...args} className="nl-ordered-list--example-image-marker">
       <OrderedListItem>Verzamel documenten.</OrderedListItem>
@@ -328,7 +330,6 @@ Het probleem ontstaat omdat de marker via de CSS-eigenschap \`list-style-image\`
 // Original: Ordered List met custom markers via `counter-reset` / `counter-increment` in CSS `content`
 export const OrderedListCounterContent: Story = {
   name: 'Fout: Ordered List met Custom Marker via CSS-eigenschappen counter-reset en counter-increment in CSS-eigenschap content',
-  decorators: [OrderedListExampleMarkersDecorator],
   render: (args) => (
     <OrderedList {...args} className="nl-ordered-list--example-counter-marker">
       <OrderedListItem>Verzamel documenten.</OrderedListItem>
