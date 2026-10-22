@@ -6,6 +6,7 @@ const API = 'API';
 
 const meta = {
   argTypes: {
+    // @ts-expect-error: The restProps are indeed not part of the accepted props, but included here for documentation purpose
     restProps: {
       name: '{...restProps}',
       control: false,
@@ -22,13 +23,12 @@ const meta = {
     // TODO: Ontwikkelfase: moet de children verstopt? Doe dan `children: { table: { disable: true } }`
     children: {
       control: false,
-      description: 'De content van de component.',
+      description: 'De inhoud van de lijst, doorgaans één of meer `OrderedListItem` componenten.',
       table: {
         category: API,
         type: { summary: 'ReactNode' },
       },
     },
-    // TODO: Ontwikkelfase: aanvullen adhv acceptance-criteria
   },
   component: OrderedList,
   subcomponents: { OrderedListItem },
