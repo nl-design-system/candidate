@@ -22,3 +22,12 @@
   --nl-unordered-list-color: currentColor;
   --nl-unordered-list-marker-color: currentColor;
 }
+
+[data-forced-colors="active"] .nl-text-input:where(:disabled, .nl-text-input--disabled) {
+  border-color: GrayText !important;
+  color: GrayText !important;
+}
+
+[data-forced-colors="active"] .nl-text-input {
+  border-width: var(--_nl-text-input-border-width) !important;
+}
