@@ -1,7 +1,8 @@
 import { DocsStory, useOf, type DocsStoryProps } from '@storybook/addon-docs/blocks';
-import { AcceptanceCriterium, createTestResult, StoryTestReport } from '../src/TestReport';
-import { TestResult } from '../src/TestResult';
-import { successCriteriaMap as wcagAcceptanceCriteria } from '../src/wcag22';
+import { AcceptanceCriterium, createTestResult, StoryFailReport, StoryTestReport } from './TestReport';
+import { TestResult } from './TestResult';
+import { successCriteriaMap as wcagAcceptanceCriteria } from './wcag22';
+import { merge } from 'lodash-es';
 
 const createAcceptanceCriteriaMap = (list: AcceptanceCriterium[]): Map<string, AcceptanceCriterium> =>
   new Map(list.map((data) => [data.id, data]));
@@ -63,6 +64,44 @@ export const CustomDocsStory = (props: DocsStoryProps) => {
         heading="Testresultaten van toegankelijkheidsspecialist"
         headingLevel={4}
       />
+    </div>
+  );
+};
+
+export const NonConformingDocsStory = (props: DocsStoryProps) => {
+  const meta = useOf<'meta'>('meta');
+  const story = useOf<'story'>(props.of).story;
+
+  // WCAG test results for every st
+  const metaParameters: CustomDocsStoryParameters = meta.csfFile?.meta?.parameters || {};
+  const storyParameters: CustomDocsStoryParameters = story?.parameters || {};
+
+  const storyWcagResult = storyParameters['testResult'] || {};
+
+  // Acceptance criteria QA test results
+  const metaAcceptanceCriteriaResult: Partial<TestResult> = createTestResult(
+    metaParameters['acceptanceCriteriaResult'] || {},
+  );
+
+  // Acceptance criteria QA requirements
+  const metaAcceptanceCriteriaList = metaParameters['acceptanceCriteriaList'] || [];
+  const metaAcceptanceCriteriaData = metaAcceptanceCriteriaList
+    ? createAcceptanceCriteriaMap(metaAcceptanceCriteriaList)
+    : metaParameters['acceptanceCriteriaData'] || new Map();
+
+  const storyAcceptanceCriteriaResult = storyParameters['acceptanceCriteriaResult'] || {};
+
+  return (
+    <div style={{ marginBlockEnd: '10em' }}>
+      <DocsStory {...props} />
+      <StoryFailReport
+        story={story}
+        acceptanceCriteria={new Map([...metaAcceptanceCriteriaData.entries(), ...wcagAcceptanceCriteria.entries()])}
+        baseAudit={metaAcceptanceCriteriaResult}
+        partialAudit={merge(storyWcagResult, storyAcceptanceCriteriaResult)}
+        heading="Gevonden problemen"
+        headingLevel={4}
+      ></StoryFailReport>
     </div>
   );
 };
