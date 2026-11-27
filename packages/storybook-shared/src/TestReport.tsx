@@ -2,6 +2,7 @@ import { useOf } from '@storybook/addon-docs/blocks';
 import without from 'lodash-es/without';
 import { TestResult } from './TestResult';
 import { WcagTest } from './WcagTests';
+import { PropsWithChildren } from 'react';
 
 interface Baseline {
   date: string;
@@ -63,6 +64,12 @@ const createAcceptanceCriteriaReferences = (
       label,
     };
   });
+
+const Heading = ({ headingLevel, children }: PropsWithChildren<{ headingLevel?: number }>) => {
+  const HeadingElement = `h${headingLevel ?? 1}`;
+
+  return <HeadingElement>{children}</HeadingElement>;
+};
 
 export const createTestResult = (parameters: object & Partial<TestResult>) => {
   const empty: string[] = [];
@@ -169,11 +176,9 @@ export const SimpleTestReport = ({
   heading,
   headingLevel,
 }: SimpleTestReportProps) => {
-  const Heading = `h${headingLevel ?? 3}`;
-
   return (
     <div>
-      <Heading>{heading || story.name}</Heading>
+      <Heading headingLevel={headingLevel}>{heading || story.name}</Heading>
       {isFullReport ? CommonData() : null}
       <ul>
         <li>
@@ -296,6 +301,21 @@ export const StoryTestReport = ({
       heading={heading}
       headingLevel={headingLevel}
     />
+  );
+};
+
+export const StoryFailReport = ({ acceptanceCriteria, heading, headingLevel, partialAudit }: StoryTestReportProps) => {
+  const fail = partialAudit.fail || [];
+
+  return (
+    <>
+      <Heading headingLevel={headingLevel}>{heading}</Heading>
+      <Result
+        label="Voldoet niet"
+        list={createAcceptanceCriteriaReferences(acceptanceCriteria || new Map(), createReferences(fail))}
+        open
+      />
+    </>
   );
 };
 
