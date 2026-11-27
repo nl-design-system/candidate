@@ -16,7 +16,7 @@ import reactMeta from '../../docs/form-field-error-message-docs/stories/form-fie
 import tokens from '../../tokens/form-field-error-message-tokens/tokens.json';
 import type { AriaRole, PropsWithChildren, ReactNode } from 'react';
 import acceptanceCriteriaData from '../../docs/form-field-error-message-docs/stories/acceptance-criteria';
-import commonAcceptanceCriteriaData from '../src/common-acceptance-criteria';
+import commonAcceptanceCriteriaData from '@nl-design-system-candidate/storybook-shared/src/common-acceptance-criteria';
 import {
   WCAG22_111_NON_TEXT_CONTENT,
   WCAG22_121_AUDIO_ONLY_AND_VIDEO_ONLY_PRERECORDED,
@@ -73,8 +73,8 @@ import {
   WCAG22_338_ACCESSIBLE_AUTHENTICATION_MINIMUM,
   WCAG22_412_NAME_ROLE_VALUE,
   WCAG22_413_STATUS_MESSAGES,
-} from '../src/WcagTests';
-import { CustomDocsStory } from '../config/custom-docs';
+} from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
+import { CustomDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 
 const AlternativeHTMLFormFieldErrorMessage = ({
   Component = 'div',
