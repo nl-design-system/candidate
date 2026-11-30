@@ -24,6 +24,23 @@ import {
 } from '@tabler/icons-react';
 import { action } from 'storybook/actions';
 import { useArgs } from 'storybook/internal/preview-api';
+import {
+  WCAG22_131_INFO_AND_RELATIONSHIPS,
+  WCAG22_132_MEANINGFUL_SEQUENCE,
+  WCAG22_1411_NON_TEXT_CONTRAST,
+  WCAG22_143_CONTRAST_MINIMUM,
+  WCAG22_144_RESIZE_TEXT,
+  WCAG22_211_KEYBOARD,
+  WCAG22_212_NO_KEYBOARD_TRAP,
+  WCAG22_246_HEADINGS_AND_LABELS,
+  WCAG22_247_FOCUS_VISIBLE,
+  WCAG22_252_POINTER_CANCELLATION,
+  WCAG22_255_TARGET_SIZE,
+  WCAG22_258_TARGET_SIZE_MINIMUM,
+  WCAG22_324_CONSISTENT_IDENTIFICATION,
+  WCAG22_412_NAME_ROLE_VALUE,
+} from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
+import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 
 const meta = {
   argTypes: {
@@ -33,6 +50,9 @@ const meta = {
   decorators: [ExampleBodyTextDecorator],
   parameters: {
     docs: {
+      components: {
+        DocsStory: NonConformingDocsStory,
+      },
       description: {
         component: componentMarkdown,
       },
@@ -76,6 +96,9 @@ export const ButtonMousedown: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_252_POINTER_CANCELLATION],
+    },
   },
 };
 
@@ -96,6 +119,9 @@ export const ButtonIconOnly: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS, WCAG22_412_NAME_ROLE_VALUE],
+    },
   },
 };
 
@@ -117,6 +143,9 @@ export const ButtonFunctionalIcon: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
+    },
   },
 };
 
@@ -140,6 +169,9 @@ De tekst "Afvalbal" is onderdeel van de toegankelijke naam van de Button. Het la
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_246_HEADINGS_AND_LABELS],
+    },
   },
 };
 
@@ -168,6 +200,9 @@ export const ButtonNoFocusOutline: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_247_FOCUS_VISIBLE],
+    },
   },
 };
 
@@ -308,6 +343,9 @@ De Button voldoet niet aan [WCAG-succescriterium 1.3.1 Info en relaties](https:/
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
+    },
   },
 };
 
@@ -349,12 +387,15 @@ export const ButtonNoExpanded: Story = {
   parameters: {
     docs: {
       description: {
-        story: `Deze Button heeft een icon die visueel informatie geeft of de button ingeklapt of uitgekapt is, maar die informatie is niet beschikbaar in voor hulpsoftware. Dat had wel gekund, via het \`aria-expaned="true\`".
+        story: `Deze Button heeft een icon die visueel informatie geeft of de button ingeklapt of uitgekapt is, maar die informatie is niet beschikbaar in voor hulpsoftware. Dat had wel gekund, via het \`aria-expanded="true\`".
 
 De Button voldoet niet aan [WCAG-succescriterium 1.3.1 Info en relaties](https://nldesignsystem.nl/wcag/1.3.1/), omdat de informatie die visueel beschikbaar is, niet beschikbaar is voor hulpsoftware of in de tekst.`,
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
+    },
   },
 };
 
@@ -401,6 +442,9 @@ De Button voldoet niet aan [WCAG-succescriterium 1.3.2 Betekenisvolle volgorde](
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_132_MEANINGFUL_SEQUENCE],
+    },
   },
 };
 
@@ -454,6 +498,9 @@ Deze button voldoet daarom niet aan [WCAG-succescriterium 2.5.8 Grootte van het 
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_255_TARGET_SIZE, WCAG22_258_TARGET_SIZE_MINIMUM],
+    },
   },
 };
 
@@ -478,6 +525,9 @@ Deze situatie komt in de praktijk regelmatig voor, wanneer \`aria-label\` niet w
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS, WCAG22_412_NAME_ROLE_VALUE],
+    },
   },
 };
 
@@ -518,6 +568,9 @@ Wanneer je een symbool staat voor bepaalde functionaliteit, zoals een winkelmand
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_324_CONSISTENT_IDENTIFICATION],
+    },
   },
 };
 
@@ -547,6 +600,9 @@ Deze button voldoet niet aan [WCAG-succescriterium 4.1.2 Naam, rol, waarde](http
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_412_NAME_ROLE_VALUE],
+    },
   },
 };
 
@@ -576,6 +632,9 @@ Deze button voldoet niet aan [WCAG-succescriterium 2.1.1 Toetsenbord](https://nl
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_211_KEYBOARD],
+    },
   },
 };
 
@@ -610,6 +669,9 @@ Deze button voldoet niet aan [WCAG-succescriterium 2.1.1 Toetsenbord](https://nl
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_211_KEYBOARD],
+    },
   },
 };
 
@@ -641,6 +703,9 @@ Deze button voldoet niet aan [WCAG-succescriterium 2.1.1 Toetsenbord](https://nl
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_211_KEYBOARD],
+    },
   },
 };
 
@@ -680,6 +745,9 @@ export const ButtonKeyboardTrap: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_212_NO_KEYBOARD_TRAP],
+    },
   },
 };
 
@@ -736,6 +804,9 @@ Deze buttons voldoen niet aan [WCAG-succescriterium 1.4.3 Contrast (minimum)](ht
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_143_CONTRAST_MINIMUM],
+    },
   },
 };
 
@@ -781,6 +852,9 @@ De button voldoet niet aan [WCAG-succescriterium 1.4.11 Contrast van niet-tekstu
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_1411_NON_TEXT_CONTRAST],
+    },
   },
 };
 
@@ -814,6 +888,9 @@ export const ButtonNoZoom: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_144_RESIZE_TEXT],
+    },
   },
 };
 
@@ -855,6 +932,9 @@ Gebruik \`fill="currentColor"\` bij SVG iconen, om zodat de icon dezelfde kleur 
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_1411_NON_TEXT_CONTRAST],
+    },
   },
 };
 

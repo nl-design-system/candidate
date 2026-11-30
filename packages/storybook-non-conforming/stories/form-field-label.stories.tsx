@@ -6,6 +6,7 @@ import packageJSON from '../../components-react/form-field-label-react/package.j
 import { FormFieldLabel as FormFieldLabelComponent } from '../../components-react/form-field-label-react/src/form-field-label';
 import componentMarkdown from '../../docs/form-field-label-docs/docs/component.md?raw';
 import reactMeta from '../../docs/form-field-label-docs/stories/form-field-label.react.meta';
+import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 
 const meta = {
   ...merge({
@@ -23,6 +24,9 @@ const meta = {
       // TODO: When component is implemented, enable Chromatic
       chromatic: { disableSnapshot: true },
       docs: {
+        components: {
+          DocsStory: NonConformingDocsStory,
+        },
         description: {
           component: componentMarkdown,
         },
