@@ -9,6 +9,7 @@ import packageJSON from '../../components-react/form-field-description-react/pac
 import { FormFieldDescription } from '../../components-react/form-field-description-react/src/form-field-description';
 import { CandidateDisableCssDecorator } from '@nl-design-system-candidate/storybook-shared/src/CandidateDisableCssDecorator';
 import reactMeta from '../../docs/form-field-description-docs/stories/form-field-description.react.meta';
+import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 
 const POSTCODE_HELP_TEXT = 'Een postcode bestaat uit 4 cijfers, een spatie en 2 letters. Bijvoorbeeld: 1234 AB.';
 
@@ -17,6 +18,9 @@ const meta = {
     ...reactMeta,
     parameters: {
       docs: {
+        components: {
+          DocsStory: NonConformingDocsStory,
+        },
         description: {
           component: componentMarkdown,
         },

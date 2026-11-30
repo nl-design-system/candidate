@@ -6,6 +6,7 @@ import packageJSON from '../../components-react/form-field-status-react/package.
 import { FormFieldStatus as FormFieldStatusComponent } from '../../components-react/form-field-status-react/src/form-field-status';
 import componentMarkdown from '../../docs/form-field-status-docs/docs/component.md?raw';
 import reactMeta from '../../docs/form-field-status-docs/stories/form-field-status.react.meta';
+import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 
 const meta = {
   ...merge({
@@ -23,6 +24,9 @@ const meta = {
       // TODO: When component is implemented, enable Chromatic
       chromatic: { disableSnapshot: true },
       docs: {
+        components: {
+          DocsStory: NonConformingDocsStory,
+        },
         description: {
           component: componentMarkdown,
         },

@@ -6,6 +6,7 @@ import packageJSON from '../../components-react/text-area-react/package.json';
 import { TextArea as TextAreaComponent } from '../../components-react/text-area-react/src/text-area';
 import componentMarkdown from '../../docs/text-area-docs/docs/component.md?raw';
 import reactMeta from '../../docs/text-area-docs/stories/text-area.react.meta';
+import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 
 const meta = {
   ...merge({
@@ -23,6 +24,9 @@ const meta = {
       // TODO: When component is implemented, enable Chromatic
       chromatic: { disableSnapshot: true },
       docs: {
+        components: {
+          DocsStory: NonConformingDocsStory,
+        },
         description: {
           component: componentMarkdown,
         },

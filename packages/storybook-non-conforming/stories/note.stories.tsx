@@ -6,6 +6,7 @@ import packageJSON from '../../components-react/note-react/package.json';
 import { Note as NoteComponent } from '../../components-react/note-react/src/note';
 import componentMarkdown from '../../docs/note-docs/docs/component.md?raw';
 import reactMeta from '../../docs/note-docs/stories/note.react.meta';
+import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 
 const meta = {
   ...merge({
@@ -23,6 +24,9 @@ const meta = {
       // TODO: When component is implemented, enable Chromatic
       chromatic: { disableSnapshot: true },
       docs: {
+        components: {
+          DocsStory: NonConformingDocsStory,
+        },
         description: {
           component: componentMarkdown,
         },

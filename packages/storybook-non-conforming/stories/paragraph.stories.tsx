@@ -3,6 +3,14 @@ import { CSSProperties, ReactNode } from 'react';
 import '../../components-css/paragraph-css/src/paragraph.scss';
 import packageJSON from '../../components-react/paragraph-react/package.json';
 import { Paragraph } from '../../components-react/paragraph-react/src/paragraph';
+import {
+  WCAG22_131_INFO_AND_RELATIONSHIPS,
+  WCAG22_1412_TEXT_SPACING,
+  WCAG22_143_CONTRAST_MINIMUM,
+  WCAG22_144_RESIZE_TEXT,
+  WCAG22_312_LANGUAGE_OF_PARTS,
+} from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
+import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 
 const meta = {
   argTypes: {
@@ -17,6 +25,9 @@ const meta = {
   component: Paragraph,
   parameters: {
     docs: {
+      components: {
+        DocsStory: NonConformingDocsStory,
+      },
       description: {
         component: '',
       },
@@ -120,11 +131,14 @@ export const ParagraphListItem: Story = {
   Lijstitems moeten in een lijst gezet worden, niet in een normale alinea.`,
       },
     },
+    testResult: {
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
+    },
   },
 };
 
 export const ParagraphHeading: Story = {
-  name: 'Fout: Paragraph die een list item is',
+  name: 'Fout: Paragraph die een Heading is',
   args: {
     children: <b>Artikel 1:</b>,
   },
@@ -135,6 +149,9 @@ export const ParagraphHeading: Story = {
 
 Kopteksten moeten in een Heading component gezet worden, niet in een Paragraph.`,
       },
+    },
+    testResult: {
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
     },
   },
 };
@@ -224,6 +241,11 @@ export const ParagraphDiv: Story = {
     children: 'Op brute wĳze ving de schooljuf de quasi-kalme lynx.',
   },
   render: ({ children }) => <div className="nl-paragraph">{children}</div>,
+  parameters: {
+    testResult: {
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
+    },
+  },
 };
 
 export const ParagraphIncorrectLang: Story = {
@@ -231,6 +253,11 @@ export const ParagraphIncorrectLang: Story = {
   args: {
     children: 'Op brute wĳze ving de schooljuf de quasi-kalme lynx.',
     lang: 'en',
+  },
+  parameters: {
+    testResult: {
+      fail: [WCAG22_312_LANGUAGE_OF_PARTS],
+    },
   },
 };
 
@@ -241,6 +268,11 @@ export const ParagraphIncorrectDir: Story = {
     lang: 'en',
   },
   decorators: [(Story) => <div dir="ltr">{Story()}</div>],
+  parameters: {
+    testResult: {
+      fail: [WCAG22_312_LANGUAGE_OF_PARTS],
+    },
+  },
 };
 
 export const ParagraphAlignCenter: Story = {
@@ -307,6 +339,9 @@ export const ParagraphFixedSize: Story = {
 Als je absolute waarden gebruikt zoals \`font-size: 0\` dan kan dat niet. In de meest gevallen is de beste keuze om font-size helemaal niet in te stellen. Als je font-size gebruikt, doe dat dan met relatieve CSS units zoals \`rem\`.`,
       },
     },
+    testResult: {
+      fail: [WCAG22_144_RESIZE_TEXT],
+    },
   },
 };
 
@@ -337,6 +372,9 @@ export const ParagraphLineHeight: Story = {
 
 Als je absolute waarden gebruikt zoals \`line-height: 0\` dan kan dat niet. In de meest gevallen is de beste keuze om line-height helemaal niet in te stellen. Als je line-height gebruikt, doe dat dan met relatieve CSS units zoals \`rem\`.`,
       },
+    },
+    testResult: {
+      fail: [WCAG22_1412_TEXT_SPACING],
     },
   },
 };
@@ -372,6 +410,9 @@ Als je absolute waarden gebruikt zoals \`letter-spacing: 0\` dan kan dat niet. I
 Voor schriften waarbij letter spacing de tekst onleesbaar maakt, zoals Arabisch, is een uitzondering.`,
       },
     },
+    testResult: {
+      fail: [WCAG22_1412_TEXT_SPACING],
+    },
   },
 };
 
@@ -404,6 +445,9 @@ In dit voorbeeld is de \`word-spacing\` van de HTML rondom de paragraph groter g
 Als je absolute waarden gebruikt zoals \`word-spacing: 0\` dan kan dat niet. In de meest gevallen is de beste keuze om word-spacing helemaal niet in te stellen. Als je \`word-spacing\` gebruikt, doe dat dan altijd met relatieve CSS units zoals \`em\`.`,
       },
     },
+    testResult: {
+      fail: [WCAG22_1412_TEXT_SPACING],
+    },
   },
 };
 
@@ -432,6 +476,9 @@ export const ParagraphContrast: Story = {
       description: {
         story: ``,
       },
+    },
+    testResult: {
+      fail: [WCAG22_143_CONTRAST_MINIMUM],
     },
   },
 };

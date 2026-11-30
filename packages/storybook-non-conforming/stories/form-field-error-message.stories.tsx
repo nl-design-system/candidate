@@ -10,6 +10,15 @@ import { Icon } from '../../components-react/icon-react/src/icon';
 import reactMeta from '../../docs/form-field-error-message-docs/stories/form-field-error-message.react.meta';
 import { useEffect, useRef, useState } from 'react';
 import type { AriaRole, ChangeEvent, PropsWithChildren, ReactNode } from 'react';
+import {
+  WCAG22_131_INFO_AND_RELATIONSHIPS,
+  WCAG22_132_MEANINGFUL_SEQUENCE,
+  WCAG22_243_FOCUS_ORDER,
+  WCAG22_246_HEADINGS_AND_LABELS,
+  WCAG22_413_STATUS_MESSAGES,
+} from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
+import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
+import commonAcceptanceCriteriaData from '@nl-design-system-candidate/storybook-shared/src/common-acceptance-criteria';
 
 const AlternativeHTMLFormFieldErrorMessage = ({
   Component = 'div',
@@ -40,7 +49,11 @@ const meta = {
   ...merge({
     ...reactMeta,
     parameters: {
+      acceptanceCriteriaList: commonAcceptanceCriteriaData,
       docs: {
+        components: {
+          DocsStory: NonConformingDocsStory,
+        },
         description: {
           component: componentMarkdown,
         },
@@ -184,6 +197,9 @@ export const FormFieldErrorMessageAsSpans: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: ['333cbdb6-d00b-4355-a941-2562a0a4d421'],
+    },
   },
 };
 
@@ -231,6 +247,11 @@ export const FormFieldErrorMessageAsStatus: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      // Not technically wrong
+      pass: [WCAG22_413_STATUS_MESSAGES],
+      // TODO: `fail` using acceptance criteria
+    },
   },
 };
 
@@ -272,6 +293,9 @@ export const FormFieldErrorMessageAboveTextInputViaVisualOrder: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_132_MEANINGFUL_SEQUENCE],
+    },
   },
 };
 
@@ -313,6 +337,9 @@ export const FormFieldErrorMessageBelowTextInput: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_132_MEANINGFUL_SEQUENCE],
+    },
   },
 };
 
@@ -401,6 +428,9 @@ export const FormFieldErrorMessageWithAlertComponent: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_413_STATUS_MESSAGES],
+    },
   },
 };
 
@@ -597,6 +627,12 @@ export const FormFieldErrorMessageWithRedundantRole: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      // Not technically wrong
+      pass: [WCAG22_413_STATUS_MESSAGES],
+      // TODO:
+      // fail: ['...NL Design System acceptance criterium...']
+    },
   },
 };
 
@@ -638,6 +674,12 @@ export const FormFieldErrorMessageWithRedundantAriaLive: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      // Not technically wrong
+      pass: [WCAG22_413_STATUS_MESSAGES],
+      // TODO:
+      // fail: ['...NL Design System acceptance criterium...']
+    },
   },
 };
 
@@ -669,6 +711,9 @@ export const FormFieldErrorMessageFocusable: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_243_FOCUS_ORDER],
+    },
   },
 };
 
@@ -737,6 +782,12 @@ export const FormFieldErrorMessageProgrammaticFocus: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      // Not technically wrong, there are just better ways
+      pass: [WCAG22_243_FOCUS_ORDER],
+      // TODO:
+      // fail: ['...NL Design System acceptance criterium...']
+    },
   },
 };
 
@@ -765,6 +816,9 @@ export const FormFieldErrorMessageWithoutRelationWithInput: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
+    },
   },
 };
 
@@ -803,5 +857,8 @@ export const FormFieldErrorMessageAriaLabelledBy: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      fail: [WCAG22_246_HEADINGS_AND_LABELS],
+    },
   },
 };

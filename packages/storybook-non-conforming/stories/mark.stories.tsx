@@ -5,6 +5,12 @@ import componentMarkdown from '../../docs/mark-docs/docs/component.md?raw';
 import '../../components-css/mark-css/src/mark.scss';
 import packageJSON from '../../components-react/mark-react/package.json';
 import { Mark } from '../../components-react/mark-react/src/mark';
+import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
+import {
+  WCAG22_131_INFO_AND_RELATIONSHIPS,
+  WCAG22_1411_NON_TEXT_CONTRAST,
+} from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
+import commonAcceptanceCriteriaData from '@nl-design-system-candidate/storybook-shared/src/common-acceptance-criteria';
 
 const meta = {
   argTypes: {
@@ -12,7 +18,11 @@ const meta = {
   },
   component: Mark,
   parameters: {
+    acceptanceCriteriaList: [...commonAcceptanceCriteriaData],
     docs: {
+      components: {
+        DocsStory: NonConformingDocsStory,
+      },
       description: {
         component: componentMarkdown,
       },
@@ -51,6 +61,10 @@ export const MarkSpan: Story = {
       },
     },
     status: { type: [] },
+    testResult: {
+      date: '2026-11-27',
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
+    },
   },
   render({ children }) {
     return (
@@ -75,6 +89,10 @@ In dit voorbeeld is het contrast tussen de achtergrondkleur \`white\` en de voor
       },
     },
     status: { type: [] },
+    testResult: {
+      date: '2026-11-27',
+      fail: [WCAG22_1411_NON_TEXT_CONTRAST],
+    },
   },
   render({ children }) {
     return (

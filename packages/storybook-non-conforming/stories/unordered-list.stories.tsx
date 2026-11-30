@@ -5,6 +5,7 @@ import '../../components-css/unordered-list-css/src/unordered-list.scss';
 import packageJSON from '../../components-react/unordered-list-react/package.json';
 import { UnorderedList, type UnorderedListProps } from '../../components-react/unordered-list-react/src/unordered-list';
 import reactMeta from '../../docs/unordered-list-docs/stories/unordered-list.react.meta';
+import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 
 const meta = {
   ...merge({
@@ -17,6 +18,9 @@ const meta = {
       // TODO: When component is implemented, enable Chromatic
       chromatic: { disableSnapshot: true },
       docs: {
+        components: {
+          DocsStory: NonConformingDocsStory,
+        },
         description: {
           component: componentMarkdown,
         },
