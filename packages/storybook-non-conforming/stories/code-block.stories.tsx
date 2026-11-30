@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import '../../components-css/code-block-css/src/code-block.scss';
 import packageJSON from '../../components-react/code-block-react/package.json';
 import { CodeBlock } from '../../components-react/code-block-react/src/code-block';
+import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 
 const meta = {
   argTypes: {
@@ -12,6 +13,9 @@ const meta = {
   component: CodeBlock,
   parameters: {
     docs: {
+      components: {
+        DocsStory: NonConformingDocsStory,
+      },
       source: {
         type: 'dynamic',
       },
@@ -62,6 +66,9 @@ export const GeenVisueelOnderscheid: Story = {
         story:
           'Het is belangrijk dat de Code Block visueel onderscheidbaar is van andere content. Je moet tenminste een ander lettertype gebruiken, of bijvoorbeeld een achtergrondkleur met voldoende contrast (3:1) ten opzichte van de parent component.',
       },
+    },
+    testResult: {
+      fail: ['TODO: Acceptatiecriterium om monospace font te gebruiken'],
     },
   },
 };

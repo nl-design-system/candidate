@@ -5,6 +5,7 @@ import '../../components-css/code-css/src/code.scss';
 import packageJSON from '../../components-react/code-react/package.json';
 import { Code } from '../../components-react/code-react/src/code';
 import componentMarkdown from '../../docs/code-docs/docs/component.md?raw';
+import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 
 const meta = {
   argTypes: {
@@ -14,6 +15,9 @@ const meta = {
   decorators: [ExampleBodyTextDecorator],
   parameters: {
     docs: {
+      components: {
+        DocsStory: NonConformingDocsStory,
+      },
       description: {
         component: componentMarkdown,
       },
@@ -55,9 +59,10 @@ Dit voorbeeld voldoet niet aan NL Design System acceptatiecriteria, omdat voor c
       },
     },
     status: { type: [] },
-    testReport: {
-      date: '2024-12-17',
-      fail: ['https://nldesignsystem.nl/code/#acceptatiecriteria'],
+    testResult: {
+      fail: [
+        'TODO: Acceptatiecriterium toe over "Gebruik alternatieven voor Code wanneer die van toepassing zijn", met een verwijzing naar "Code Block"',
+      ],
     },
   },
   render: () => (
