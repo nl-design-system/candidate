@@ -91,6 +91,8 @@ export const NonConformingDocsStory = (props: DocsStoryProps) => {
 
   const storyAcceptanceCriteriaResult = storyParameters['acceptanceCriteriaResult'] || {};
 
+  console.count('NonConformingDocsStory rendered');
+
   return (
     <div style={{ marginBlockEnd: '10em' }}>
       aaa
