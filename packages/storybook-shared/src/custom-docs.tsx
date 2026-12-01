@@ -100,7 +100,7 @@ export const NonConformingDocsStory = (props: DocsStoryProps) => {
         story={story}
         acceptanceCriteria={new Map([...metaAcceptanceCriteriaData.entries(), ...wcagAcceptanceCriteria.entries()])}
         baseAudit={metaAcceptanceCriteriaResult}
-        partialAudit={merge(storyWcagResult, storyAcceptanceCriteriaResult)}
+        partialAudit={merge({}, storyWcagResult, storyAcceptanceCriteriaResult)}
         heading="Gevonden problemen"
         headingLevel={4}
       ></StoryFailReport>
