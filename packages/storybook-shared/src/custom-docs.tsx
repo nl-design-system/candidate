@@ -93,7 +93,9 @@ export const NonConformingDocsStory = (props: DocsStoryProps) => {
 
   return (
     <div style={{ marginBlockEnd: '10em' }}>
+      aaa
       <DocsStory {...props} />
+      bbb
       <StoryFailReport
         story={story}
         acceptanceCriteria={new Map([...metaAcceptanceCriteriaData.entries(), ...wcagAcceptanceCriteria.entries()])}
@@ -102,6 +104,7 @@ export const NonConformingDocsStory = (props: DocsStoryProps) => {
         heading="Gevonden problemen"
         headingLevel={4}
       ></StoryFailReport>
+      ccc
     </div>
   );
 };

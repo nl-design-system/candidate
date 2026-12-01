@@ -309,12 +309,15 @@ export const StoryFailReport = ({ acceptanceCriteria, heading, headingLevel, par
 
   return (
     <>
+      1111
       <Heading headingLevel={headingLevel}>{heading}</Heading>
+      2222
       <Result
         label="Voldoet niet"
         list={createAcceptanceCriteriaReferences(acceptanceCriteria || new Map(), createReferences(fail))}
         open
       />
+      3333
     </>
   );
 };
