@@ -1,4 +1,4 @@
-import { DocsStory, useOf, type DocsStoryProps } from '@storybook/addon-docs/blocks';
+import { DocsStory as OriginalDocsStory, useOf, type DocsStoryProps } from '@storybook/addon-docs/blocks';
 import { AcceptanceCriterium, createTestResult, StoryFailReport, StoryTestReport } from './TestReport';
 import { TestResult } from './TestResult';
 import { successCriteriaMap as wcagAcceptanceCriteria } from './wcag22';
@@ -47,7 +47,7 @@ export const CustomDocsStory = (props: DocsStoryProps) => {
 
   return (
     <div style={{ marginBlockEnd: '10em' }}>
-      <DocsStory {...props} />
+      <OriginalDocsStory {...props} />
       <StoryTestReport
         story={story}
         acceptanceCriteria={metaAcceptanceCriteriaData}
@@ -96,7 +96,7 @@ export const NonConformingDocsStory = (props: DocsStoryProps) => {
   return (
     <div style={{ marginBlockEnd: '10em' }}>
       aaa
-      <DocsStory {...props} />
+      <OriginalDocsStory {...props} />
       bbb
       <StoryFailReport
         story={story}
