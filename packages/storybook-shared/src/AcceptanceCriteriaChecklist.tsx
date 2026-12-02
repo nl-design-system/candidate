@@ -32,7 +32,7 @@ export function AcceptanceCriteriaOverviewChecklist() {
     <div>
       <h2>Acceptatiecriteria ({acceptanceCriteriaData.size})</h2>
       <ul>
-        {acceptanceCriteriaData.values().map(({ id, title }) => {
+        {Array.from(acceptanceCriteriaData.values(), ({ id, title }) => {
           const isSuccess = storyAcceptanceCriteria.has(id);
           return (
             <li key={id}>

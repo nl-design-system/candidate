@@ -11,13 +11,10 @@ export function DesignTokens() {
 
   const tokensMap = treeToMap(addPath(tokens, isDesignTokenDefinition), isDesignTokenDefinition);
 
-  const tokensList = tokensMap
-    .values()
-    .map((token) => ({
-      ...token,
-      value: '',
-    }))
-    .toArray();
+  const tokensList = Array.from(tokensMap.values(), (token) => ({
+    ...token,
+    value: '',
+  }));
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return <DesignTokensTable tokens={tokensList as any} tokensMap={tokensMap as any} />;
