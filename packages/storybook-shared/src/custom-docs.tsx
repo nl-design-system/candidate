@@ -4,7 +4,6 @@ import { AcceptanceCriteriaStoryChecklist } from './AcceptanceCriteriaChecklist'
 import { AcceptanceCriterium, createTestResult, StoryFailReport, StoryTestReport } from './TestReport';
 import { TestResult } from './TestResult';
 import { successCriteriaMap as wcagAcceptanceCriteria } from './wcag22';
-import { merge } from 'lodash-es';
 
 export interface CustomDocsStoryParameters {
   /**
@@ -18,6 +17,16 @@ export interface CustomDocsStoryParameters {
   testResult?: Partial<TestResult>;
   acceptanceCriteriaResult?: Partial<TestResult>;
 }
+
+const resultKeys = ['cannotTell', 'fail', 'notApplicable', 'notTested', 'pass'] as const;
+
+/**
+ * Combine test results without mutating the inputs: lists are concatenated, not merged by index.
+ */
+const combineTestResults = (...results: Partial<TestResult>[]): Partial<TestResult> =>
+  Object.fromEntries(
+    resultKeys.map((key) => [key, [...new Set(results.flatMap((result) => result[key] ?? []))]]),
+  ) as Partial<TestResult>;
 
 export const CustomDocsStory = (props: DocsStoryProps) => {
   const meta = useOf<'meta'>('meta');
@@ -97,7 +106,7 @@ export const NonConformingDocsStory = (props: DocsStoryProps) => {
         story={story}
         acceptanceCriteria={new Map([...metaAcceptanceCriteriaData.entries(), ...wcagAcceptanceCriteria.entries()])}
         baseAudit={metaAcceptanceCriteriaResult}
-        partialAudit={merge(storyWcagResult, storyAcceptanceCriteriaResult)}
+        partialAudit={combineTestResults(storyWcagResult, storyAcceptanceCriteriaResult)}
         heading="Gevonden problemen"
         headingLevel={4}
       />
