@@ -1,4 +1,6 @@
 import { useOf } from '@storybook/addon-docs/blocks';
+import { getMetaAcceptanceCriteria } from './acceptance-criteria-data';
+import type { AcceptanceCriterium as AcceptanceCriteriumReference } from './TestReport';
 
 export interface AcceptanceCriterium {
   id: string;
@@ -11,16 +13,19 @@ export interface AcceptanceCriterium {
 
 export function AcceptanceCriteriaOverviewChecklist() {
   const meta = useOf<'meta'>('meta');
-  const acceptanceCriteriaData: Map<string, AcceptanceCriterium> =
-    (meta.csfFile?.meta?.parameters && meta.csfFile?.meta?.parameters['acceptanceCriteriaData']) || new Map();
+  const acceptanceCriteriaData = getMetaAcceptanceCriteria(meta.csfFile?.meta?.parameters);
 
   if (acceptanceCriteriaData.size === 0) {
     return null;
   }
   const stories = Object.values(meta.csfFile?.stories || {});
 
-  const storyAcceptanceCriteria = new Set(
-    stories.flatMap((story) => (story.parameters && story.parameters['acceptanceCriteriaList']) || []),
+  // A criterion is covered when a story lists it, or when a story's test result says it passes
+  const storyAcceptanceCriteria = new Set<string>(
+    stories.flatMap((story) => [
+      ...((story.parameters && story.parameters['acceptanceCriteriaList']) || []),
+      ...((story.parameters && story.parameters['acceptanceCriteriaResult']?.pass) || []),
+    ]),
   );
 
   return (
@@ -44,7 +49,7 @@ export function AcceptanceCriteriaOverviewChecklist() {
 }
 
 export interface AcceptanceCriteriaStoryChecklistProps {
-  acceptanceCriteriaData: Map<string, AcceptanceCriterium>;
+  acceptanceCriteriaData: Map<string, AcceptanceCriteriumReference>;
   storyAcceptanceCriteria: string[];
   headingLevel: number;
 }
@@ -54,13 +59,13 @@ export const AcceptanceCriteriaStoryChecklist = ({
   storyAcceptanceCriteria,
   headingLevel,
 }: AcceptanceCriteriaStoryChecklistProps) => {
-  const Heading = `h${headingLevel}`;
+  const Heading = `h${headingLevel}` as 'h1';
   return (
     <div>
       <Heading>Acceptatiecriteria</Heading>
       {acceptanceCriteriaData.size > 0 ? (
         <ul>
-          {storyAcceptanceCriteria.map((id) => {
+          {[...new Set(storyAcceptanceCriteria)].map((id) => {
             const data = acceptanceCriteriaData.get(id);
             return (
               <li key={id}>
