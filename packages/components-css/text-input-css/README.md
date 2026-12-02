@@ -53,24 +53,22 @@ If you use SCSS:
 
 ## CSS classes
 
-| name                            | description                                                                                                                                                                   |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.nl-text-input`                | The main class. Use it on an `<input>` element.                                                                                                                               |
-| `.nl-text-input__placeholder`   | Placeholder styling for an element that is not an `<input>`. An `<input>` uses `::placeholder`.                                                                               |
-| `.nl-text-input--invalid`       | Invalid state. Combine it with `aria-invalid="true"`.                                                                                                                         |
-| `.nl-text-input--disabled`      | Disabled state. `<input disabled>` gets this styling without the class.                                                                                                       |
-| `.nl-text-input--read-only`     | Read-only state. `<input readonly>` gets this styling without the class.                                                                                                      |
-| `.nl-text-input--hover`         | Hover state, for tests and documentation only.                                                                                                                                |
-| `.nl-text-input--focus-visible` | Focus-visible state, for tests and documentation only.                                                                                                                        |
-| `.nl-text-input--xs`            | Extra small width.                                                                                                                                                            |
-| `.nl-text-input--sm`            | Small width.                                                                                                                                                                  |
-| `.nl-text-input--md`            | Medium width.                                                                                                                                                                 |
-| `.nl-text-input--lg`            | Large width.                                                                                                                                                                  |
-| `.nl-text-input--xl`            | Extra large width.                                                                                                                                                            |
-| `.nl-text-input--stretch`       | Full width of the container.                                                                                                                                                  |
-| `.nl-text-input--numeric`       | For numbers, for example with `type="tel"` or `inputmode="numeric"`: all digits have the same size.                                                                           |
-| `.nl-text-input--unmistakable`  | For values where every character counts, like a password or a code: no ligatures, and a zero with a slash if the font supports it. Added automatically for `type="password"`. |
-| `.nl-text-input--url`           | For `type="url"` and `type="email"`: no ligatures.                                                                                                                            |
+| name                           | description                                                                                                                                                                   |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.nl-text-input`               | The main class. Use it on an `<input>` element.                                                                                                                               |
+| `.nl-text-input__placeholder`  | Placeholder styling for an element that is not an `<input>`. An `<input>` uses `::placeholder`.                                                                               |
+| `.nl-text-input--invalid`      | Invalid state. Combine it with `aria-invalid="true"`.                                                                                                                         |
+| `.nl-text-input--disabled`     | Disabled state. `<input disabled>` gets this styling without the class.                                                                                                       |
+| `.nl-text-input--read-only`    | Read-only state. `<input readonly>` gets this styling without the class.                                                                                                      |
+| `.nl-text-input--xs`           | Extra small width.                                                                                                                                                            |
+| `.nl-text-input--sm`           | Small width.                                                                                                                                                                  |
+| `.nl-text-input--md`           | Medium width.                                                                                                                                                                 |
+| `.nl-text-input--lg`           | Large width.                                                                                                                                                                  |
+| `.nl-text-input--xl`           | Extra large width.                                                                                                                                                            |
+| `.nl-text-input--stretch`      | Full width of the container.                                                                                                                                                  |
+| `.nl-text-input--numeric`      | For numbers, for example with `type="tel"` or `inputmode="numeric"`: all digits have the same size.                                                                           |
+| `.nl-text-input--unmistakable` | For values where every character counts, like a password or a code: no ligatures, and a zero with a slash if the font supports it. Added automatically for `type="password"`. |
+| `.nl-text-input--url`          | For `type="url"` and `type="email"`: no ligatures.                                                                                                                            |
 
 Use a relative unit such as `rem` for the `--nl-text-input-{size}-inline-size` design tokens. With a `px` value the input
 field does not grow when a user enlarges the text, and the value or placeholder no longer fits.
