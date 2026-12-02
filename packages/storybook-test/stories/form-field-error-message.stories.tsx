@@ -219,9 +219,6 @@ export const FormFieldErrorMessageShort: Story = {
     acceptanceCriteriaList: [
       'fc238498-2c3e-4187-bbbb-999d53fd5f19', // geldt voor alle stories
       '130fe27f-7630-40db-a479-963c86298b88', // geldt voor alle stories
-      'e5c4ef36-5555-49e4-967f-f7b9e6d89b70',
-      '99f56c88-a693-4841-83f8-f41618c8d734',
-      'b690ee59-cc33-4f93-a71b-a6ab10a89e07',
       'e5c4ef36-5555-49e4-967f-f7b9e6d89b70', // geldt voor alle stories
       '99f56c88-a693-4841-83f8-f41618c8d734', // geldt voor alle stories
       'b690ee59-cc33-4f93-a71b-a6ab10a89e07', // geldt voor alle stories van de React en HTML component, niet per se voor Web Component in de toekomst
