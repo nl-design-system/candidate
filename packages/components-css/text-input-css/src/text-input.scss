@@ -11,7 +11,14 @@
   @include mixin.nl-text-input__placeholder;
 }
 
-.nl-text-input:where(:focus-visible, .nl-text-input--focus-visible) {
+/* No hover style on fields that can't be changed, or in Forced Colors mode, where it would shift the layout. */
+@media (forced-colors: none) {
+  .nl-text-input:where(:hover:not(:disabled, [readonly], .nl-text-input--disabled, .nl-text-input--read-only)) {
+    @include mixin.nl-text-input--hover;
+  }
+}
+
+.nl-text-input:focus-visible {
   @include mixin.nl-text-input--focus-visible;
 }
 
@@ -71,15 +78,5 @@
 
   .nl-text-input:where(:disabled, .nl-text-input--disabled) {
     @include mixin.nl-text-input--forced-colors-disabled;
-  }
-}
-
-/* No hover style on fields that can't be changed, or in Forced Colors mode, where it would shift the layout. */
-@media (forced-colors: none) {
-  .nl-text-input:where(
-    :hover:not(:disabled, [readonly], .nl-text-input--disabled, .nl-text-input--read-only),
-    .nl-text-input--hover
-  ) {
-    @include mixin.nl-text-input--hover;
   }
 }
