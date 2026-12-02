@@ -1,49 +1,46 @@
 import { DocsStory, useOf, type DocsStoryProps } from '@storybook/addon-docs/blocks';
+import { getMetaAcceptanceCriteria } from './acceptance-criteria-data';
+import { AcceptanceCriteriaStoryChecklist } from './AcceptanceCriteriaChecklist';
 import { AcceptanceCriterium, createTestResult, StoryFailReport, StoryTestReport } from './TestReport';
 import { TestResult } from './TestResult';
 import { successCriteriaMap as wcagAcceptanceCriteria } from './wcag22';
 import { merge } from 'lodash-es';
 
-const createAcceptanceCriteriaMap = (list: AcceptanceCriterium[]): Map<string, AcceptanceCriterium> =>
-  new Map(list.map((data) => [data.id, data]));
-
 export interface CustomDocsStoryParameters {
   /**
-   * There are two ways to supply data: an `acceptanceCriteriaList` or `acceptanceCriteriaData`.
+   * There are two ways to supply data in the meta parameters: an `acceptanceCriteriaList` or `acceptanceCriteriaData`.
    * `acceptanceCriteriaList` takes precedence.
+   *
+   * In the story parameters, `acceptanceCriteriaList` is a list of acceptance criteria IDs.
    */
-
-  acceptanceCriteriaData?: Map<string, AcceptanceCriterium>;
-  acceptanceCriteriaList?: AcceptanceCriterium[];
-  testResult?: TestResult;
-  acceptanceCriteriaResult?: TestResult;
+  acceptanceCriteriaData?: AcceptanceCriterium[] | Map<string, AcceptanceCriterium>;
+  acceptanceCriteriaList?: AcceptanceCriterium[] | string[];
+  testResult?: Partial<TestResult>;
+  acceptanceCriteriaResult?: Partial<TestResult>;
 }
 
 export const CustomDocsStory = (props: DocsStoryProps) => {
   const meta = useOf<'meta'>('meta');
   const story = useOf<'story'>(props.of).story;
 
-  // WCAG test results for every st
   const metaParameters: CustomDocsStoryParameters = meta.csfFile?.meta?.parameters || {};
   const storyParameters: CustomDocsStoryParameters = story?.parameters || {};
 
   // WCAG test results
   const metaWcagResult: Partial<TestResult> = createTestResult(metaParameters['testResult'] || {});
-
   const storyWcagResult = storyParameters['testResult'] || {};
 
   // Acceptance criteria QA test results
   const metaAcceptanceCriteriaResult: Partial<TestResult> = createTestResult(
     metaParameters['acceptanceCriteriaResult'] || {},
   );
+  const storyAcceptanceCriteriaResult = storyParameters['acceptanceCriteriaResult'];
 
   // Acceptance criteria QA requirements
-  const metaAcceptanceCriteriaList = metaParameters['acceptanceCriteriaList'] || [];
-  const metaAcceptanceCriteriaData = metaAcceptanceCriteriaList
-    ? createAcceptanceCriteriaMap(metaAcceptanceCriteriaList)
-    : metaParameters['acceptanceCriteriaData'] || new Map();
+  const metaAcceptanceCriteriaData = getMetaAcceptanceCriteria(metaParameters as Record<string, unknown>);
 
-  const storyAcceptanceCriteriaResult = storyParameters['acceptanceCriteriaResult'] || {};
+  // Stories that have not been migrated to `acceptanceCriteriaResult` yet only list the IDs of the criteria they show
+  const storyAcceptanceCriteriaList = (storyParameters['acceptanceCriteriaList'] || []) as string[];
 
   return (
     <div style={{ marginBlockEnd: '10em' }}>
@@ -52,10 +49,17 @@ export const CustomDocsStory = (props: DocsStoryProps) => {
         story={story}
         acceptanceCriteria={metaAcceptanceCriteriaData}
         baseAudit={metaAcceptanceCriteriaResult}
-        partialAudit={storyAcceptanceCriteriaResult}
+        partialAudit={storyAcceptanceCriteriaResult || {}}
         heading="Testresultaten van NL Design System acceptatiecriteria"
         headingLevel={4}
-      ></StoryTestReport>
+      />
+      {!storyAcceptanceCriteriaResult && storyAcceptanceCriteriaList.length > 0 ? (
+        <AcceptanceCriteriaStoryChecklist
+          acceptanceCriteriaData={metaAcceptanceCriteriaData}
+          storyAcceptanceCriteria={storyAcceptanceCriteriaList}
+          headingLevel={4}
+        />
+      ) : null}
       <StoryTestReport
         acceptanceCriteria={wcagAcceptanceCriteria}
         baseAudit={metaWcagResult}
@@ -72,7 +76,6 @@ export const NonConformingDocsStory = (props: DocsStoryProps) => {
   const meta = useOf<'meta'>('meta');
   const story = useOf<'story'>(props.of).story;
 
-  // WCAG test results for every st
   const metaParameters: CustomDocsStoryParameters = meta.csfFile?.meta?.parameters || {};
   const storyParameters: CustomDocsStoryParameters = story?.parameters || {};
 
@@ -82,14 +85,10 @@ export const NonConformingDocsStory = (props: DocsStoryProps) => {
   const metaAcceptanceCriteriaResult: Partial<TestResult> = createTestResult(
     metaParameters['acceptanceCriteriaResult'] || {},
   );
+  const storyAcceptanceCriteriaResult = storyParameters['acceptanceCriteriaResult'] || {};
 
   // Acceptance criteria QA requirements
-  const metaAcceptanceCriteriaList = metaParameters['acceptanceCriteriaList'] || [];
-  const metaAcceptanceCriteriaData = metaAcceptanceCriteriaList
-    ? createAcceptanceCriteriaMap(metaAcceptanceCriteriaList)
-    : metaParameters['acceptanceCriteriaData'] || new Map();
-
-  const storyAcceptanceCriteriaResult = storyParameters['acceptanceCriteriaResult'] || {};
+  const metaAcceptanceCriteriaData = getMetaAcceptanceCriteria(metaParameters as Record<string, unknown>);
 
   return (
     <div style={{ marginBlockEnd: '10em' }}>
@@ -101,7 +100,7 @@ export const NonConformingDocsStory = (props: DocsStoryProps) => {
         partialAudit={merge(storyWcagResult, storyAcceptanceCriteriaResult)}
         heading="Gevonden problemen"
         headingLevel={4}
-      ></StoryFailReport>
+      />
     </div>
   );
 };
