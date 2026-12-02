@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe('Alert (css import)', () => {
   it('injects a <style> block into the document', () => {
-    render(<Alert>{text}</Alert>);
+    render(<Alert purpose="info">{text}</Alert>);
     const style = document.querySelector('style');
 
     expect(style).toBeInTheDocument();
