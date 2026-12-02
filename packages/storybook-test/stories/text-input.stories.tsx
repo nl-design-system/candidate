@@ -470,7 +470,11 @@ export const TextInputHover: Story = {
         <label htmlFor="d753f2dd-6e0c-4a3f-9470-cb102dd7c2bb">Naam</label>
       </div>
       <div>
-        <TextInput id="d753f2dd-6e0c-4a3f-9470-cb102dd7c2bb" autoComplete="name" className="nl-text-input--hover" />
+        <TextInput
+          id="d753f2dd-6e0c-4a3f-9470-cb102dd7c2bb"
+          autoComplete="name"
+          className="nl-text-input--hover-test"
+        />
       </div>
     </>
   ),
@@ -495,7 +499,7 @@ export const TextInputFocusVisible: Story = {
         <TextInput
           id="0bd667ec-ce55-45f3-a547-648a3d36bad6"
           autoComplete="name"
-          className="nl-text-input--focus-visible"
+          className="nl-text-input--focus-visible-test"
         />
       </div>
     </>

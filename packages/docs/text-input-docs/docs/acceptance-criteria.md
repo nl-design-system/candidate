@@ -157,8 +157,8 @@ Boolean (code)
   - `nl-text-input--required`
 
   **Test States**
-  - `nl-text-input--hover`
-  - `nl-text-input--focus-visible`
+  - `nl-text-input--hover-test`
+  - `nl-text-input--focus-visible-test`
 
   **Sizes**
   - `nl-text-input--xs`
@@ -204,8 +204,8 @@ Boolean (code)
 | `nl-text-input nl-text-input--disabled`                          |   ✅   |                                                                                                                           |
 | `nl-text-input nl-text-input--read-only`                         |   ✅   |                                                                                                                           |
 | `nl-text-input nl-text-input--required`                          |   ✅   |                                                                                                                           |
-| `nl-text-input nl-text-input--focus-visible`                     |   ✅   |                                                                                                                           |
-| `nl-text-input nl-text-input--hover`                             |   ✅   |                                                                                                                           |
+| `nl-text-input nl-text-input--focus-visible-test`                |   ✅   |                                                                                                                           |
+| `nl-text-input nl-text-input--hover-test`                        |   ✅   |                                                                                                                           |
 | `nl-text-input nl-text-input--invalid nl-text-input--required`   |   ✅   |                                                                                                                           |
 | `nl-text-input nl-text-input--disabled nl-text-input--required`  |   ✅   |                                                                                                                           |
 | `nl-text-input nl-text-input--read-only nl-text-input--required` |   ✅   |                                                                                                                           |
