@@ -1,6 +1,60 @@
-@use "./mixin";
-@use "./html/mixin" as mixinHTML;
-
 /*
  * Used for stories in Storybook
  */
+.nl-alert--test-focus-visible {
+  /* Approximates the browser default focus ring; the Alert has no own focus style yet */
+  outline-style: auto;
+}
+
+/*
+ * Style variation: the Icon has its own column, next to content on the document background.
+ * Same CSS as the default Alert, only other design tokens.
+ * Combine with a `nl-alert--test-icon-column-<purpose>` class for the colors of the column.
+ */
+.nl-alert--test-icon-column {
+  --nl-alert-border-radius: 0;
+  --nl-alert-border-inline-start-width: var(--basis-border-width-md);
+  --nl-alert-border-width: var(--basis-border-width-md);
+  --nl-alert-column-gap: 0;
+  --nl-alert-content-background-color: var(--basis-color-default-bg-document);
+  --nl-alert-content-padding-block-end: var(--basis-space-block-md);
+  --nl-alert-content-padding-block-start: var(--basis-space-block-md);
+  --nl-alert-content-padding-inline-end: var(--basis-space-inline-md);
+  --nl-alert-content-padding-inline-start: var(--basis-space-inline-md);
+  --nl-alert-icon-padding-block-end: var(--basis-space-block-md);
+  --nl-alert-icon-padding-block-start: var(--basis-space-block-md);
+  --nl-alert-icon-padding-inline-end: var(--basis-space-inline-md);
+  --nl-alert-icon-padding-inline-start: var(--basis-space-inline-md);
+  --nl-alert-padding-block-end: 0;
+  --nl-alert-padding-block-start: 0;
+  --nl-alert-padding-inline-end: 0;
+  --nl-alert-padding-inline-start: 0;
+}
+
+/* The column takes the border color of the purpose, the icon the background color of the content */
+.nl-alert--test-icon-column-info {
+  --nl-alert-info-icon-background-color: var(--nl-alert-info-border-color);
+  --nl-alert-info-icon-color: var(--nl-alert-content-background-color);
+}
+
+.nl-alert--test-icon-column-error {
+  --nl-alert-error-icon-background-color: var(--nl-alert-error-border-color);
+  --nl-alert-error-icon-color: var(--nl-alert-content-background-color);
+}
+
+.nl-alert--test-icon-column-success {
+  --nl-alert-success-icon-background-color: var(--nl-alert-success-border-color);
+  --nl-alert-success-icon-color: var(--nl-alert-content-background-color);
+}
+
+.nl-alert--test-icon-column-warning {
+  --nl-alert-warning-icon-background-color: var(--nl-alert-warning-border-color);
+  --nl-alert-warning-icon-color: var(--nl-alert-content-background-color);
+}
+
+/*
+ * Style variation: a thicker border at the start of the Alert.
+ */
+.nl-alert--test-border-inline-start {
+  --nl-alert-border-inline-start-width: var(--basis-border-width-lg);
+}

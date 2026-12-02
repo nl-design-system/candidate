@@ -507,6 +507,9 @@ importers:
       '@nl-design-system-candidate/alert-css':
         specifier: workspace:*
         version: link:../../components-css/alert-css
+      '@nl-design-system-candidate/heading-react':
+        specifier: workspace:*
+        version: link:../heading-react
       clsx:
         specifier: 2.1.1
         version: 2.1.1
@@ -1438,9 +1441,15 @@ importers:
       '@nl-design-system-candidate/alert-react':
         specifier: workspace:*
         version: link:../../components-react/alert-react
+      '@nl-design-system-candidate/icon-react':
+        specifier: workspace:*
+        version: link:../../components-react/icon-react
       '@storybook/react-vite':
         specifier: 10.6.7
         version: 10.6.7(@types/react-dom@18.3.7(@types/react@19.2.7))(@types/react@19.2.7)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(rollup@4.62.2)(storybook@10.6.7(@types/react@19.2.7)(prettier@3.6.2)(react@19.2.3))(supports-color@10.2.2)(typescript@5.9.3)(vite@7.3.6(@types/node@26.6.6)(sass@1.94.1)(yaml@2.9.0))
+      '@tabler/icons-react':
+        specifier: 3.35.0
+        version: 3.35.0(react@19.2.3)
       '@types/react':
         specifier: 19.2.7
         version: 19.2.7
