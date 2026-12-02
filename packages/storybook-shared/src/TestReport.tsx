@@ -2,6 +2,7 @@ import { useOf } from '@storybook/addon-docs/blocks';
 import without from 'lodash-es/without';
 import { TestResult } from './TestResult';
 import { WcagTest } from './WcagTests';
+import { versionSort } from './wcag22';
 import { PropsWithChildren } from 'react';
 
 interface Baseline {
@@ -42,6 +43,7 @@ export const isNlDesginSystemTest = (testId: string) => testId === 'https://exam
 
 interface TestReference<T = string> {
   href?: string;
+  id?: string;
   label: T;
   sortKey?: string;
 }
@@ -49,21 +51,45 @@ interface TestReference<T = string> {
 export interface AcceptanceCriterium {
   id: string;
   title: string;
+  /* WCAG success criteria have a number and a Dutch title. NL Design System criteria may refer to a WCAG number too. */
+  sc?: string;
+  nl?: { title: string };
 }
 
+/* WCAG success criteria use their W3C URL as ID, NL Design System acceptance criteria use a UUID */
+const isWcagSuccessCriterium = (ac: AcceptanceCriterium) => ac.id.startsWith('https://www.w3.org/') && !!ac.sc;
+
+const createAcceptanceCriteriaReference = (data: Map<string, AcceptanceCriterium>, id: string): TestReference => {
+  const ac = data.get(id);
+
+  if (!ac) {
+    return { id, label: `Onbekend criterium: ${id}` };
+  }
+
+  if (isWcagSuccessCriterium(ac)) {
+    return {
+      href: `https://nldesignsystem.nl/wcag/${ac.sc}`,
+      id,
+      label: `WCAG-succescriterium ${ac.sc} ${ac.nl?.title ?? ac.title}`,
+      sortKey: ac.sc,
+    };
+  }
+
+  // TODO: link to the acceptance criterium on the component page, once that URL is available in the meta parameters
+  return { id, label: ac.title };
+};
+
+/**
+ * Deduplicate the IDs, and sort WCAG success criteria by number.
+ * Other criteria keep their order (the sort is stable) and come before the WCAG success criteria.
+ */
 const createAcceptanceCriteriaReferences = (
   data: Map<string, AcceptanceCriterium>,
   list: TestReference[],
 ): TestReference[] =>
-  list.map(({ label: id }: TestReference) => {
-    const ac = data.get(id);
-    const href = ac ? `https://nldesignsystem.nl/wcag/${ac.id}` : id;
-    const label = ac ? ac.title : id;
-    return {
-      href,
-      label,
-    };
-  });
+  [...new Set(list.map(({ label }) => label))]
+    .map((id) => createAcceptanceCriteriaReference(data, id))
+    .sort((a, b) => versionSort(a.sortKey ?? '', b.sortKey ?? ''));
 
 const Heading = ({ headingLevel, children }: PropsWithChildren<{ headingLevel?: number }>) => {
   const HeadingElement = `h${headingLevel ?? 1}`;
@@ -135,15 +161,15 @@ const CommonData = () => (
   </>
 );
 
-const Result = ({ label, list, open }: { label: string; list: { href?: string; label: string }[]; open?: boolean }) =>
+const Result = ({ label, list, open }: { label: string; list: TestReference[]; open?: boolean }) =>
   list.length > 0 ? (
     <details open={open}>
       <summary>
         {label}: {list.length}
       </summary>
       <ul>
-        {list.map(({ href, label }) => {
-          return <li key={href}>{href ? <a href={href}>{label}</a> : label}</li>;
+        {list.map(({ href, id, label }) => {
+          return <li key={id ?? href ?? label}>{href ? <a href={href}>{label}</a> : label}</li>;
         })}
       </ul>
     </details>
@@ -338,7 +364,14 @@ export function TestReport() {
       <h2>Testresultaten voor acceptatiecriteria</h2>
       {CommonData()}
       {wcagStories.map((story) => {
-        return <StoryTestReport key={story.id} story={story} baseAudit={baseAudit} />;
+        return (
+          <StoryTestReport
+            key={story.id}
+            story={story}
+            baseAudit={baseAudit}
+            partialAudit={createTestResult(story.parameters?.['testResult'] || {})}
+          />
+        );
       })}
     </div>
   );
