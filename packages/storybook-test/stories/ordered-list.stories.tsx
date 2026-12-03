@@ -15,16 +15,32 @@ import { Icon } from '../../components-react/icon-react/src/icon';
 import { Link } from '../../components-react/link-react/src/link';
 import packageJSON from '../../components-react/ordered-list-react/package.json';
 import { OrderedList, OrderedListItem } from '../../components-react/ordered-list-react/src/ordered-list';
+import listAcceptanceCriteria from '../../docs/ordered-list-docs/docs/acceptance-criteria';
 import componentMarkdown from '../../docs/ordered-list-docs/docs/component.md?raw';
 import { CustomDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
-import { WCAG22_AA_LEVEL } from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
+import {
+  WCAG22_131_INFO_AND_RELATIONSHIPS,
+  WCAG22_412_NAME_ROLE_VALUE,
+  WCAG22_AA_LEVEL,
+} from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
 // import { } from '@nl-design-system-candidate/storybook-shared/src/WcagTests'; // Vul aan door toegankelijkheidsexpert
+import {
+  LargeLetterSpacingDecorator,
+  LargeLineHeightDecorator,
+  LargeWordSpacingDecorator,
+  UserPreference2rem,
+} from '@nl-design-system-candidate/storybook-shared/src/TextDecorator';
+import acceptanceCriteria from '../../docs/button-docs/stories/acceptance-criteria';
+import commonAcceptanceCriteria from '@nl-design-system-candidate/storybook-shared/src/common-acceptance-criteria';
+import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 
 const meta = {
   component: OrderedList,
   subcomponents: { OrderedListItem },
   decorators: ExampleBodyTextDecorator,
   parameters: {
+    acceptanceCriteria,
+    acceptanceCriteriaList: [...listAcceptanceCriteria, ...commonAcceptanceCriteria],
     docs: {
       components: {
         DocsStory: CustomDocsStory,
@@ -61,6 +77,7 @@ type Story = StoryObj<typeof meta>;
 
 export const OrderedListDefault: Story = {
   name: 'Ordered List',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
@@ -75,11 +92,32 @@ export const OrderedListDefault: Story = {
           'Een geordende lijst met drie items. Elk item krijgt automatisch een oplopend nummer, beginnend bij 1. De lijst is visueel herkenbaar als een geordende lijst en screenreadergebruikers horen de items in de juiste volgorde voorgelezen.',
       },
     },
+    testResult: {
+      pass: [WCAG22_412_NAME_ROLE_VALUE],
+    },
+    acceptanceCriteriaResult: {
+      pass: [
+        '13274885-a0b9-44f0-a800-500a4aecd242',
+        'bce97b91-f220-4089-9b8b-3041aff96a62',
+        '29f4e8d3-5b4c-40d1-9543-1bdf515469c3',
+        '44ad3f62-22a2-4620-ad81-850114a7eaab',
+        'c5cb6c6c-c421-478e-ba86-120b5343c7d6',
+        '9addef5f-392c-4c38-83b9-5da8636e8a3a',
+        '974b4c67-3d3a-468a-b6aa-aaacfd7a09af',
+        'cf1e4188-6212-4a1e-9a5b-01c6a97a6055',
+        '7b64f9c9-0b72-4c7f-bb60-6d32c3538be6',
+        'b5dc4cd8-3461-471d-8d70-37f4da0ab55e',
+        'b459074a-2b78-4f0a-9c7f-dad68f1afafa',
+        'e7c5e770-08ab-4882-a3ce-6b5da83e0c5f',
+        '333cbdb6-d00b-4355-a941-2562a0a4d421',
+      ],
+    },
   },
 };
 
 export const OrderedListNestedOrderedList: Story = {
   name: 'Ordered List met geneste Ordered List',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <OrderedList {...args}>
@@ -100,11 +138,18 @@ export const OrderedListNestedOrderedList: Story = {
           'Een geordende lijst met een geordende geneste lijst in een van de items. De geneste lijst begint opnieuw bij 1 en is visueel ingesprongen vergeleken met het item daarboven, zodat de verschillende niveaus goed te onderscheiden zijn.',
       },
     },
+    acceptanceCriteria: {
+      pass: ['2fe7f3cc-d765-4a06-8465-55cf18cec404', 'b306c549-a18d-4ab6-85a2-c4bbebbb9fab'],
+    },
+    testResult: {
+      pass: [WCAG22_131_INFO_AND_RELATIONSHIPS, WCAG22_412_NAME_ROLE_VALUE],
+    },
   },
 };
 
 export const OrderedListNestedUnorderedList: Story = {
   name: 'Ordered List met geneste Unordered List',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <OrderedList {...args}>
@@ -119,6 +164,9 @@ export const OrderedListNestedUnorderedList: Story = {
     </OrderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: 'b306c549-a18d-4ab6-85a2-c4bbebbb9fab',
+    },
     docs: {
       description: {
         story:
@@ -130,6 +178,7 @@ export const OrderedListNestedUnorderedList: Story = {
 
 export const OrderedListThreeLevelsNesting: Story = {
   name: 'Ordered List van drie niveaus',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <OrderedList {...args}>
@@ -150,6 +199,9 @@ export const OrderedListThreeLevelsNesting: Story = {
     </OrderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: 'b306c549-a18d-4ab6-85a2-c4bbebbb9fab',
+    },
     docs: {
       description: {
         story:
@@ -161,6 +213,7 @@ export const OrderedListThreeLevelsNesting: Story = {
 
 export const OrderedListStart: Story = {
   name: 'Ordered List met startnummer anders dan 1',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <>
@@ -173,6 +226,9 @@ export const OrderedListStart: Story = {
     </>
   ),
   parameters: {
+    acceptanceCriteria: {
+      pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
     docs: {
       description: {
         story:
@@ -184,6 +240,7 @@ export const OrderedListStart: Story = {
 
 export const OrderedListReversed: Story = {
   name: 'Ordered List met omgekeerde nummering via HTML-attribuut reversed',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <>
@@ -196,6 +253,9 @@ export const OrderedListReversed: Story = {
     </>
   ),
   parameters: {
+    acceptanceCriteria: {
+      pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
     docs: {
       description: {
         story:
@@ -207,6 +267,7 @@ export const OrderedListReversed: Story = {
 
 export const OrderedListLowercaseLetters: Story = {
   name: 'Ordered List met kleine letters via HTML-attribuut type="a"',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <OrderedList {...args} type="a">
@@ -216,6 +277,9 @@ export const OrderedListLowercaseLetters: Story = {
     </OrderedList>
   ),
   parameters: {
+    acceptanceCriteria: {
+      pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
     docs: {
       description: {
         story:
@@ -227,6 +291,7 @@ export const OrderedListLowercaseLetters: Story = {
 
 export const OrderedListUppercaseLetters: Story = {
   name: 'Ordered List met hoofdletters via HTML-attribuut type="A"',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <OrderedList {...args} type="A">
@@ -236,6 +301,9 @@ export const OrderedListUppercaseLetters: Story = {
     </OrderedList>
   ),
   parameters: {
+    acceptanceCriteria: {
+      pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
     docs: {
       description: {
         story:
@@ -247,6 +315,7 @@ export const OrderedListUppercaseLetters: Story = {
 
 export const OrderedListLowercaseRomanNum: Story = {
   name: 'Ordered List met kleine Romeinse cijfers via HTML-attribuut type="i"',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <OrderedList {...args} type="i">
@@ -256,6 +325,9 @@ export const OrderedListLowercaseRomanNum: Story = {
     </OrderedList>
   ),
   parameters: {
+    acceptanceCriteria: {
+      pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
     docs: {
       description: {
         story:
@@ -267,6 +339,7 @@ export const OrderedListLowercaseRomanNum: Story = {
 
 export const OrderedListUppercaseRomanNum: Story = {
   name: 'Ordered List met hoofdletters Romeinse cijfers via HTML-attribuut type="I"',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <OrderedList {...args} type="I">
@@ -285,8 +358,62 @@ export const OrderedListUppercaseRomanNum: Story = {
   },
 };
 
+export const OrderedListEnglish: Story = {
+  name: 'Ordered List met Engelstalige inhoud, in een Nederlandstalig document',
+  globals: { lang: 'nl', dir: 'ltr' },
+  args: {
+    lang: 'en',
+  },
+  render: (args) => (
+    <>
+      <p>In het Engels tel je zo:</p>
+      <OrderedList {...args}>
+        <OrderedListItem>One</OrderedListItem>
+        <OrderedListItem>Two</OrderedListItem>
+        <OrderedListItem>Three</OrderedListItem>
+      </OrderedList>
+    </>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['2a409ac6-531b-4d71-82cd-2b82a85b63b8'],
+    },
+    docs: {
+      description: {
+        story: 'Een geordende lijst met in een Nederlandstalige pagina, waarvan de inhoud van de lijst Engelstalig is.',
+      },
+    },
+  },
+};
+export const OrderedListEnglishItem: Story = {
+  name: 'Ordered List Items met inhoud in een andere taal, in een Nederlandstalig document',
+  globals: { lang: 'nl', dir: 'ltr' },
+  args: {},
+  render: (args) => (
+    <>
+      <p>De meest bezochte vertalingen zijn:</p>
+      <OrderedList {...args}>
+        <OrderedListItem lang="en">English</OrderedListItem>
+        <OrderedListItem lang="nl">Nederlands</OrderedListItem>
+        <OrderedListItem lang="fr">Français</OrderedListItem>
+      </OrderedList>
+    </>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['2a409ac6-531b-4d71-82cd-2b82a85b63b8'],
+    },
+    docs: {
+      description: {
+        story: 'Een geordende lijst met in een Nederlandstalige pagina, waarvan de inhoud van de lijst Engelstalig is.',
+      },
+    },
+  },
+};
+
 export const OrderedListArabicNumDirRTL: Story = {
   name: 'Ordered List met Arabische nummering via HTML-attribuut lang="ar" en schrijfrichting via HTML-attribuut dir="rtl"',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args} lang="ar" dir="rtl">
       <OrderedListItem>تحميل المستندات</OrderedListItem>
@@ -295,6 +422,9 @@ export const OrderedListArabicNumDirRTL: Story = {
     </OrderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['2a409ac6-531b-4d71-82cd-2b82a85b63b8'],
+    },
     docs: {
       description: {
         story: `Een geordende lijst die rechts-naar-links wordt weergegeven met Arabische tekst en Arabisch-Indische nummering.
@@ -367,6 +497,7 @@ Echter de HTML-attribuut \`type="i"\` heeft voorrang op de nummering, waardoor d
 
 export const OrderedListCustomMarkerLabel: Story = {
   name: 'Ordered List met Custom Marker en toegankelijke tekst die visueel verborgen is',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <OrderedList {...args}>
@@ -398,11 +529,43 @@ export const OrderedListCustomMarkerLabel: Story = {
         story: `Een geordende lijst met een icoon als marker. Het icoon is verborgen voor hulpsoftware. De betekenis van de marker wordt aangeboden als visueel verborgen tekst welke wordt opgelezen voor screenreadergebruikers. De boodschap van het icoon is toegankelijk voor alle bezoekers.`,
       },
     },
+    transcript: [
+      {
+        title: 'Safari, macOS, VoiceOver',
+        log: [
+          {
+            lang: 'en',
+            message: 'list 2 items',
+          },
+          {
+            lang: 'nl',
+            message: 'Stap 1. Verzamel documenten',
+          },
+          {
+            lang: 'en',
+            message: '1 of 2',
+          },
+          {
+            lang: 'nl',
+            message: 'Stap 2. Verzamel documenten',
+          },
+          {
+            lang: 'en',
+            message: '2 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
 export const OrderedListCustomMarkerInformativeIconAccessible: Story = {
   name: 'Ordered List met Custom Marker met informatief icoon met alternatieve tekst',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <OrderedList {...args}>
@@ -429,17 +592,52 @@ export const OrderedListCustomMarkerInformativeIconAccessible: Story = {
     </OrderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
     docs: {
       description: {
         story:
           'Een geordende lijst met een icoon als marker. Het icoon is zichtbaar voor hulpsoftware en bevat zelf de tekst die de betekenis van de marker beschrijft. Deze tekst wordt door hulpsoftware gebruikt als alternatieve tekst van het icoon. De boodschap van het icoon is toegankelijk voor alle bezoekers.',
       },
     },
+    transcript: [
+      {
+        title: 'Safari, macOS, VoiceOver',
+        log: [
+          {
+            lang: 'en',
+            message: 'list 2 items',
+          },
+          {
+            lang: 'nl',
+            message: 'Verzamel documenten',
+          },
+          {
+            lang: 'en',
+            message: '1 of 2',
+          },
+          {
+            lang: 'nl',
+            message: 'Verzamel documenten',
+          },
+          {
+            lang: 'en',
+            message: '2 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
 export const OrderedListHidden: Story = {
   name: 'Ordered List verstopt via HTML-attribuut hidden',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <OrderedList {...args} hidden>
@@ -449,6 +647,9 @@ export const OrderedListHidden: Story = {
     </OrderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['c94c4733-5390-4412-8e68-64d4500f0a07'],
+    },
     docs: {
       description: {
         story:
@@ -460,6 +661,7 @@ export const OrderedListHidden: Story = {
 
 export const OrderedListDirParentOnly: Story = {
   name: 'Ordered List met Arabische tekst waarbij HTML-attribuut dir alleen op HTML-element ol staat',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args} lang="ar" dir="rtl">
       <OrderedListItem>تحميل المستندات</OrderedListItem>
@@ -469,6 +671,9 @@ export const OrderedListDirParentOnly: Story = {
   ),
   args: {},
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['db46b84e-c927-4fe4-9129-6581d369aceb'],
+    },
     docs: {
       description: {
         story:
@@ -480,6 +685,7 @@ export const OrderedListDirParentOnly: Story = {
 
 export const OrderedListNLHTMLAll: Story = {
   name: 'Ordered List binnen `nl-html--all`',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
     <div className="nl-html nl-html--all">
       <ol>
@@ -503,6 +709,7 @@ De styling wordt behouden door de NL HTML-component, deze past de styling van de
 
 export const OrderedListNLHTMLOrderedList: Story = {
   name: 'Ordered List binnen `nl-html--ordered-list`',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
     <div className="nl-html nl-html--ordered-list">
       <ol>
@@ -526,6 +733,7 @@ De styling wordt behouden door de NL HTML-component, deze past de styling van de
 
 export const OrderedListAlternativeHTMLDivs: Story = {
   name: 'Ordered List opgebouwd met HTML-elementen div',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
     <div className="nl-ordered-list" role="list">
       <div className="nl-ordered-list__item" role="listitem">
@@ -552,6 +760,7 @@ export const OrderedListAlternativeHTMLDivs: Story = {
 
 export const OrderedListAlternativeHTMLSpans: Story = {
   name: 'Ordered List opgebouwd met HTML-elementen span',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
     <span className="nl-ordered-list" role="list">
       <span className="nl-ordered-list__item" role="listitem">
@@ -578,6 +787,7 @@ export const OrderedListAlternativeHTMLSpans: Story = {
 
 export const OrderedListHTMLParagraphsInListItem: Story = {
   name: 'Ordered List met HTML-elementen p',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem>
@@ -603,6 +813,7 @@ export const OrderedListHTMLParagraphsInListItem: Story = {
 
 export const OrderedListNLParagraphsInListItem: Story = {
   name: 'Ordered List met NL Paragraph-componenten',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem>
@@ -629,6 +840,7 @@ export const OrderedListNLParagraphsInListItem: Story = {
 
 export const OrderedListColumnLayout: Story = {
   name: 'Ordered List in column layout',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <div style={{ columns: 2 }}>
       <OrderedList {...args}>
@@ -658,6 +870,7 @@ export const OrderedListColumnLayout: Story = {
 
 export const OrderedListLongItemAcrossColumns: Story = {
   name: 'Ordered List met lange items welke doorlopen naar volgende kolom',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <div style={{ columns: 2, width: '300px' }}>
       <OrderedList {...args}>
@@ -683,6 +896,7 @@ export const OrderedListLongItemAcrossColumns: Story = {
 
 export const OrderedListHorizontalScrollMobile: Story = {
   name: 'Ordered List met horizontaal scrollen op klein scherm',
+  globals: { lang: 'nl', dir: 'ltr' },
   decorators: [
     (Story) => (
       <div
@@ -745,6 +959,7 @@ Toetsenbordgebruikers kunnen het scrollgebied bereiken met de Tab-toets en daarn
 
 export const OrderedListRichTextEditorParagraph: Story = {
   name: 'Ordered List in Rich Text Editor met HTML-elementen p',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
     <div className="nl-html nl-html--all">
       <ol role="list">
@@ -770,6 +985,7 @@ export const OrderedListRichTextEditorParagraph: Story = {
 
 export const OrderedListRichTextEditorNLParagraph: Story = {
   name: 'Ordered List in Rich Text Editor met NL Paragraph-componenten',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
     <div className="nl-html nl-html--all">
       <ol role="list">
@@ -795,6 +1011,7 @@ export const OrderedListRichTextEditorNLParagraph: Story = {
 
 export const OrderedListRichTextEditorNested: Story = {
   name: 'Ordered List in Rich Text Editor met meerdere niveaus',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
     <div className="nl-html nl-html--all">
       <ol role="list">
@@ -831,6 +1048,7 @@ export const OrderedListRichTextEditorNested: Story = {
 
 export const OrderedListCentered: Story = {
   name: 'Ordered List gecentreerd',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args} className="nl-ordered-list--example-center">
       <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
@@ -851,6 +1069,7 @@ export const OrderedListCentered: Story = {
 
 export const OrderedListIncreasedTextSpacing: Story = {
   name: 'Ordered List met vergrote tekstafstand',
+  globals: { lang: 'nl', dir: 'ltr' },
   decorators: [LargeLetterSpacingDecorator, LargeWordSpacingDecorator, LargeLineHeightDecorator],
   render: (args) => (
     <OrderedList {...args}>
@@ -881,6 +1100,7 @@ De tekstafstand is vergroot volgens [WCAG Succescriterium 1.4.12 Tekstafstand](h
 
 export const OrderedList200PercentZoom: Story = {
   name: 'Ordered List met tekst vergroot naar 200%',
+  globals: { lang: 'nl', dir: 'ltr' },
   decorators: [UserPreference2rem],
   render: (args) => (
     <OrderedList {...args}>
@@ -893,6 +1113,9 @@ export const OrderedList200PercentZoom: Story = {
   ),
   args: {},
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['3352a56a-2b68-49d9-8638-b4cd5fc4eecc'],
+    },
     docs: {
       // De decorator zet stijlen op `:root`; in een eigen iframe blijven die binnen deze story op de docs-pagina.
       story: { inline: false, iframeHeight: 240 },
@@ -906,6 +1129,7 @@ export const OrderedList200PercentZoom: Story = {
 
 export const OrderedListForcedColors: Story = {
   name: 'Ordered List in Forced Colors modus',
+  globals: { lang: 'nl', dir: 'ltr' },
   globals: { forcedColors: 'active' },
   render: (args) => (
     <OrderedList {...args}>
@@ -916,6 +1140,9 @@ export const OrderedListForcedColors: Story = {
   ),
   args: {},
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['d0f97da6-9c70-45fb-b825-b71d651942da'],
+    },
     docs: {
       description: {
         story:
@@ -927,6 +1154,7 @@ export const OrderedListForcedColors: Story = {
 
 export const OrderedListOneItem: Story = {
   name: 'Ordered List met één item',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem>
@@ -948,6 +1176,7 @@ export const OrderedListOneItem: Story = {
 
 export const OrderedListSoManyItems: Story = {
   name: 'Ordered List met zeer veel items',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem>Amsterdam</OrderedListItem>
@@ -995,7 +1224,11 @@ export const OrderedListSoManyItems: Story = {
 
 export const OrderedListVeryLargeScreen: Story = {
   name: 'Ordered List op breed scherm',
-  globals: { viewport: { value: 'desktop' } },
+  globals: {
+    lang: 'nl',
+    dir: 'ltr',
+    viewport: { value: 'desktop' },
+  },
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
@@ -1018,6 +1251,7 @@ export const OrderedListVeryLargeScreen: Story = {
 
 export const OrderedListLinkInItem: Story = {
   name: 'Ordered List met NL Link-componenten',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem>
@@ -1044,6 +1278,7 @@ export const OrderedListLinkInItem: Story = {
 
 export const OrderedListTableInItem: Story = {
   name: 'Ordered List met tabel',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem>Kies het reisdocument dat je wilt aanvragen</OrderedListItem>
@@ -1078,6 +1313,7 @@ export const OrderedListTableInItem: Story = {
   ),
   args: {},
   parameters: {
+    acceptanceCriteriaResult: ['b306c549-a18d-4ab6-85a2-c4bbebbb9fab'],
     docs: {
       description: {
         story:
@@ -1089,6 +1325,7 @@ export const OrderedListTableInItem: Story = {
 
 export const OrderedListReversedAndStart: Story = {
   name: 'Ordered List met HTML-attributen reversed en start',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <>
       <p>Rotondekunstprijs prijswinnaars pagina 2 van 3:</p>
@@ -1101,6 +1338,9 @@ export const OrderedListReversedAndStart: Story = {
   ),
   args: {},
   parameters: {
+    acceptanceCriteria: {
+      pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
     docs: {
       description: {
         story:
@@ -1112,6 +1352,7 @@ export const OrderedListReversedAndStart: Story = {
 
 export const OrderedListUpperCaseAlphabeticAndStart: Story = {
   name: 'Ordered List met HTML-attributen type="A" en start',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args} type="A" start={4}>
       <OrderedListItem>Aanvraag indienen</OrderedListItem>
@@ -1121,6 +1362,9 @@ export const OrderedListUpperCaseAlphabeticAndStart: Story = {
   ),
   args: {},
   parameters: {
+    acceptanceCriteria: {
+      pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
     docs: {
       description: {
         story:
@@ -1132,6 +1376,7 @@ export const OrderedListUpperCaseAlphabeticAndStart: Story = {
 
 export const OrderedListLangArabicReversed: Story = {
   name: 'Ordered List met HTML-attributen lang="ar" en reversed',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args} lang="ar" dir="rtl" reversed>
       <OrderedListItem>تحميل المستندات</OrderedListItem>
@@ -1141,6 +1386,9 @@ export const OrderedListLangArabicReversed: Story = {
   ),
   args: {},
   parameters: {
+    acceptanceCriteria: {
+      pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
     docs: {
       description: {
         story:
@@ -1153,6 +1401,7 @@ export const OrderedListLangArabicReversed: Story = {
 export const OrderedListCssResetFull: Story = {
   name: 'Ordered List met CSS reset op component en thema',
   decorators: [CandidateDisableCssDecorator],
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
@@ -1173,6 +1422,7 @@ export const OrderedListCssResetFull: Story = {
 
 export const OrderedListCssResetComponent: Story = {
   name: 'Ordered List met CSS reset op component',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
     <ol role="list">
       <li>Paspoortfoto, niet ouder dan 6 maanden</li>
@@ -1193,7 +1443,11 @@ export const OrderedListCssResetComponent: Story = {
 
 export const OrderedListCssResetTheme: Story = {
   name: 'Ordered List met CSS reset op thema',
-  globals: { storyRootClassname: '' },
+  globals: {
+    lang: 'nl',
+    dir: 'ltr',
+    storyRootClassname: '',
+  },
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
@@ -1214,6 +1468,7 @@ export const OrderedListCssResetTheme: Story = {
 
 export const OrderedListInvalidCssValues: Story = {
   name: 'Ordered List met ongeldige CSS voor alle properties',
+  globals: { lang: 'nl', dir: 'ltr' },
   decorators: [
     createCustomPropertiesDecorator({
       '--nl-ordered-list-color': '10px',
