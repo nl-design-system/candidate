@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { ExampleBodyTextDecorator } from '@nl-design-system-candidate/storybook-shared/src/ExampleBodyTextDecorator';
 import '../../components-css/button-css/src/button.scss';
+import '../../components-css/form-field-description-css/src/form-field-description.scss';
 import '../../components-css/form-field-error-message-css/src/form-field-error-message.scss';
 import '../../components-css/text-input-css/src/text-input.scss';
 import '../../components-css/text-input-css/src/html/text-input.scss';
@@ -135,9 +136,13 @@ export const TextInputWithPlaceholder: Story = {
       <div>
         <label htmlFor="25afdd81-db76-4987-ad47-4473b9dc3483">Postcode</label>
       </div>
+      <FormFieldDescription id="25afdd81-db76-4987-ad47-4473b9dc3483-description">
+        Een postcode bestaat uit 4 cijfers en 2 letters, bijvoorbeeld 1234 AB.
+      </FormFieldDescription>
       <div>
         <TextInput
           id="25afdd81-db76-4987-ad47-4473b9dc3483"
+          aria-describedby="25afdd81-db76-4987-ad47-4473b9dc3483-description"
           autoComplete="postal-code"
           placeholder="1234 AB"
           valueSize="xs"
@@ -149,7 +154,7 @@ export const TextInputWithPlaceholder: Story = {
     docs: {
       description: {
         story:
-          'Een Text Input met een voorbeeld van de waarde als placeholder. De placeholder heeft voldoende contrast met de achtergrond.',
+          'Een Text Input met een voorbeeld van de waarde als placeholder. De placeholder heeft voldoende contrast met de achtergrond. De uitleg staat in een Form Field Description, want de placeholder verdwijnt zodra je iets invult.',
       },
     },
     status: { type: [] },
@@ -549,7 +554,7 @@ export const TextInputInvalid: Story = {
         <label htmlFor="909618e5-1f05-4ef6-b82c-1ce0459fff56">E-mailadres</label>
       </div>
       <FormFieldErrorMessage contentId="909618e5-1f05-4ef6-b82c-1ce0459fff56-error">
-        Vul een e-mailadres in zoals naam@example.com.
+        Het e-mailadres is niet compleet. Vul een e-mailadres in zoals naam@example.com.
       </FormFieldErrorMessage>
       <div>
         <TextInput
@@ -1061,8 +1066,16 @@ export const TextInputTypeDate: Story = {
       <div>
         <label htmlFor="5b8c8fd1-2b94-4753-a15c-18c9aa35588b">Geboortedatum</label>
       </div>
+      <FormFieldDescription id="5b8c8fd1-2b94-4753-a15c-18c9aa35588b-description">
+        Vul de datum in waarop je geboren bent.
+      </FormFieldDescription>
       <div>
-        <TextInput id="5b8c8fd1-2b94-4753-a15c-18c9aa35588b" autoComplete="bday" type="date" />
+        <TextInput
+          id="5b8c8fd1-2b94-4753-a15c-18c9aa35588b"
+          aria-describedby="5b8c8fd1-2b94-4753-a15c-18c9aa35588b-description"
+          autoComplete="bday"
+          type="date"
+        />
       </div>
     </>
   ),
@@ -1070,7 +1083,7 @@ export const TextInputTypeDate: Story = {
     docs: {
       description: {
         story:
-          'Een Text Input met `type="date"`. Dit wordt ondersteund door de Text Input, maar voor optimale gebruiksvriendelijkheid en toegankelijkheid raden we aan om een Date Picker of een Date Input Group te gebruiken.',
+          'Een Text Input met `type="date"`. Dit wordt ondersteund door de Text Input, maar voor optimale gebruiksvriendelijkheid en toegankelijkheid raden we aan om een Date Picker of een Date Input Group te gebruiken. De volgorde van dag, maand en jaar hangt af van de taal van de browser, niet van de taal van de pagina.',
       },
     },
     status: { type: [] },
