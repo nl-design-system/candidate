@@ -18,7 +18,7 @@
   }
 }
 
-.nl-text-input:focus-visible {
+.nl-text-input:where(:focus-visible) {
   @include mixin.nl-text-input--focus-visible;
 }
 
@@ -26,11 +26,13 @@
   @include mixin.nl-text-input--invalid;
 }
 
-.nl-text-input:where([readonly], .nl-text-input--read-only) {
+.nl-text-input--read-only,
+.nl-text-input:where([readonly]) {
   @include mixin.nl-text-input--read-only;
 }
 
-.nl-text-input:where(:disabled, .nl-text-input--disabled) {
+.nl-text-input--disabled,
+.nl-text-input:where(:disabled) {
   @include mixin.nl-text-input--disabled;
 }
 
@@ -76,7 +78,8 @@
     @include mixin.nl-text-input--forced-colors;
   }
 
-  .nl-text-input:where(:disabled, .nl-text-input--disabled) {
+  .nl-text-input--disabled,
+  .nl-text-input:where(:disabled) {
     @include mixin.nl-text-input--forced-colors-disabled;
   }
 }
