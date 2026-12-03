@@ -1,0 +1,96 @@
+/* stylelint-disable selector-class-pattern */
+.sbdocs {
+  --ma-user-input-badge-background-color: silver;
+  --ma-user-input-badge-color: black;
+  --ma-user-input-badge-border-radius: 0.25rem;
+  --ma-user-input-badge-padding-block: 0.2rem;
+  --ma-user-input-badge-padding-inline: 0.4rem;
+  --ma-user-input-badge-border-width: 1px;
+  --ma-user-input-badge-border-color: #333;
+  --ma-chat-message-arrow-size: 8px;
+  --ma-chat-message-arrow-border-color: #eee;
+  --ma-chat-message-color: black;
+  --ma-chat-message-background-color: #eee;
+  --ma-chat-message-border-color: #eee;
+  --ma-chat-message-border-width: 1px;
+}
+
+.ma-chat-message {
+  background-color: var(--ma-chat-message-background-color);
+  border-color: var(--ma-chat-message-border-color);
+  border-radius: 0.25rem;
+  border-style: solid;
+  border-width: var(--ma-chat-message-border-width);
+  color: var(--ma-chat-message-color);
+  display: inline-block;
+  margin-block: 0;
+  margin-inline: 0;
+  padding-block: 1em;
+  padding-inline: 1em;
+  position: relative;
+}
+
+.ma-chat-message__arrow {
+  /* Private variable: default arrow size */
+  --_ma-chat-message-arrow-border-color: var(--ma-chat-message-arrow-border-color, currentColor);
+
+  block-size: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: var(--ma-chat-message-arrow-size, var(--_ma-chat-message-arrow-size));
+  box-sizing: content-box;
+  inline-size: 0;
+  position: absolute;
+
+  @media (forced-colors: active) {
+    --_utrecht-tooltip-arrow-border-color: CanvasText;
+
+    /* Disable `forced-color-adjust`, because otherwise transparent is rendered as a solid color. */
+    border-color: transparent;
+    forced-color-adjust: none;
+  }
+}
+
+.ma-chat-message__arrow--inline-start {
+  /* Adapted from: @mixin utrecht-tooltip__arrow--inline-end */
+  border-inline-end-color: var(--_ma-chat-message-arrow-border-color);
+  border-inline-start-width: 0;
+  inset-block-start: calc(var(--ma-user-input-badge-border-radius, 0) / 2 + var(--ma-chat-message-border-width, 0));
+  inset-inline-end: 100%;
+}
+
+.ma-chat-message__arrow--inline-end {
+  /* Adapted from: @mixin utrecht-tooltip__arrow--inline-start */
+  border-inline-end-width: 0;
+  border-inline-start-color: var(--_ma-chat-message-arrow-border-color);
+  inset-block-start: calc(50% - var(--ma-chat-message-arrow-size, 0.5rem));
+  inset-inline-start: 100%;
+}
+
+/* Copied from "User Input Badge": https://github.com/nl-design-system/documentatie/blob/16246a21357769a28878b8bbc33122715a82e75b/packages/documentation-components/src/user-input-badge/user-input-badge.css */
+.ma-user-input-badge {
+  background-color: var(--ma-user-input-badge-background-color);
+  border-color: var(--ma-user-input-badge-border-color);
+  border-radius: var(--ma-user-input-badge-border-radius);
+  border-style: solid;
+  border-width: var(--ma-user-input-badge-border-width, 1px);
+  box-shadow: inset 0 calc(-1 * var(--ma-user-input-badge-border-width, 1px)) 0 var(--ma-user-input-badge-border-color);
+  color: var(--ma-user-input-badge-color);
+  font-family: var(--ma-user-input-badge-font-family, monospace);
+  font-size: var(--ma-user-input-badge-font-size);
+  padding-block: var(--ma-user-input-badge-padding-block);
+  padding-inline: var(--ma-user-input-badge-padding-inline);
+}
+
+.ma-transcript-list {
+  list-style: none;
+  margin-block: 0;
+  margin-inline: 0;
+  padding-block: 1em;
+  padding-inline: 1em;
+  padding-inline-start: 1em;
+}
+
+.ma-transcript-list__item + .ma-transcript-list__item {
+  margin-block-start: 1em;
+}

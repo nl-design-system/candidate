@@ -4,6 +4,7 @@ import { AcceptanceCriteriaStoryChecklist } from './AcceptanceCriteriaChecklist'
 import { AcceptanceCriterium, createTestResult, StoryFailReport, StoryTestReport } from './TestReport';
 import { TestResult } from './TestResult';
 import { successCriteriaMap as wcagAcceptanceCriteria } from './wcag22';
+import { TranscriptDocs } from './TranscriptDocs';
 
 export interface CustomDocsStoryParameters {
   /**
@@ -77,6 +78,7 @@ export const CustomDocsStory = (props: DocsStoryProps) => {
         heading="Testresultaten van toegankelijkheidsspecialist"
         headingLevel={4}
       />
+      <TranscriptDocs {...props} />
     </div>
   );
 };
