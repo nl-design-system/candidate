@@ -223,7 +223,7 @@ export const TextInputTypeUrl: Story = {
         <TextInput
           id="d32c9ae9-9723-4d2c-a64a-806ea8fe3b1c"
           autoComplete="url"
-          defaultValue="https://example.com/fietsen"
+          defaultValue="https://example.fi"
           type="url"
         />
       </div>
