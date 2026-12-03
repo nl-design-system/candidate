@@ -62,7 +62,7 @@ const meta = {
         },
       ],
     },
-  }),
+  },
   title: 'Componenten/Ordered List',
 } satisfies Meta<typeof OrderedList>;
 
