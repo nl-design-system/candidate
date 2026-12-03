@@ -330,6 +330,34 @@ export const TextInputTypePassword: Story = {
   },
 };
 
+export const TextInputTypePasswordAndAutocompleteNewPassword: Story = {
+  name: 'Text Input met type password en autocomplete new-password',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="3c92f5b8-9eda-4ef5-9593-bcafa18f3eb5">Nieuw wachtwoord</label>
+      </div>
+      <div>
+        <TextInput
+          id="3c92f5b8-9eda-4ef5-9593-bcafa18f3eb5"
+          autoComplete="new-password"
+          defaultValue="geheim"
+          type="password"
+        />
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Een Text Input voor een nieuw wachtwoord. De ingevulde tekens worden niet getoond. De browser kan het veld automatisch invullen.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
 export const TextInputPasswordVisible: Story = {
   name: 'Text Input met een zichtbaar wachtwoord',
   render: () => (
@@ -359,41 +387,39 @@ export const TextInputPasswordVisible: Story = {
   },
 };
 
-const PasswordToggleExample = () => {
-  const [passwordVisible, setPasswordVisible] = useState(false);
-  return (
-    <div>
-      <div>
-        <label htmlFor="3e65fe89-4b45-491d-867c-974512c959ae">Wachtwoord</label>
-      </div>
-      <div>
-        <TextInput
-          id="3e65fe89-4b45-491d-867c-974512c959ae"
-          autoComplete="current-password"
-          defaultValue="O0Il1fi"
-          passwordVisible={passwordVisible}
-          type="password"
-        />
-      </div>
-      <p>
-        <Button
-          aria-controls="3e65fe89-4b45-491d-867c-974512c959ae"
-          pressed={passwordVisible}
-          purpose="secondary"
-          toggle
-          type="button"
-          onClick={() => setPasswordVisible(!passwordVisible)}
-        >
-          Toon wachtwoord
-        </Button>
-      </p>
-    </div>
-  );
-};
-
 export const TextInputPasswordToggle: Story = {
   name: 'Text Input met een knop om het wachtwoord te tonen',
-  render: () => <PasswordToggleExample />,
+  render: () => {
+    const [passwordVisible, setPasswordVisible] = useState(false);
+    return (
+      <div>
+        <div>
+          <label htmlFor="3e65fe89-4b45-491d-867c-974512c959ae">Wachtwoord</label>
+        </div>
+        <div>
+          <TextInput
+            id="3e65fe89-4b45-491d-867c-974512c959ae"
+            autoComplete="current-password"
+            defaultValue="O0Il1fi"
+            passwordVisible={passwordVisible}
+            type="password"
+          />
+        </div>
+        <p>
+          <Button
+            aria-controls="3e65fe89-4b45-491d-867c-974512c959ae"
+            pressed={passwordVisible}
+            purpose="secondary"
+            toggle
+            type="button"
+            onClick={() => setPasswordVisible(!passwordVisible)}
+          >
+            Toon wachtwoord
+          </Button>
+        </p>
+      </div>
+    );
+  },
   parameters: {
     docs: {
       description: {
@@ -433,11 +459,11 @@ export const TextInputUnmistakable: Story = {
 };
 
 export const TextInputUnmistakableReadOnly: Story = {
-  name: 'Text Input read-only met een toegangstoken',
+  name: 'Text Input read-only met een "access token"',
   render: () => (
     <>
-      <div>
-        <label htmlFor="97a03dbe-4fe4-4e52-8d0e-f8299552475e">Toegangstoken</label>
+      <div lang="en">
+        <label htmlFor="97a03dbe-4fe4-4e52-8d0e-f8299552475e">Access token</label>
       </div>
       <div>
         <TextInput
@@ -455,7 +481,7 @@ export const TextInputUnmistakableReadOnly: Story = {
     docs: {
       description: {
         story:
-          'Een read-only Text Input met een toegangstoken dat je kunt lezen en kopiëren. Het token bevat tekens die je snel verwart, zoals `O` en `0`, `I`, `l` en `1`, en `rn` en `m`. Een monospace-lettertype geeft elk teken dezelfde breedte en dit lettertype geeft de nul een streep, zodat je het token teken voor teken kunt overnemen. Tekens worden niet als ligatuur getoond.',
+          'Een read-only Text Input met een access token dat je kunt lezen en kopiëren. Het token bevat tekens die je snel verwart, zoals `O` en `0`, `I`, `l` en `1`, en `rn` en `m`. Een monospace-lettertype geeft elk teken dezelfde breedte en dit lettertype geeft de nul een streep, zodat je het token teken voor teken kunt overnemen. Tekens worden niet als ligatuur getoond.',
       },
     },
     status: { type: [] },
@@ -564,7 +590,7 @@ export const TextInputDisabled: Story = {
     docs: {
       description: {
         story:
-          'Een Text Input die je niet kunt gebruiken. De Text Input is niet bereikbaar met het toetsenbord, en heeft bij hover geen andere styling.',
+          'Een Text Input die je niet kunt gebruiken. De Text Input is niet bereikbaar met het toetsenbord, en heeft bij hover geen andere styling. De muisaanwijzer verandert in een "verboden" symbool, zodat je ziet dat je de Text Input niet kunt gebruiken.',
       },
     },
     status: { type: [] },
@@ -609,8 +635,11 @@ export const TextInputRequired: Story = {
   parameters: {
     docs: {
       description: {
-        story:
-          'Een Text Input die ingevuld moet worden. Hulpsoftware meldt dat het veld verplicht is. Het label maakt dit ook zichtbaar duidelijk, want `required` heeft geen eigen styling.',
+        story: `
+      Een Text Input die ingevuld moet worden. Hulpsoftware meldt dat het veld verplicht is. Het label maakt dit ook zichtbaar duidelijk, want \`required\` heeft geen eigen styling.
+
+    De Text Input ziet er niet uit als invalid. De Text Input maakt standaard geen gebruik van CSS \`:invalid\` en \`:user-invalid\`.
+    `,
       },
     },
     status: { type: [] },
@@ -627,13 +656,37 @@ export const TextInputSizeAttribute: Story = {
       <div>
         <TextInput id="400ef6b3-1c52-41f9-9f7b-ef65c0da7111" defaultValue="NL91ABNA0417164300" size={20} />
       </div>
+      <div>
+        <label htmlFor="b3e4f30e-71ea-4c65-8235-edfb22d46f1c">Voornaam</label>
+      </div>
+      <div>
+        <TextInput id="b3e4f30e-71ea-4c65-8235-edfb22d46f1c" autoComplete="given-name" />
+      </div>
+      <div>
+        <label htmlFor="56b49c77-99c5-46a4-bc59-f9ecc0f934d0">Straatnaam</label>
+      </div>
+      <div>
+        <TextInput id="56b49c77-99c5-46a4-bc59-f9ecc0f934d0" autoComplete="address-line1" size={30} />
+      </div>
+      <div>
+        <label htmlFor="2e401c22-3ea6-4e6b-9650-a31734ac023b">Huisnummer</label>
+      </div>
+      <div>
+        <TextInput id="2e401c22-3ea6-4e6b-9650-a31734ac023b" size={5} />
+      </div>
+      <div>
+        <label htmlFor="26e20f57-e176-4efc-9ee2-d78ebe9a3c72">Plaats</label>
+      </div>
+      <div>
+        <TextInput id="26e20f57-e176-4efc-9ee2-d78ebe9a3c72" autoComplete="address-level2" size={999} />
+      </div>
     </>
   ),
   parameters: {
     docs: {
       description: {
         story:
-          'Een Text Input met het `size` HTML-attribuut. Het invoerveld is ongeveer 20 tekens breed, zodat het IBAN van 18 tekens er helemaal in past.',
+          'Text Inputs met het `size` HTML-attribuut. De breedte past bij de verwachte lengte van de waarde: een IBAN (`size="20"`), een straatnaam (`size="30"`) en een huisnummer (`size="5"`). Zonder `size` gebruikt de browser een standaardbreedte van 20 tekens, net als bij het IBAN. Ook met een heel grote `size` (`999`) wordt de Text Input niet breder dan de beschikbare ruimte.',
       },
     },
     status: { type: [] },
@@ -887,7 +940,33 @@ export const TextInputForcedColorsMode: Story = {
     status: { type: [] },
   },
 };
-
+export const TextInputFocusVisibleAndHover: Story = {
+  name: 'Text Input met focus-visible en hover styling',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="cc3ca77a-7a33-4c1e-bd68-fcb6b589e13e">Naam</label>
+      </div>
+      <div>
+        <TextInput
+          id="cc3ca77a-7a33-4c1e-bd68-fcb6b589e13e"
+          autoComplete="name"
+          className="nl-text-input--focus-visible-test nl-text-input--hover-test"
+          defaultValue="Jan Jansen"
+        />
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Een Text Input met zowel de focus-visible styling (gestreepte focusring) als de hover styling (dikkere rand). De focusring is zichtbaar, ook als de muis eroverheen gaat.',
+      },
+    },
+    status: { type: [] },
+  },
+};
 export const TextInputHTMLClasses: Story = {
   name: 'Text Input zonder class names met nl-html--text-input',
   render: () => (
@@ -910,13 +989,19 @@ export const TextInputHTMLClasses: Story = {
       <div>
         <input id="1246d405-a7ea-4d18-8385-90ee213cf55f" autoComplete="tel" disabled type="tel" />
       </div>
+      <div>
+        <label htmlFor="a0e7a014-2176-463f-b611-821c9fddca87">Klantnummer</label>
+      </div>
+      <div>
+        <input id="a0e7a014-2176-463f-b611-821c9fddca87" defaultValue="123456789" readOnly type="text" />
+      </div>
     </div>
   ),
   parameters: {
     docs: {
       description: {
         story:
-          'Invoervelden zonder eigen class names krijgen de styling van de Text Input. De states, zoals invalid en disabled, en de types worden automatisch herkend.',
+          'Invoervelden zonder eigen class names krijgen de styling van de Text Input. De states worden automatisch herkend: het e-mailadres is invalid, het telefoonnummer is disabled en het klantnummer is read-only.',
       },
     },
     status: { type: [] },
