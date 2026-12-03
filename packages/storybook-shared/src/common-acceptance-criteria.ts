@@ -158,12 +158,36 @@ const data: AcceptanceCriterium[] = [
     title: 'De design tokens van het Voorbeeld thema voldoen aan alle eisen.',
   },
   {
+    id: 'c94c4733-5390-4412-8e68-64d4500f0a07',
+    sc: '',
+    context: ['component'],
+    status: '',
+    tags: ['developer'],
+    title: 'Het globale HTML-attribuut "hidden" werkt op alle onderdelen van de component.',
+  },
+  {
     id: 'ff8df8c2-e4d2-44b2-a2c2-a29ff9c02c50',
     sc: '',
     context: ['component'],
     status: '',
     tags: ['developer'],
     title: 'De design tokens hebben metadata in `tokens.json`',
+  },
+  {
+    id: 'fa9cd3f7-17e1-4cfb-8593-315a080af636',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'De component ondersteunt relevante semantische HTML-elementen en de gebruikelijke HTML-attributen.',
+  },
+  {
+    id: 'b306c549-a18d-4ab6-85a2-c4bbebbb9fab',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'Relevante componenten kunnen genest worden binnen de component.',
   },
 ];
 
