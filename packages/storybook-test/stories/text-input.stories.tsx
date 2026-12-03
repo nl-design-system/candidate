@@ -1089,3 +1089,181 @@ export const TextInputTypeDate: Story = {
     status: { type: [] },
   },
 };
+
+export const TextInputValueSizeXs: Story = {
+  name: 'Text Input met valueSize xs',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="8ee70812-e47a-450f-a8a5-f589b264bba6">Huisnummer</label>
+      </div>
+      <FormFieldDescription id="8ee70812-e47a-450f-a8a5-f589b264bba6-description">
+        Met toevoeging, bijvoorbeeld 12a.
+      </FormFieldDescription>
+      <div>
+        <TextInput
+          id="8ee70812-e47a-450f-a8a5-f589b264bba6"
+          aria-describedby="8ee70812-e47a-450f-a8a5-f589b264bba6-description"
+          defaultValue="12a"
+          valueSize="xs"
+        />
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Een Text Input met `valueSize="xs"`, voor een heel korte waarde zoals een huisnummer. De breedte past bij de verwachte lengte van de waarde.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputValueSizeSm: Story = {
+  name: 'Text Input met valueSize sm',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="b83a479e-dd17-4379-9214-d6b540292901">Postcode</label>
+      </div>
+      <FormFieldDescription id="b83a479e-dd17-4379-9214-d6b540292901-description">
+        Een postcode bestaat uit 4 cijfers en 2 letters, bijvoorbeeld 1234 AB.
+      </FormFieldDescription>
+      <div>
+        <TextInput
+          id="b83a479e-dd17-4379-9214-d6b540292901"
+          aria-describedby="b83a479e-dd17-4379-9214-d6b540292901-description"
+          autoComplete="postal-code"
+          defaultValue="1234 AB"
+          valueSize="sm"
+        />
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Een Text Input met `valueSize="sm"`, voor een korte waarde zoals een postcode. De breedte past bij de verwachte lengte van de waarde.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputValueSizeMd: Story = {
+  name: 'Text Input met valueSize md',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="34abd294-1188-4d3a-ab6e-ab3c46db2f9e">Telefoonnummer</label>
+      </div>
+      <div>
+        <TextInput
+          id="34abd294-1188-4d3a-ab6e-ab3c46db2f9e"
+          autoComplete="tel"
+          defaultValue="06 12345678"
+          type="tel"
+          valueSize="md"
+        />
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Een Text Input met `valueSize="md"`, voor een waarde van gemiddelde lengte zoals een telefoonnummer. De breedte past bij de verwachte lengte van de waarde.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputValueSizeLg: Story = {
+  name: 'Text Input met valueSize lg',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="4384a6c6-2466-46ec-880f-74dc41010217">E-mailadres</label>
+      </div>
+      <div>
+        <TextInput
+          id="4384a6c6-2466-46ec-880f-74dc41010217"
+          autoComplete="email"
+          defaultValue="jan.jansen@example.fi"
+          type="email"
+          valueSize="lg"
+        />
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Een Text Input met `valueSize="lg"`, voor een langere waarde zoals een e-mailadres. De breedte past bij de verwachte lengte van de waarde.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputValueSizeXl: Story = {
+  name: 'Text Input met valueSize xl',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="b88edf40-6dba-4dcf-8d4f-566f518fc903">Website</label>
+      </div>
+      <div>
+        <TextInput
+          id="b88edf40-6dba-4dcf-8d4f-566f518fc903"
+          autoComplete="url"
+          defaultValue="https://www.example.fi"
+          type="url"
+          valueSize="xl"
+        />
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Een Text Input met `valueSize="xl"`, voor een lange waarde zoals het adres van een website. De breedte past bij de verwachte lengte van de waarde.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputValueSizeStretch: Story = {
+  name: 'Text Input met valueSize stretch',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="ac752af2-9407-4b5a-ae9d-e02d7a7df048">Naam van de organisatie</label>
+      </div>
+      <div>
+        <TextInput
+          id="ac752af2-9407-4b5a-ae9d-e02d7a7df048"
+          autoComplete="organization"
+          defaultValue="Stichting Voorbeeld voor Toegankelijke Digitale Dienstverlening"
+          valueSize="stretch"
+        />
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Een Text Input met `valueSize="stretch"`, voor een waarde waarvan de lengte heel verschillend kan zijn, zoals de naam van een organisatie. De Text Input is zo breed als de beschikbare ruimte.',
+      },
+    },
+    status: { type: [] },
+  },
+};
