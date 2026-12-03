@@ -258,6 +258,25 @@ Test dat de button als één geheel getoond wordt, waarbij "Vorige pagina:" en "
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message: 'Vorige Pagina: Hoofdstuk 2',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -307,6 +326,25 @@ In dit voorbeeld de tekst met de line break in de \`<span class="nl-button__labe
       ],
     },
   },
+  transcripts: [
+    {
+      title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+      date: '2026-12-03',
+      log: [
+        {
+          key: 'Tab',
+        },
+        {
+          lang: 'nl',
+          message: 'Vorige Pagina: Hoofdstuk 2',
+        },
+        {
+          lang: 'en',
+          message: 'button',
+        },
+      ],
+    },
+  ],
 };
 
 export const ButtonIconStart: Story = {
@@ -351,6 +389,25 @@ export const ButtonIconStart: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message: 'Vorige',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -396,6 +453,25 @@ export const ButtonIconEnd: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message: 'Vorige',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -441,6 +517,25 @@ export const ButtonInformativeIconStart: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message: 'Facebook Volg ons',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -486,6 +581,25 @@ export const ButtonInformativeIconEnd: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message: 'Afspelen Dubbele snelheid',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -527,6 +641,25 @@ export const ButtonIconStartEmoji: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message: 'Like',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -570,6 +703,21 @@ export const ButtonIconEndEmoji: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'en',
+            message: 'Ship it!, button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -621,6 +769,47 @@ export const ButtonInformativeIconStartAndEnd: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        note: "Wanneer je de button activeert, dan wordt het nieuwe label automatisch voorgelezen. Helaas niet in de goede taal: 'Toegevoegd Winkelmandje' wordt in onbegrijpelijk Engels uitgesproken.",
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message: 'Toevoegen Winkelmandje',
+          },
+          {
+            lang: 'en',
+            message: 'toggle button',
+          },
+          {
+            key: 'Enter',
+          },
+          {
+            lang: 'en',
+            message: 'Toegevoegd Winkelmandje',
+          },
+          {
+            key: 'Tab',
+          },
+          {
+            key: 'Shift+Tab',
+          },
+          {
+            lang: 'nl',
+            message: 'Toegevoegd Winkelmandje',
+          },
+          {
+            lang: 'en',
+            message: 'selected, toggle button',
+          },
+        ],
+      },
+    ],
   },
   render: function Render(args) {
     const [updatedArgs, updateArgs] = useArgs();
@@ -644,6 +833,25 @@ export const ButtonInformativeIconStartAndEnd: Story = {
 
     return <ButtonComponent {...args} {...updatedArgs} onClick={onClick} />;
   },
+  transcripts: [
+    {
+      title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+      date: '2026-12-03',
+      log: [
+        {
+          key: 'Tab',
+        },
+        {
+          lang: 'nl',
+          message: 'Toevoegen Winkelmandje',
+        },
+        {
+          lang: 'en',
+          message: 'toggle button',
+        },
+      ],
+    },
+  ],
 };
 
 export const ButtonMultilineIconStart: Story = {
@@ -697,6 +905,27 @@ export const ButtonMultilineIconStart: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        note: "'KB' wordt uitgesproken als kilobyte",
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message:
+              'Verwijder, Overzicht uitvoerbaarheid Inzicht in effecten van beleid op de uitvoering en de beleidsruimte voor de komende jaren.pdf PDF, 403 kilobyte',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -743,6 +972,27 @@ export const ButtonMultilineIconEnd: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        note: "'KB' wordt uitgesproken als kilobyte",
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message:
+              'Open, Overzicht uitvoerbaarheid Inzicht in effecten van beleid op de uitvoering en de beleidsruimte voor de komende jaren.pdf PDF, 403 kilobyte',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -788,6 +1038,25 @@ export const ButtonUtrechtIconStart: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message: 'Toegankelijkheid',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -833,6 +1102,25 @@ export const ButtonUtrechtIconEnd: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message: 'Toegankelijkheid',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -874,6 +1162,25 @@ export const ButtonLargeText: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message: 'Verzenden',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -916,6 +1223,21 @@ export const ButtonDifferentLanguage: Story = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'en',
+            message: 'Switch to English, button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -957,6 +1279,25 @@ export const ButtonVeryLongName = {
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'nl',
+            message: 'Een knop met erg lange content, de button groeit mee met de content',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -1005,6 +1346,25 @@ Het moet mogelijk zijn de \`lang\` en \`dir\` attribuut in te stellen.`,
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'ar',
+            message: 'التبديل إلى اللغة العربية',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
   status: { type: [] },
 };
@@ -1057,6 +1417,25 @@ Het moet mogelijk zijn de \`lang\` en \`dir\` attribuut in te stellen.`,
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'ar',
+            message: 'الصفحة السابقة',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
   status: { type: [] },
 };
@@ -1110,6 +1489,25 @@ Het moet mogelijk zijn de \`lang\` en \`dir\` attribuut in te stellen.`,
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'ar',
+            message: 'الصفحة التالية',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
   status: { type: [] },
 };
@@ -1155,6 +1553,25 @@ Het moet mogelijk zijn het \`lang\` attribute en de \`writing-mode: 'vertical-rl
         WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            key: 'Tab',
+          },
+          {
+            lang: 'ja',
+            message: 'これはテストテキスト。日本語は楽しいです。',
+          },
+          {
+            lang: 'en',
+            message: 'button',
+          },
+        ],
+      },
+    ],
   },
   status: { type: [] },
 };
