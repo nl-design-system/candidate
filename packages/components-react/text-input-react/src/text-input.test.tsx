@@ -118,6 +118,16 @@ describe('Text Input', () => {
 
       expect(screen.getByRole('textbox', { name: 'Naam' })).toBeInTheDocument();
     });
+    it('has an accessible name via a label with a nested input', () => {
+      render(
+        <label>
+          Naam
+          <TextInput />
+        </label>,
+      );
+
+      expect(screen.getByRole('textbox', { name: 'Naam' })).toBeInTheDocument();
+    });
 
     it.each<[TextInputType, string | null]>([
       ['text', null],
