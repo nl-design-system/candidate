@@ -36,18 +36,15 @@
 }
 
 @mixin nl-text-input__placeholder {
-  color: var(--nl-text-input-placeholder-color, var(--nl-text-input-color));
+  color: var(--nl-text-input-placeholder-color);
 
   /* Firefox lowers the placeholder opacity by default, revert that effect to avoid color contrast issues. */
   opacity: 100%;
 }
 
-/* State tokens fall back to the default tokens.
- * Do not use this state when the component is not interactive, for example when it is disabled or readonly.
- * 
- */
+/* Do not use this state when the component is not interactive, for example when it is disabled or readonly. */
 @mixin nl-text-input--hover {
-  --_nl-text-input-border-width: var(--nl-text-input-hover-border-width, var(--nl-text-input-border-width));
+  --_nl-text-input-border-width: var(--nl-text-input-hover-border-width);
 }
 
 /*
@@ -55,36 +52,36 @@
  * dashed ring would hide the dashes. The fallbacks keep the focus visible without tokens.
  */
 @mixin nl-text-input--focus-visible {
-  background-color: var(--nl-text-input-focus-background-color, var(--nl-text-input-background-color));
-  color: var(--nl-text-input-focus-color, var(--nl-text-input-color));
-  outline-color: var(--nl-text-input-focus-border-color, currentcolor);
+  background-color: var(--nl-text-input-focus-background-color);
+  color: var(--nl-text-input-focus-color);
+  outline-color: var(--nl-text-input-focus-border-color);
   outline-offset: 0;
   outline-style: dashed;
-  outline-width: var(--nl-text-input-focus-border-width, 2px);
+  outline-width: var(--nl-text-input-focus-border-width);
 }
 
 @mixin nl-text-input--invalid {
-  --_nl-text-input-border-color: var(--nl-text-input-invalid-border-color, var(--nl-text-input-border-color));
-  --_nl-text-input-border-width: var(--nl-text-input-invalid-border-width, var(--nl-text-input-border-width));
+  --_nl-text-input-border-color: var(--nl-text-input-invalid-border-color);
+  --_nl-text-input-border-width: var(--nl-text-input-invalid-border-width);
 
-  background-color: var(--nl-text-input-invalid-background-color, var(--nl-text-input-background-color));
-  color: var(--nl-text-input-invalid-color, var(--nl-text-input-color));
+  background-color: var(--nl-text-input-invalid-background-color);
+  color: var(--nl-text-input-invalid-color);
 }
 
 @mixin nl-text-input--read-only {
-  --_nl-text-input-border-color: var(--nl-text-input-read-only-border-color, var(--nl-text-input-border-color));
+  --_nl-text-input-border-color: var(--nl-text-input-read-only-border-color);
 
-  background-color: var(--nl-text-input-read-only-background-color, var(--nl-text-input-background-color));
-  color: var(--nl-text-input-read-only-color, var(--nl-text-input-color));
+  background-color: var(--nl-text-input-read-only-background-color);
+  color: var(--nl-text-input-read-only-color);
 }
 
 /* Resets the border width, in case `--invalid` is also set. */
 @mixin nl-text-input--disabled {
-  --_nl-text-input-border-color: var(--nl-text-input-disabled-border-color, var(--nl-text-input-border-color));
+  --_nl-text-input-border-color: var(--nl-text-input-disabled-border-color);
   --_nl-text-input-border-width: var(--nl-text-input-border-width);
 
-  background-color: var(--nl-text-input-disabled-background-color, var(--nl-text-input-background-color));
-  color: var(--nl-text-input-disabled-color, var(--nl-text-input-color));
+  background-color: var(--nl-text-input-disabled-background-color);
+  color: var(--nl-text-input-disabled-color);
   cursor: not-allowed;
 }
 
