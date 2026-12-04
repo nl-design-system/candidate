@@ -195,7 +195,6 @@ const meta = {
           WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
           WCAG22_241_BYPASS_BLOCKS,
           WCAG22_242_PAGE_TITLED,
-          WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
           WCAG22_245_MULTIPLE_WAYS,
           WCAG22_246_HEADINGS_AND_LABELS,
           WCAG22_247_FOCUS_VISIBLE,
@@ -237,6 +236,7 @@ const meta = {
           WCAG22_222_PAUSE_STOP_HIDE,
           WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
           WCAG22_243_FOCUS_ORDER,
+          WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
           WCAG22_312_LANGUAGE_OF_PARTS,
           WCAG22_413_STATUS_MESSAGES,
         ],
@@ -262,7 +262,12 @@ export const Alert: Story = {
     },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -300,7 +305,12 @@ export const AlertShort: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -337,7 +347,12 @@ export const AlertLongBodyText: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -378,7 +393,12 @@ export const AlertLongHeadingText: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -422,7 +442,12 @@ export const AlertMultiple: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -461,7 +486,12 @@ export const AlertWithParagraphComponent: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -524,7 +554,12 @@ export const AlertWithTwoParagraphComponent: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -592,7 +627,7 @@ export const AlertLangLTR: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE],
+      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -636,7 +671,7 @@ export const AlertLangRTL: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -679,7 +714,7 @@ export const AlertVerticalText: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE],
+      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -722,7 +757,7 @@ export const AlertVerticalTextWithIcon: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -767,7 +802,7 @@ export const AlertLargeText: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -811,7 +846,7 @@ export const AlertTextZoom: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -852,7 +887,12 @@ export const AlertWordBreak: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -914,6 +954,7 @@ export const AlertSmallViewport: Story = {
         WCAG22_222_PAUSE_STOP_HIDE,
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
         WCAG22_413_STATUS_MESSAGES,
       ],
     },
@@ -958,6 +999,7 @@ export const AlertLargeViewport: Story = {
         WCAG22_222_PAUSE_STOP_HIDE,
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
         WCAG22_413_STATUS_MESSAGES,
       ],
     },
@@ -1002,6 +1044,7 @@ export const AlertLargeViewportWith400Zoom: Story = {
         WCAG22_222_PAUSE_STOP_HIDE,
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
         WCAG22_413_STATUS_MESSAGES,
       ],
     },
@@ -1028,7 +1071,7 @@ export const AlertForcedColorsMode: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1075,7 +1118,7 @@ export const AlertWithCode: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1117,7 +1160,7 @@ export const AlertWithIcon: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1158,7 +1201,12 @@ export const AlertWithHeader: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_133_SENSORY_CHARACTERISTICS,
         WCAG22_134_ORIENTATION,
@@ -1198,7 +1246,12 @@ export const AlertWithHeaderChildren: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -1239,7 +1292,12 @@ export const AlertWithHeadingTextAndLevel: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -1297,6 +1355,7 @@ export const AlertWithFooter: Story = {
         WCAG22_222_PAUSE_STOP_HIDE,
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
         WCAG22_413_STATUS_MESSAGES,
       ],
     },
@@ -1370,7 +1429,7 @@ export const AlertPurposeInfo: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1412,7 +1471,7 @@ export const AlertPurposeError: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1454,7 +1513,7 @@ export const AlertPurposeSuccess: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1496,7 +1555,7 @@ export const AlertPurposeWarning: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1537,7 +1596,12 @@ export const AlertRoleStatus: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -1577,7 +1641,12 @@ export const AlertRoleAlert: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_133_SENSORY_CHARACTERISTICS,
@@ -1623,7 +1692,7 @@ export const AlertAriaHiddenTrue: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1669,7 +1738,7 @@ export const AlertAltTextIcon: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1712,7 +1781,7 @@ export const AlertParagraphElementWrapper: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1752,7 +1821,7 @@ export const AlertParagraphElementIcon: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1792,7 +1861,7 @@ export const AlertParagraphElementContent: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1832,7 +1901,7 @@ export const AlertSpanElementWrapper: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1872,7 +1941,7 @@ export const AlertSpanElementIcon: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1912,7 +1981,7 @@ export const AlertSpanElementContent: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -1956,7 +2025,7 @@ export const AlertFocusable: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -2024,7 +2093,7 @@ export const AlertProgrammaticFocus: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -2066,7 +2135,7 @@ export const AlertBorderStart: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -2114,7 +2183,7 @@ export const AlertOneColor: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -2159,7 +2228,7 @@ export const AlertTwoColor: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -2204,7 +2273,7 @@ export const AlertDifferentBorderColor: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
@@ -2248,7 +2317,7 @@ export const AlertIconSizeAlongHeading: Story = {
     status: { type: [] },
     testResult: {
       date: '2026-12-04',
-      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_132_MEANINGFUL_SEQUENCE, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
