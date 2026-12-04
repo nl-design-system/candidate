@@ -66,6 +66,7 @@
   },
   "dependencies": {
     "@nl-design-system-candidate/alert-css": "workspace:*",
+    "@nl-design-system-candidate/heading-react": "workspace:*",
     "clsx": "2.1.1"
   }
 }

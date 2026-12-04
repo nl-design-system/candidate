@@ -1,5 +1,60 @@
-@use "mixin";
+@use "./mixin";
 
 .nl-alert {
   @include mixin.nl-alert;
+}
+
+.nl-alert--info {
+  @include mixin.nl-alert--info;
+}
+
+.nl-alert--error {
+  @include mixin.nl-alert--error;
+}
+
+.nl-alert--success {
+  @include mixin.nl-alert--success;
+}
+
+.nl-alert--warning {
+  @include mixin.nl-alert--warning;
+}
+
+.nl-alert__icon {
+  @include mixin.nl-alert__icon;
+}
+
+.nl-alert__content {
+  @include mixin.nl-alert__content;
+}
+
+.nl-alert__message {
+  @include mixin.nl-alert__message;
+}
+
+.nl-alert__header {
+  @include mixin.nl-alert__header;
+}
+
+/* Extra specificity so the Alert wins from `.nl-heading--level-*`, regardless of the CSS load order */
+.nl-alert .nl-alert__heading {
+  @include mixin.nl-alert__heading;
+}
+
+.nl-alert__body {
+  @include mixin.nl-alert__body;
+}
+
+.nl-alert__footer {
+  @include mixin.nl-alert__footer;
+}
+
+@media screen and (forced-colors: active) {
+  .nl-alert {
+    @include mixin.nl-alert--forced-colors;
+  }
+
+  .nl-alert__icon {
+    @include mixin.nl-alert__icon--forced-colors;
+  }
 }
