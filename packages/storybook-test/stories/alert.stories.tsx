@@ -18,6 +18,7 @@ import '../../components-css/code-css/src/code.scss';
 import '../../components-css/icon-css/src/icon.scss';
 import '../../components-css/button-css/src/button.scss';
 import '../../components-css/paragraph-css/src/paragraph.scss';
+import { ExampleBodyTextDecorator } from '@nl-design-system-candidate/storybook-shared/src/ExampleBodyTextDecorator';
 import { CustomDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 import { WCAG22_AA_LEVEL } from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
 import { Button } from '../../components-react/button-react/src/button';
@@ -92,6 +93,7 @@ const meta = {
       purpose: 'info',
     },
     component: AlertComponent,
+    decorators: [ExampleBodyTextDecorator],
     globals: {
       dir: 'ltr',
       lang: 'nl',
