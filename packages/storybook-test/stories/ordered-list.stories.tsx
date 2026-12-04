@@ -2,7 +2,13 @@ import { createCustomPropertiesDecorator } from '@nl-design-system-candidate/sto
 import { CandidateDisableCssDecorator } from '@nl-design-system-candidate/storybook-shared/src/CandidateDisableCssDecorator';
 import { ExampleBodyTextDecorator } from '@nl-design-system-candidate/storybook-shared/src/ExampleBodyTextDecorator';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { IconNumber1 as ExampleIconStep1, IconNumber2 as ExampleIconStep2 } from '@tabler/icons-react';
+import {
+  IconNumber1 as ExampleIconStep1,
+  IconNumber2 as ExampleIconStep2,
+  IconCircleNumber1 as ExampleIconCircleNumber1,
+  IconCircleNumber2 as ExampleIconCircleNumber2,
+  IconCircleNumber3 as ExampleIconCircleNumber3,
+} from '@tabler/icons-react';
 import '../../components-css/icon-css/src/icon.scss';
 import '../../components-css/link-css/src/html/link.scss';
 import '../../components-css/link-css/src/link.scss';
@@ -165,7 +171,7 @@ export const OrderedListNestedUnorderedList: Story = {
   ),
   parameters: {
     acceptanceCriteriaResult: {
-      pass: 'b306c549-a18d-4ab6-85a2-c4bbebbb9fab',
+      pass: ['b306c549-a18d-4ab6-85a2-c4bbebbb9fab'],
     },
     docs: {
       description: {
@@ -200,7 +206,7 @@ export const OrderedListThreeLevelsNesting: Story = {
   ),
   parameters: {
     acceptanceCriteriaResult: {
-      pass: 'b306c549-a18d-4ab6-85a2-c4bbebbb9fab',
+      pass: ['b306c549-a18d-4ab6-85a2-c4bbebbb9fab'],
     },
     docs: {
       description: {
@@ -632,6 +638,117 @@ export const OrderedListCustomMarkerInformativeIconAccessible: Story = {
         ],
       },
     ],
+  },
+};
+
+export const OrderedListCustomMarkerLabelRTL: Story = {
+  name: 'Ordered List met Custom Marker en toegankelijke tekst die visueel verborgen is',
+  globals: { lang: 'ar', dir: 'rtl' },
+  args: {},
+  render: (args) => (
+    <OrderedList {...args}>
+      <OrderedListItem
+        marker={
+          <Icon>
+            <ExampleIconStep1 />
+          </Icon>
+        }
+        markerLabel="الخطوة 1"
+      >
+        جَمْع المستندات
+      </OrderedListItem>
+      <OrderedListItem
+        marker={
+          <Icon>
+            <ExampleIconStep2 />
+          </Icon>
+        }
+        markerLabel="الخطوة 2"
+      >
+        حجز موعد
+      </OrderedListItem>
+    </OrderedList>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['db46b84e-c927-4fe4-9129-6581d369aceb'],
+    },
+    docs: {
+      description: {
+        story: `Een geordende lijst met een icoon als marker. De tekst is right-to-left, en het icoon staat aan het begin van de zin, aan de rechterkant.`,
+      },
+    },
+  },
+};
+
+export const OrderedListCustomMarkerLabelVerticalWritingModeIcon: Story = {
+  name: 'Ordered List met Custom Marker en toegankelijke tekst die visueel verborgen is, in vertical writing mode',
+  globals: { dir: 'ltr', lang: 'ja', writingMode: 'vertical-rl' },
+  args: {},
+  render: (args) => (
+    <OrderedList {...args}>
+      <OrderedListItem marker="(1)">仕込む前に生芋を１／４ぐらいの大きさにカット。</OrderedListItem>
+      <OrderedListItem marker="(2)">すり潰した生芋</OrderedListItem>
+      <OrderedListItem marker="(3)">ながらのパケット式の定量練り、通称バタ練り機</OrderedListItem>
+    </OrderedList>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['ef625a00-8dd7-402d-bedd-acfad6311a8e'],
+    },
+    docs: {
+      description: {
+        story: `Een geordende lijst met een icoon als marker. De Japanse tekst is right-to-left en verticaal. De Custom Marker is niet verticaal gekanteld, en de tekst wel, zoals gebruikelijk is.
+
+Lees meer hierover in het volgende artikel: [How to make list markers stand upright in vertical text](https://www.w3.org/International/questions/qa-upright-counters-in-vertical)`,
+      },
+    },
+  },
+};
+export const OrderedListCustomMarkerLabelVerticalWritingMode: Story = {
+  name: 'Ordered List met Custom Marker en toegankelijke tekst die visueel verborgen is, in vertical writing mode',
+  globals: { dir: 'ltr', lang: 'ja', writingMode: 'vertical-rl' },
+  args: {},
+  render: (args) => (
+    <OrderedList {...args}>
+      <OrderedListItem
+        marker={
+          <Icon>
+            <ExampleIconCircleNumber1 />
+          </Icon>
+        }
+      >
+        仕込む前に生芋を１／４ぐらいの大きさにカット。
+      </OrderedListItem>
+      <OrderedListItem
+        marker={
+          <Icon>
+            <ExampleIconCircleNumber2 />
+          </Icon>
+        }
+      >
+        すり潰した生芋
+      </OrderedListItem>
+      <OrderedListItem
+        marker={
+          <Icon>
+            <ExampleIconCircleNumber3 />
+          </Icon>
+        }
+      >
+        ながらのパケット式の定量練り、通称バタ練り機
+      </OrderedListItem>
+    </OrderedList>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['ef625a00-8dd7-402d-bedd-acfad6311a8e'],
+    },
+    docs: {
+      description: {
+        story: `Een geordende lijst met een icoon als marker. De tekst is right-to-left, en het icoon staat aan het begin van de zin, aan de rechterkant.`,
+      },
+    },
   },
 };
 
