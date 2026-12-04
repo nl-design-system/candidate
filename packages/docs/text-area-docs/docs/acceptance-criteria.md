@@ -76,3 +76,13 @@ Boolean (code)
 
 - False (default)
 - True
+
+## Acceptatiecriteria toegankelijkheid van de component
+
+- Teksten blijven leesbaar wanneer de tekstafstand vergroot wordt.
+- Als je de tekst van placeholders vergroot tot 200% blijft deze in zijn geheel zichtbaar.
+- Je kunt de Text Area bereiken en bedienen met het toetsenbord.
+- Als de Text Area de toetsenbordfocus krijgt is de focus zichtbaar.
+- Het is mogelijk de Text Area een toegankelijke naam en de juiste rol te geven en de inhoud en rol zijn beschikbaar voor hulpsoftware.
+
+[Meer informatie over deze acceptatiecriteria lees je op de componentpagina op de website van NL Design System.](https://nldesignsystem.nl/text-area/)
