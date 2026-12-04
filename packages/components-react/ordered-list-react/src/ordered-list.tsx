@@ -36,7 +36,9 @@ export const OrderedListMarker = forwardRef<HTMLSpanElement, OrderedListMarkerPr
 
   return (
     <span className={clsx('nl-ordered-list__marker', className)} ref={forwardedRef} {...restProps}>
-      <span aria-hidden="true">{children}</span>
+      <span className="nl-ordered-list__marker-content" aria-hidden="true">
+        {children}
+      </span>
       {label && <span className="nl-ordered-list__marker-label">{labelWithSpace}</span>}
     </span>
   );

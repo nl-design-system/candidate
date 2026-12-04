@@ -21,6 +21,10 @@
   @include mixin.nl-ordered-list__marker--custom;
 }
 
+.nl-ordered-list__marker-content {
+  writing-mode: initial;
+}
+
 .nl-ordered-list__item:where(:has(> .nl-ordered-list__marker)) {
   @include mixin.nl-ordered-list__item--custom-marker;
 }
