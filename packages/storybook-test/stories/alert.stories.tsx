@@ -737,6 +737,7 @@ export const AlertLargeText: Story = {
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
         WCAG22_1412_TEXT_SPACING,
         WCAG22_211_KEYBOARD,
         WCAG22_212_NO_KEYBOARD_TRAP,
@@ -746,8 +747,6 @@ export const AlertLargeText: Story = {
         WCAG22_243_FOCUS_ORDER,
         WCAG22_413_STATUS_MESSAGES,
       ],
-      fail: [WCAG22_1410_REFLOW],
-      // TODO: Deze op pass zetten zodra utrecht-root is toegevoegd
     },
   },
 };
@@ -782,6 +781,7 @@ export const AlertTextZoom: Story = {
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
         WCAG22_1412_TEXT_SPACING,
         WCAG22_211_KEYBOARD,
         WCAG22_212_NO_KEYBOARD_TRAP,
@@ -791,8 +791,6 @@ export const AlertTextZoom: Story = {
         WCAG22_243_FOCUS_ORDER,
         WCAG22_413_STATUS_MESSAGES,
       ],
-      fail: [WCAG22_1410_REFLOW],
-      // TODO: Deze op pass zetten zodra utrecht-root is toegevoegd
     },
   },
 };
@@ -823,6 +821,7 @@ export const AlertWordBreak: Story = {
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
         WCAG22_1412_TEXT_SPACING,
         WCAG22_211_KEYBOARD,
         WCAG22_212_NO_KEYBOARD_TRAP,
@@ -832,8 +831,6 @@ export const AlertWordBreak: Story = {
         WCAG22_243_FOCUS_ORDER,
         WCAG22_413_STATUS_MESSAGES,
       ],
-      fail: [WCAG22_1410_REFLOW],
-      // TODO: Deze op pass zetten zodra utrecht-root is toegevoegd
     },
   },
 };
@@ -957,6 +954,7 @@ export const AlertLargeViewportWith400Zoom: Story = {
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
         WCAG22_1412_TEXT_SPACING,
         WCAG22_211_KEYBOARD,
         WCAG22_212_NO_KEYBOARD_TRAP,
@@ -966,8 +964,6 @@ export const AlertLargeViewportWith400Zoom: Story = {
         WCAG22_243_FOCUS_ORDER,
         WCAG22_413_STATUS_MESSAGES,
       ],
-      fail: [WCAG22_1410_REFLOW],
-      // TODO: Deze op pass zetten zodra utrecht-root is toegevoegd
     },
   },
 };
