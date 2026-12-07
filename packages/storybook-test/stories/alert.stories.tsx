@@ -7,6 +7,7 @@ import packageJSON from '../../components-react/alert-react/package.json';
 import { Alert as AlertComponent } from '../../components-react/alert-react/src/alert';
 import { Code } from '../../components-react/code-react/src/code';
 import { Icon } from '../../components-react/icon-react/src/icon';
+import { Heading } from '../../components-react/heading-react/src/heading';
 import { Paragraph } from '../../components-react/paragraph-react/src/paragraph';
 import acceptanceCriteria from '../../docs/alert-docs/docs/acceptance-criteria.md?raw';
 import componentMarkdown from '../../docs/alert-docs/docs/component.md?raw';
@@ -253,6 +254,25 @@ export const AlertWithParagraphComponent: Story = {
   },
 };
 
+export const AlertWithHeadingComponent: Story = {
+  name: 'Alert met NL Heading-component',
+  args: {
+    children:
+      'Uw aanvraag voor een parkeervergunning kon niet worden verwerkt omdat er op dit moment een storing is in ons systeem.',
+    header: <Heading level={2}>Probeer het over een uur opnieuw.</Heading>,
+    purpose: 'error',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'De heading bestaat uit een NL Heading-component meegegeven aan de component, in plaats van de heading die word weergegeven bij het gebruik van de `header`.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
 export const AlertWithTwoParagraphComponent: Story = {
   name: 'Alert met twee NL Paragraph-componenten',
   args: {
@@ -274,6 +294,31 @@ export const AlertWithTwoParagraphComponent: Story = {
     status: { type: [] },
     // TODO: Remove when story is no longer (TODO) because NL Component support is implemented
     chromatic: { disableSnapshot: true },
+  },
+};
+
+export const AlertList: Story = {
+  name: 'Alert met een lijst',
+  args: {
+    children: (
+      <>
+        <p>Het ingevulde wachtwoord voldoet niet aan de eisen. Een wachtwoord moet voldoen aan de volgende eisen:</p>
+        <ul>
+          <li>Minimaal 8 karakters.</li>
+          <li>Minimaal 1 hoofdletter.</li>
+          <li>Minimaal 1 nummer.</li>
+        </ul>
+      </>
+    ),
+    purpose: 'warning',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Een lijst als onderdeel van een Alert. Let op: ieder item sluit af met een punt.',
+      },
+    },
+    status: { type: [] },
   },
 };
 
@@ -611,6 +656,55 @@ export const AlertWithFooter: Story = {
     docs: {
       description: {
         story: 'De footer is optioneel. Deze Alert heeft een link in de footer.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const AlertWithActionGroupOneButton: Story = {
+  name: '(TODO) Alert met Action Group-component en Button-component in footer',
+  args: {
+    children: 'Uw sessie verloopt over 2 minuten.',
+    footer: (
+      <div className="nl-action-group">
+        <Button>Sessie verlengen</Button>
+      </div>
+    ),
+    heading: 'Uw sessie verloopt bijna',
+    headingLevel: 2,
+    purpose: 'warning',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'De footer is optioneel. Deze Alert heeft een Action Group-component met een Button-component in de footer.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const AlertWithActionGroupTwoButtons: Story = {
+  name: '(TODO) Alert met Action Group-component en twee Button-componenten in footer',
+  args: {
+    children: 'Uw sessie verloopt over 2 minuten.',
+    footer: (
+      <div className="nl-action-group">
+        <Button>Sessie verlengen</Button>
+        <Button>Sessie afsluiten</Button>
+      </div>
+    ),
+    heading: 'Uw sessie verloopt bijna',
+    headingLevel: 2,
+    purpose: 'warning',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'De footer is optioneel. Deze Alert heeft een Action Group-component met twee Button-componenten in de footer.',
       },
     },
     status: { type: [] },

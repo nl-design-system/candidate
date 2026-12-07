@@ -142,6 +142,32 @@ export const AlertWithInteractiveContentHeading: Story = {
   },
 };
 
+export const AlertListItemWithoutPeriods: Story = {
+  name: 'Fout: Alert met lijst zonder leestekens',
+  args: {
+    children: (
+      <>
+        <p>Het ingevulde wachtwoord voldoet niet aan de eisen. Een wachtwoord moet voldoen aan de volgende eisen:</p>
+        <ul>
+          <li>Minimaal 8 karakters</li>
+          <li>Minimaal 1 hoofdletter</li>
+          <li>Minimaal 1 nummer</li>
+        </ul>
+      </>
+    ),
+    purpose: 'warning',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'De lijstitems eindigen niet met een punt. Voor screenreadergebruikers worden deze items achter elkaar als één lange zin voorgelezen, wat de melding minder duidelijk maakt. Laat elk item eindigen met een punt zodat de items als aparte zinnen worden uitgesproken.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
 export const AlertAsParagraphs: Story = {
   name: 'Alert bestaande uit de HTML-elementen p',
   render: () => (
@@ -500,4 +526,32 @@ export const AlertLowContrast: Story = {
     },
     status: { type: [] },
   },
+};
+
+export const FormFieldErrorMessageNoRolesAnywhere: Story = {
+  name: 'Fout: Alert zonder rol bij formulier met Form Field Error Message zonder rol',
+};
+
+export const FormFieldErrorMessageRoleAlertInformationStatus: Story = {
+  name: 'Fout: Alert met role="alert" voor informatie met lage prioriteit/niet-dringende informatie',
+};
+
+export const FormFieldErrorMessageRoleStatusInformationAlert: Story = {
+  name: 'Fout: Alert met role="status" voor belangrijke dringende informatie',
+};
+
+export const FormFieldErrorMessageAriaLiveOffNoRoleAlert: Story = {
+  name: 'Fout: Alert met aria-live=“off” bij formulier waar Alert role="alert" zou moeten hebben',
+};
+
+export const FormFieldErrorMessageUpdateWithoutLiveRegionUpdate: Story = {
+  name: 'Fout: Inhoud van de Alert wordt vervangen/bijgewerkt via een methode die de live-region niet opnieuw activeert',
+};
+
+export const AlertAtTopOfForm: Story = {
+  name: 'DOM order: Alert bovenaan een formulier',
+};
+
+export const AlertBetweenSections: Story = {
+  name: 'DOM order: Alert tussen twee secties',
 };
