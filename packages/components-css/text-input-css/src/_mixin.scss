@@ -17,6 +17,9 @@
   color: var(--nl-text-input-color);
   column-gap: var(--nl-text-input-column-gap);
   font-family: var(--nl-text-input-font-family);
+
+  /* `<input>` doesn't inherit `font-feature-settings`, so OpenType features of the page also apply to the value. */
+  font-feature-settings: inherit;
   font-size: var(--nl-text-input-font-size);
   font-weight: var(--nl-text-input-font-weight);
   line-height: var(--nl-text-input-line-height);
@@ -115,18 +118,25 @@
   inline-size: var(--nl-text-input-stretch-inline-size, 100%);
 }
 
+/*
+ * Reset inherited low-level OpenType feature settings in type classes, because they override `font-variant-*`.
+ * This way the `font-variant-*` settings of the type classes take effect as intended.
+ */
 @mixin nl-text-input--numeric {
   /* Digits of equal size are easier to check. */
+  font-feature-settings: normal;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
 @mixin nl-text-input--unmistakable {
   /* For values where every character counts, like a password or a code. No ligatures, and a slashed zero if the font supports it (OpenType `zero`). */
+  font-feature-settings: normal;
   font-variant-ligatures: none;
   font-variant-numeric: slashed-zero;
 }
 
 @mixin nl-text-input--url {
   /* No ligatures, so each character can be checked. */
+  font-feature-settings: normal;
   font-variant-ligatures: none;
 }

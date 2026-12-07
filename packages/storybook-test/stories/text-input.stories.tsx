@@ -5,10 +5,12 @@ import { ExampleBodyTextDecorator } from '@nl-design-system-candidate/storybook-
 import '../../components-css/button-css/src/button.scss';
 import '../../components-css/form-field-description-css/src/form-field-description.scss';
 import '../../components-css/form-field-error-message-css/src/form-field-error-message.scss';
+import '../../components-css/paragraph-css/src/paragraph.scss';
 import '../../components-css/text-input-css/src/text-input.scss';
 import '../../components-css/text-input-css/src/html/text-input.scss';
 import '../../components-css/text-input-css/src/test.scss';
 import { Button } from '../../components-react/button-react/src/button';
+import { Paragraph } from '../../components-react/paragraph-react/src/paragraph';
 import { FormFieldErrorMessage } from '../../components-react/form-field-error-message-react/src/form-field-error-message';
 import packageJSON from '../../components-react/text-input-react/package.json';
 import { TextInput } from '../../components-react/text-input-react/src/text-input';
@@ -671,6 +673,54 @@ export const TextInputInputModeNumeric: Story = {
         WCAG22_337_REDUNDANT_ENTRY,
       ],
     },
+  },
+};
+
+export const TextInputFontFeatureSettings: Story = {
+  name: 'Text Input met OpenType-instellingen van de pagina',
+  render: () => (
+    <div style={{ fontFeatureSettings: '"pnum"' }}>
+      <Paragraph>Je klantnummer is 1111 0000.</Paragraph>
+      <div>
+        <label htmlFor="0363c50b-fb82-4873-a786-4cef40f21feb">Klantnummer</label>
+      </div>
+      <div>
+        <TextInput id="0363c50b-fb82-4873-a786-4cef40f21feb" defaultValue="1111 0000" />
+      </div>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'De pagina gebruikt cijfers met een eigen breedte: een 1 is smaller dan een 0. De Text Input neemt die instelling over, zodat de cijfers in de Text Input er hetzelfde uitzien als in de tekst erboven.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputFontFeatureSettingsNumeric: Story = {
+  name: 'Text Input met inputmode numeric en OpenType-instellingen van de pagina',
+  render: () => (
+    <div style={{ fontFeatureSettings: '"pnum"' }}>
+      <Paragraph>Je klantnummer is 1111 0000.</Paragraph>
+      <div>
+        <label htmlFor="aaaf9734-bf2d-48c6-a3cc-e3b71bd2576f">Klantnummer</label>
+      </div>
+      <div>
+        <TextInput id="aaaf9734-bf2d-48c6-a3cc-e3b71bd2576f" defaultValue="1111 0000" inputMode="numeric" />
+      </div>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'De pagina gebruikt cijfers met een eigen breedte: een 1 is smaller dan een 0. De Text Input is voor een nummer, en daarin zijn alle cijfers even breed, ook al gebruikt de pagina andere cijfers. Zo kun je het nummer cijfer voor cijfer controleren.',
+      },
+    },
+    status: { type: [] },
   },
 };
 
