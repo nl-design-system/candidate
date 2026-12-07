@@ -2,7 +2,7 @@
 
 # Note React
 
-Visually supportive element that draws attention to additional or important information.
+An explanation or remark that requires extra attention regarding the content of a page.
 
 ## Installation
 
