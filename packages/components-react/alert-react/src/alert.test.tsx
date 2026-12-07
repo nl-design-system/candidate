@@ -150,6 +150,12 @@ describe('Alert', () => {
       expect(screen.getByRole('status')).toHaveClass('nl-alert__message');
       expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
+    it('does allow custom role', () => {
+      // @ts-expect-error: `role` only accepts the known roles
+      render(<Alert role="superAlert">{body}</Alert>);
+      const alert = screen.getByRole('superAlert');
+      expect(alert).toBeInTheDocument();
+    });
     it('does not render an HTML tabindex attribute when not given', () => {
       const { container } = render(<Alert purpose="info">{body}</Alert>);
       const element = container.querySelector(':only-child');
