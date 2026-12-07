@@ -60,7 +60,7 @@ export const TextInputWithoutLabel: Story = {
     docs: {
       description: {
         story:
-          'De tekst "Naam" staat boven de Text Input, maar is niet gekoppeld als label. Een screenreader noemt alleen "invoerveld" zonder naam, en een klik op de tekst zet de focus niet in de Text Input. Gebruik een `label` HTML-element met een `for` HTML-attribuut dat verwijst naar het `id` van de Text Input.',
+          'De tekst "Naam" staat boven de Text Input, maar is geen label. Een screenreader noemt geen naam als de Text Input de focus krijgt, en wie spraakbesturing gebruikt, kan de Text Input niet met "Naam" kiezen. Als je op de tekst klikt, krijgt de Text Input geen focus. Gebruik een `label` HTML-element dat met `for` naar het `id` van de Text Input verwijst.',
       },
     },
     status: { type: [] },
