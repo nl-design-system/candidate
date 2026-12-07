@@ -2,6 +2,8 @@
 
 # Ordered List
 
+A list where the order of items matters.
+
 ## Installation
 
 Using npm

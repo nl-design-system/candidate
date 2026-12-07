@@ -2,7 +2,7 @@
 
 # Unordered List
 
-Opsomming waar de volgorde van items in de lijst niet van belang is.
+A list where the order of the items is not important.
 
 ## Installation
 

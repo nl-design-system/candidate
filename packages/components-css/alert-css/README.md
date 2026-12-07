@@ -2,7 +2,7 @@
 
 # Alert CSS
 
-Important message informing about the user's current activity.
+Important message providing information about the user’s current activity.
 
 ## Installation
 

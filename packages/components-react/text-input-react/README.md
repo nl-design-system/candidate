@@ -2,6 +2,8 @@
 
 # Text Input
 
+Input field for editing a single line of text.
+
 ## Installation
 
 Using npm

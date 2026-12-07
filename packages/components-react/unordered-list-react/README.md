@@ -2,6 +2,8 @@
 
 # Unordered List
 
+A list where the order of the items is not important.
+
 ## Installation
 
 Using npm

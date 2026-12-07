@@ -2,7 +2,7 @@
 
 # Text Input
 
-Biedt de mogelijkheid om één regel aan tekens in te vullen.
+Input field for editing a single line of text.
 
 ## Installation
 
