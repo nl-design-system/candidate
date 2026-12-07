@@ -149,7 +149,7 @@ export const FormFieldDescriptionWithRole: Story = {
 };
 
 export const FormFieldDescriptionAboveTextInputViaVisualOrder: Story = {
-  name: 'Fout: Form Field Description ná het invoerveld in document order',
+  name: 'Fout: Form Field Description visueel boven het invoerveld, maar in de DOM-volgorde na het invoerveld',
   globals: {
     dir: 'ltr',
     lang: 'nl',
@@ -172,7 +172,7 @@ export const FormFieldDescriptionAboveTextInputViaVisualOrder: Story = {
   parameters: {
     docs: {
       description: {
-        story: `Een Form Field Description die visueel boven het invoerveld staat door middel van CSS \`order\`, maar in de DOM-volgorde ónder het invoerveld staat. Voor bezoekers die gebruik maken van een screenreader staat de beschrijving nog steeds ónder het invoerveld in plaats van erboven.
+        story: `Een Form Field Description die visueel boven het invoerveld staat door middel van CSS \`order\`, maar in de DOM-volgorde na het invoerveld staat. Voor bezoekers die gebruik maken van een screenreader staat de beschrijving nog steeds na het invoerveld in plaats van erboven.
 
 De Form Field Description voldoet niet aan [WCAG Succescriterium 1.3.2 Betekenisvolle volgorde](https://nldesignsystem.nl/wcag/1.3.2/), omdat de visuele volgorde en de DOM-volgorde niet overeenkomen.`,
       },
@@ -182,7 +182,7 @@ De Form Field Description voldoet niet aan [WCAG Succescriterium 1.3.2 Betekenis
 };
 
 export const FormFieldDescriptionAboveTextInput: Story = {
-  name: 'Fout: Form Field Description ná het invoerveld in document order',
+  name: 'Fout: Form Field Description na het invoerveld in de DOM-volgorde',
   globals: {
     dir: 'ltr',
     lang: 'nl',
@@ -203,7 +203,7 @@ export const FormFieldDescriptionAboveTextInput: Story = {
   parameters: {
     docs: {
       description: {
-        story: `Een Form Field Description die in de documentvolgorde ná het invoerveld staat.
+        story: `Een Form Field Description die in de documentvolgorde na het invoerveld staat.
 
 Voor bezoekers die gebruikmaken van een screenreader wordt de beschrijving pas aangekondigd nadat het invoerveld is bereikt. Hierdoor komt de volgorde van de informatie niet overeen met de bedoelde leesvolgorde.
 
@@ -439,7 +439,7 @@ export const FormFieldDescriptionWithUnorderedListWithoutBullets: Story = {
   parameters: {
     docs: {
       description: {
-        story: `Er is een opsomming met drie items. De de items in de opsomming hebben geen lees leestekens aan het einde van de zin, waardoor de informatie als platte tekst niet zo duidelijk is als met de Unordered List. Een screenreader leest bijvoorbeeld 1 lange zin: "minimaal 8 tekens minimaal één hoofdletter minimaal één cijfer". Dat is onvoldoende, visueel is de informatie duidelijker. Gebruik leestekens zodat de items als aparte zinnen worden uitgesproken. Dit geldt voor de screenreaders die een lijst als onderdeel van de Form Field Description wel voorlezen. Omdat de combinatie van Safari met VoiceOver in de [baseline van september 2026](https://nldesignsystem.nl/baseline/2026-09/) een lijst bij focus op het invoerveld niet voorleest, raden we dit op dit moment af.`,
+        story: `Er is een opsomming met drie items. De items in de opsomming hebben geen leestekens aan het einde van de zin, waardoor de informatie als platte tekst niet zo duidelijk is als met de Unordered List. Een screenreader leest bijvoorbeeld 1 lange zin: "minimaal 8 tekens minimaal één hoofdletter minimaal één cijfer". Dat is onvoldoende, visueel is de informatie duidelijker. Gebruik leestekens, zoals een punt, zodat de items als aparte zinnen worden uitgesproken. Dit geldt voor de screenreaders die een lijst als onderdeel van de Form Field Description wel voorlezen. Omdat de combinatie van Safari met VoiceOver in de [baseline van september 2026](https://nldesignsystem.nl/baseline/2026-09/) een lijst bij focus op het invoerveld niet voorleest, raden we dit op dit moment af.`,
       },
     },
     status: { type: [] },

@@ -416,7 +416,7 @@ export const FormFieldErrorMessageWithParagraphComponent: Story = {
     docs: {
       description: {
         story:
-          'De foutmelding bestaat uit één alinea. De foutmelding heeft dezelfde kleur en typografie als de standaard tekst in het ontwerp. De kleur en typografie van de tekst in de NL Paragraph-component komen overeen met het design van de Form Field Error Message.',
+          'De foutmelding bestaat uit één alinea. De foutmelding heeft dezelfde kleur en typografie als de standaard tekst in het ontwerp. De kleur en typografie van de tekst in de NL Paragraph-component komen overeen met de stijl van de Form Field Error Message.',
       },
     },
     status: { type: [] },
@@ -457,7 +457,7 @@ export const FormFieldErrorMessageWithTwoParagraphComponent: Story = {
     docs: {
       description: {
         story:
-          "De foutmelding bestaat uit twee alinea's met duidelijke ruimte ertussen. De foutmelding heeft dezelfde kleur en typografie als de standaard tekst in het ontwerp. De stijl van de tekst in de NL Paragraph-componenten word overgenomen van de NL Form Field Error Message-component.",
+          "De foutmelding bestaat uit twee alinea's met duidelijke ruimte ertussen. De foutmelding heeft dezelfde kleur en typografie als de standaard tekst in het ontwerp. De stijl van de tekst in de NL Paragraph-componenten wordt overgenomen van de NL Form Field Error Message-component.",
       },
     },
     status: { type: [] },
@@ -564,7 +564,7 @@ export const FormFieldErrorMessageLangRTL: Story = {
     docs: {
       description: {
         story:
-          'De foutmelding is in het Arabisch, een taal met een andere schrijf- en leesrichting. De richting van de tekst past bij de de taal. De taal is aangegeven met het HTML-attribuut `lang`. De richting is aangegeven met het HTML-attribuut `dir`, zodat de tekst van rechts naar links wordt weergegeven.',
+          'De foutmelding is in het Arabisch, een taal met een andere schrijf- en leesrichting. De richting van de tekst past bij de taal. De taal is aangegeven met het HTML-attribuut `lang`. De richting is aangegeven met het HTML-attribuut `dir`, zodat de tekst van rechts naar links wordt weergegeven.',
       },
     },
     status: { type: [] },
@@ -924,7 +924,7 @@ export const FormFieldErrorMessageBelowTextInputViaStyling: Story = {
     docs: {
       description: {
         story:
-          'De foutmelding staat visueel onder het invoerveld, terwijl deze in de code boven het veld staat. Voor screenreadergebruikers kan dat verwarrend zijn omdat de melding niet in de logische volgorde wordt gelezen. De oplossing is om de foutmelding in de juiste plaats in de DOM te houden en niet alleen door styling te verschuiven.',
+          'De foutmelding staat visueel onder het invoerveld, terwijl deze in de code boven het veld staat. Voor screenreadergebruikers kan dat verwarrend zijn omdat de melding niet in de logische volgorde wordt gelezen. De oplossing is om de foutmelding op de juiste plaats in de DOM te houden en niet alleen door styling te verschuiven.',
       },
     },
     status: { type: [] },
@@ -987,7 +987,7 @@ export const FormFieldErrorMessageWordBreak: Story = {
     docs: {
       description: {
         story:
-          'De foutmelding bevat buitengewoon lange woorden. Woorden worden afgebroken aan het einde van de regel en vervolgd op de volgende regel.  Tekst valt niet buiten beeld.',
+          'De foutmelding bevat buitengewoon lange woorden. Woorden worden afgebroken aan het einde van de regel en vervolgd op de volgende regel. Tekst valt niet buiten beeld.',
       },
     },
     status: { type: [] },
@@ -1024,9 +1024,9 @@ export const FormFieldErrorMessageSmallViewport: Story = {
           <label htmlFor={INPUT_ID}>Naam</label>
         </div>
         <FormFieldErrorMessage contentId={ERROR_ID}>
-          Er is een probleem opgetreden bij het verwerken van uw gegevens. Het veld Naam is verplicht en mag niet leeg
-          blijven. Vul het veld Naam in met uw volledige voor- en achternaam (bijv. Jan de Vries). Controleer of er geen
-          onbedoelde spaties of leestekens in het veld staan.
+          U heeft uw naam nog niet ingevuld. Vul uw voor- en achternaam in zoals deze op uw identiteitsbewijs staan.
+          Heeft u meerdere voornamen? Dan hoeft u alleen uw eerste voornaam in te vullen. Vermeld ook eventuele
+          tussenvoegsels, zoals ‘de’, ‘van’ of ‘van der’. Een voorbeeld van een volledig ingevulde naam is Jan de Vries.
         </FormFieldErrorMessage>
         <div>
           <input
@@ -1267,7 +1267,7 @@ export const FormFieldErrorMessageWithIcon: Story = {
 };
 
 export const FormFieldErrorMessageCompact: Story = {
-  name: 'Beknopte Form Field Error Message bestaande uit een enkele HTML-element p',
+  name: 'Beknopte Form Field Error Message bestaande uit een enkel HTML-element `p`',
   render: () => {
     const INPUT_ID = 'FormFieldErrorMessageCompact';
     const ERROR_ID = `${INPUT_ID}-error`;
@@ -1297,7 +1297,7 @@ export const FormFieldErrorMessageCompact: Story = {
     docs: {
       description: {
         story:
-          'De kleur en typografie van de component komen overeen met het design van de Form Field Error Message. De foutmelding is een beknopte versie van de Form Field Error Message-component en is opgebouwd uit een enkele HTML-element `p`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer de volledige component HTML wordt gebruikt.',
+          'De kleur en typografie van de component komen overeen met de stijl van de Form Field Error Message. De foutmelding is een beknopte versie van de Form Field Error Message-component en is opgebouwd uit een enkele HTML-element `p`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer de volledige component HTML wordt gebruikt.',
       },
     },
     status: { type: [] },
@@ -1323,7 +1323,7 @@ export const FormFieldErrorMessageCompact: Story = {
 };
 
 export const FormFieldErrorMessageParagraphElementWrapper: Story = {
-  name: 'Form Field Error Message waarvan de component bestaat uit het HTML-element p',
+  name: 'Form Field Error Message waarvan de component bestaat uit het HTML-element `p`',
   render: () => {
     const INPUT_ID = 'FormFieldErrorMessageParagraphElementWrapper';
     const ERROR_ID = `${INPUT_ID}-error`;
@@ -1367,7 +1367,7 @@ export const FormFieldErrorMessageParagraphElementWrapper: Story = {
     docs: {
       description: {
         story:
-          'De kleur en typografie van de component komen overeen met het design van de Form Field Error Message. De foutmelding is opgebouwd uit het HTML-element `p` met daarbinnen de HTML-elementen `span`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
+          'De kleur en typografie van de component komen overeen met de stijl van de Form Field Error Message. De foutmelding is opgebouwd uit het HTML-element `p` met daarbinnen de HTML-elementen `span`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
       },
     },
     status: { type: [] },
@@ -1393,7 +1393,7 @@ export const FormFieldErrorMessageParagraphElementWrapper: Story = {
 };
 
 export const FormFieldErrorMessageParagraphElementIcon: Story = {
-  name: 'Form Field Error Message waarvan de Icon bestaat uit het HTML-element p',
+  name: 'Form Field Error Message waarvan de Icon bestaat uit het HTML-element `p`',
   render: () => {
     const INPUT_ID = 'FormFieldErrorMessageParagraphElementIcon';
     const ERROR_ID = `${INPUT_ID}-error`;
@@ -1433,7 +1433,7 @@ export const FormFieldErrorMessageParagraphElementIcon: Story = {
     docs: {
       description: {
         story:
-          'De kleur en typografie van de component komen overeen met het design van de Form Field Error Message. Het icoon van de foutmelding is opgemaakt met het HTML-element `p`. De andere elementen zijn opgebouwd uit de HTML-elementen `div`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
+          'De kleur en typografie van de component komen overeen met de stijl van de Form Field Error Message. Het icoon van de foutmelding is opgemaakt met het HTML-element `p`. De andere elementen zijn opgebouwd uit de HTML-elementen `div`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
       },
     },
     status: { type: [] },
@@ -1459,7 +1459,7 @@ export const FormFieldErrorMessageParagraphElementIcon: Story = {
 };
 
 export const FormFieldErrorMessageParagraphElementContent: Story = {
-  name: 'Form Field Error Message waarvan de Content bestaat uit het HTML-element p',
+  name: 'Form Field Error Message waarvan de Content bestaat uit het HTML-element `p`',
   render: () => {
     const INPUT_ID = 'FormFieldErrorMessageParagraphElementContent';
     const ERROR_ID = `${INPUT_ID}-error`;
@@ -1499,7 +1499,7 @@ export const FormFieldErrorMessageParagraphElementContent: Story = {
     docs: {
       description: {
         story:
-          'De kleur en typografie van de component komen overeen met het design van de Form Field Error Message. De tekst van de foutmelding is opgemaakt met het HTML-element `p`. De andere elementen zijn opgebouwd uit de HTML-elementen `div`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
+          'De kleur en typografie van de component komen overeen met de stijl van de Form Field Error Message. De tekst van de foutmelding is opgemaakt met het HTML-element `p`. De andere elementen zijn opgebouwd uit de HTML-elementen `div`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
       },
     },
     status: { type: [] },
@@ -1525,7 +1525,7 @@ export const FormFieldErrorMessageParagraphElementContent: Story = {
 };
 
 export const FormFieldErrorMessageSpanElementWrapper: Story = {
-  name: 'Form Field Error Message waarvan de component bestaat uit het HTML-element span',
+  name: 'Form Field Error Message waarvan de component bestaat uit het HTML-element `span`',
   render: () => {
     const INPUT_ID = 'FormFieldErrorMessageSpanElementWrapper';
     const ERROR_ID = `${INPUT_ID}-error`;
@@ -1565,7 +1565,7 @@ export const FormFieldErrorMessageSpanElementWrapper: Story = {
     docs: {
       description: {
         story:
-          'De kleur en typografie van de component komen overeen met het design van de Form Field Error Message. De foutmelding is opgemaakt met het HTML-element `span`. De andere elementen zijn opgebouwd uit de HTML-elementen `div`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
+          'De kleur en typografie van de component komen overeen met de stijl van de Form Field Error Message. De foutmelding is opgemaakt met het HTML-element `span`. De andere elementen zijn opgebouwd uit de HTML-elementen `div`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
       },
     },
     status: { type: [] },
@@ -1591,7 +1591,7 @@ export const FormFieldErrorMessageSpanElementWrapper: Story = {
 };
 
 export const FormFieldErrorMessageSpanElementIcon: Story = {
-  name: 'Form Field Error Message waarvan de Icon bestaat uit het HTML-element span',
+  name: 'Form Field Error Message waarvan de Icon bestaat uit het HTML-element `span`',
   render: () => {
     const INPUT_ID = 'FormFieldErrorMessageSpanElementIcon';
     const ERROR_ID = `${INPUT_ID}-error`;
@@ -1631,7 +1631,7 @@ export const FormFieldErrorMessageSpanElementIcon: Story = {
     docs: {
       description: {
         story:
-          'De kleur en typografie van de component komen overeen met het design van de Form Field Error Message. Het icoon van de foutmelding is opgemaakt met het HTML-element `span`. De andere elementen zijn opgebouwd uit de HTML-elementen `div`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
+          'De kleur en typografie van de component komen overeen met de stijl van de Form Field Error Message. Het icoon van de foutmelding is opgemaakt met het HTML-element `span`. De andere elementen zijn opgebouwd uit de HTML-elementen `div`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
       },
     },
     status: { type: [] },
@@ -1657,7 +1657,7 @@ export const FormFieldErrorMessageSpanElementIcon: Story = {
 };
 
 export const FormFieldErrorMessageSpanElementContent: Story = {
-  name: 'Form Field Error Message waarvan de Content bestaat uit het HTML-element span',
+  name: 'Form Field Error Message waarvan de Content bestaat uit het HTML-element `span`',
   render: () => {
     const INPUT_ID = 'FormFieldErrorMessageSpanElementContent';
     const ERROR_ID = `${INPUT_ID}-error`;
@@ -1697,7 +1697,7 @@ export const FormFieldErrorMessageSpanElementContent: Story = {
     docs: {
       description: {
         story:
-          'De kleur en typografie van de component komen overeen met het design van de Form Field Error Message. De tekst van de foutmelding is opgemaakt met het HTML-element `span`. De andere elementen zijn opgebouwd uit de HTML-elementen `div`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
+          'De kleur en typografie van de component komen overeen met de stijl van de Form Field Error Message. De tekst van de foutmelding is opgemaakt met het HTML-element `span`. De andere elementen zijn opgebouwd uit de HTML-elementen `div`. De kleur, typografie en de witruimte boven en onder de Form Field Error Message is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
       },
     },
     status: { type: [] },
