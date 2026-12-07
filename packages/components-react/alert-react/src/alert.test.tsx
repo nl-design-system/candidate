@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Alert, PURPOSES } from './alert';
+import { Alert, isAlertRole, isAlertPurpose, PURPOSES } from './alert';
 
 const displayName = 'Alert';
 const headerText = 'Controleer je gegevens';
@@ -106,7 +106,11 @@ describe('Alert', () => {
       expect(element).toHaveAttribute('id', 'root-id');
     });
     it('can set an HTML-attribute `hidden`', () => {
-      render(<Alert purpose="info" hidden>{body}</Alert>);
+      render(
+        <Alert purpose="info" hidden>
+          {body}
+        </Alert>,
+      );
       const alert = screen.getByRole('status', { hidden: true });
       expect(alert).not.toBeVisible();
     });
@@ -223,6 +227,25 @@ describe('Alert', () => {
       ];
 
       expect(invalid).toHaveLength(4);
+    });
+    describe('guards', () => {
+      describe('isAlertRole', () => {
+        it.each([['status'], ['alert']])('should allow valid alert roles: %s', (role) => {
+          expect(isAlertRole(role)).toBe(true);
+        });
+        it.each([['invalid'], ['123']])('should guard against invalid alert roles: %s', (role) => {
+          expect(isAlertRole(role)).toBe(false);
+        });
+      });
+
+      describe('isAlertPurpose', () => {
+        it.each([['info'], ['error'], ['success'], ['warning']])('should allow valid alert types: %s', (type) => {
+          expect(isAlertPurpose(type)).toBe(true);
+        });
+        it.each([['invalid'], ['123']])('should guard against invalid alert types: %s', (type) => {
+          expect(isAlertPurpose(type)).toBe(false);
+        });
+      });
     });
   });
 });

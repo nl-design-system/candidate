@@ -11,6 +11,7 @@ const enumGuard =
 
 export const ROLES = ['status', 'alert'] as const;
 export type AlertRole = (typeof ROLES)[number];
+export const isAlertRole = enumGuard(ROLES);
 
 export const PURPOSES = ['info', 'error', 'success', 'warning'] as const;
 export type AlertPurpose = (typeof PURPOSES)[number];
