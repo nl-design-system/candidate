@@ -457,7 +457,7 @@ export const TextInputTypeEmail: Story = {
     docs: {
       description: {
         story:
-          'Een Text Input voor een e-mailadres. Elk teken wordt los getoond, zodat je het e-mailadres teken voor teken kunt controleren en daarbij ook onderscheid kan maken tussen letters en ligaturen. In het e-mailadres worden de letters "f\u{200B}i" los van elkaar weergegeven, niet als "ﬁ" ligatuur (U+FB01).',
+          'Een Text Input voor een e-mailadres. Elk teken wordt afzonderlijk weergegeven. Zo blijven ook combinaties van letters, zoals `fi`, zichtbaar als twee losse letters en worden ze niet samengevoegd tot één teken (`ﬁ`).',
       },
     },
     status: { type: [] },
@@ -519,7 +519,7 @@ export const TextInputTypeUrl: Story = {
     docs: {
       description: {
         story:
-          'Een Text Input voor een webadres. Elk teken wordt los getoond, zonder ligaturen, zodat je het webadres teken voor teken kunt controleren.',
+          'Een Text Input voor een webadres. Elk teken wordt afzonderlijk weergegeven, zodat je het webadres teken voor teken kunt controleren. Combinaties van letters, zoals `fi`, worden niet samengevoegd tot één teken (`ﬁ`).',
       },
     },
     status: { type: [] },
@@ -841,7 +841,7 @@ export const TextInputPasswordVisible: Story = {
     docs: {
       description: {
         story:
-          'Een wachtwoord dat zichtbaar is gemaakt. Tekens worden niet als ligatuur getoond, zodat je elk teken los ziet. Als het lettertype het ondersteunt, heeft de nul een streep, zodat je de letter `O` en het cijfer `0` uit elkaar kunt houden. Het lettertype van dit thema (Noto Sans) ondersteunt dat niet.',
+          'Een wachtwoord dat zichtbaar is gemaakt. Alle tekens worden afzonderlijk weergegeven, zodat combinaties van letters, zoals `fi`, niet worden samengevoegd tot één teken. Als het lettertype dit ondersteunt, wordt de nul met een streep weergegeven om verwarring met de letter `O` te voorkomen. Het lettertype van dit thema (Noto Sans) ondersteunt deze functie niet.',
       },
     },
     status: { type: [] },
@@ -919,7 +919,7 @@ export const TextInputPasswordToggle: Story = {
     docs: {
       description: {
         story:
-          'Een wachtwoord met een knop om het wachtwoord te tonen of te verbergen. De knop is een toggle button: hulpsoftware meldt of de knop ingedrukt is. Als het wachtwoord zichtbaar is, worden tekens niet als ligatuur getoond, zodat je elk teken los ziet.',
+          'Een Text Input voor een wachtwoord, met een knop om het wachtwoord te tonen of te verbergen. De knop geeft aan hulpsoftware door of deze is ingedrukt. Wanneer het wachtwoord zichtbaar is, worden alle tekens afzonderlijk weergegeven en worden combinaties van letters, zoals `fi`, niet samengevoegd tot één teken (`ﬁ`).',
       },
     },
     status: { type: [] },
@@ -980,7 +980,7 @@ export const TextInputUnmistakable: Story = {
     docs: {
       description: {
         story:
-          'Een Text Input waarin elk teken telt. De letters `f` en `i` worden niet als ligatuur `fi` getoond, zodat je elk teken los ziet. Als het lettertype het ondersteunt, heeft de nul een streep, zodat je de letter `O` en het cijfer `0` uit elkaar kunt houden.',
+          'Een Text Input voor een waarde waarin elk teken telt, zoals een code. Elk teken wordt afzonderlijk weergegeven: de letters `f` en `i` blijven losse letters en worden niet samengevoegd tot één teken (`ﬁ`). Als het lettertype dit ondersteunt, wordt de nul met een streep weergegeven, zodat je het cijfer `0` kunt onderscheiden van de letter `O`.',
       },
     },
     status: { type: [] },
@@ -1044,7 +1044,7 @@ export const TextInputUnmistakableReadOnly: Story = {
     docs: {
       description: {
         story:
-          'Een read-only Text Input met een access token dat je kunt lezen en kopiëren. Het token bevat tekens die je snel verwart, zoals `O` en `0`, `I`, `l` en `1`, en `rn` en `m`. Een monospace-lettertype geeft elk teken dezelfde breedte en dit lettertype geeft de nul een streep, zodat je het token teken voor teken kunt overnemen. Tekens worden niet als ligatuur getoond.',
+          'Een read-only Text Input met een toegangstoken dat je kunt bekijken en kopiëren. Het token bevat tekens die gemakkelijk met elkaar verward kunnen worden, zoals `O` en `0`, `I`, `l` en `1`, of `rn` en `m`. Een lettertype met gelijke tekenbreedtes en een nul met een streep helpt om de tekens goed van elkaar te onderscheiden. Elk teken wordt afzonderlijk weergegeven en combinaties van letters worden niet samengevoegd tot één teken.',
       },
     },
     status: { type: [] },
