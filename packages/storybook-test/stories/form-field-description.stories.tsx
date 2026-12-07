@@ -193,7 +193,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const FormFieldDescriptionWithParagraphElement: Story = {
-  name: 'Form Field Description met een HTML-element p',
+  name: 'Form Field Description met een HTML-element `p`',
   globals: {
     dir: 'ltr',
     lang: 'nl',
@@ -241,7 +241,8 @@ export const FormFieldDescriptionWithParagraphElement: Story = {
     },
     docs: {
       description: {
-        story: 'De kleur en typografie van de tekst komen overeen met het design van de Form Field Description.',
+        story:
+          'De kleur en typografie van de tekst in het HTML-element `p` komen overeen met de stijl van de Form Field Description.',
       },
     },
     status: { type: [] },
@@ -266,7 +267,7 @@ export const FormFieldDescriptionWithParagraphElement: Story = {
 };
 
 export const FormFieldDescriptionWithMultipleParagraphElements: Story = {
-  name: 'Form Field Description met meerdere HTML p elementen',
+  name: 'Form Field Description met meerdere HTML `p` elementen',
   globals: {
     dir: 'ltr',
     lang: 'nl',
@@ -296,7 +297,7 @@ export const FormFieldDescriptionWithMultipleParagraphElements: Story = {
     docs: {
       description: {
         story:
-          'De kleur en typografie van alle alinea’s komen overeen met het design van de Form Field Description, en er is passende ruimte tussen de alinea’s.',
+          'De kleur en typografie van alle alinea’s komen overeen met de stijl van de Form Field Description, en er is passende ruimte tussen de alinea’s.',
       },
     },
     status: { type: [] },
@@ -352,7 +353,7 @@ export const FormFieldDescriptionWithParagraphComponent: Story = {
     docs: {
       description: {
         story:
-          'De kleur en typografie van de tekst in de NL Paragraph component komen overeen met het design van de Form Field Description.',
+          'De kleur en typografie van de tekst in de NL Paragraph component komen overeen met de stijl van de Form Field Description.',
       },
     },
     status: { type: [] },
@@ -409,7 +410,7 @@ export const FormFieldDescriptionWithMultipleParagraphComponents: Story = {
     docs: {
       description: {
         story:
-          'De kleur en typografie van alle alinea’s in de NL Paragraph componenten komen overeen met het design van de Form Field Description.',
+          'De kleur en typografie van alle alinea’s in de NL Paragraph componenten komen overeen met de stijl van de Form Field Description.',
       },
     },
     status: { type: [] },
@@ -466,7 +467,7 @@ export const FormFieldDescriptionWithMultipleParagraphComponentsLead: Story = {
     docs: {
       description: {
         story:
-          'De kleur en typografie van alle alinea’s in de NL Paragraph componenten komen overeen met het design van de Form Field Description.',
+          'De kleur en typografie van alle alinea’s in de NL Paragraph componenten komen overeen met de stijl van de Form Field Description.',
       },
     },
     status: { type: [] },
@@ -520,7 +521,7 @@ export const FormFieldDescriptionWithPhrasingContent: Story = {
     docs: {
       description: {
         story:
-          'De tekst in het `span` element krijgt de kleur van de Form Field Description en wordt inline weergegeven, zonder extra witruimte boven of onder.',
+          'De tekst in het HTML-element `span` krijgt de kleur van de Form Field Description en wordt inline weergegeven, zonder extra witruimte boven of onder.',
       },
     },
     status: { type: [] },
@@ -545,7 +546,7 @@ export const FormFieldDescriptionWithPhrasingContent: Story = {
 };
 
 export const FormFieldDescriptionRelationWithInput: Story = {
-  name: 'Form Field Description gekoppeld aan HTML input element via aria-describedby',
+  name: 'Form Field Description gekoppeld aan HTML-element `input` via aria-describedby',
   globals: {
     dir: 'ltr',
     lang: 'nl',
@@ -574,7 +575,7 @@ export const FormFieldDescriptionRelationWithInput: Story = {
     docs: {
       description: {
         story:
-          'Een Form Field Description gekoppeld aan een HTML input element via het `aria-describedby` attribuut. De Form Field Description wordt voorgelezen door een screenreader bij focus op het input element.',
+          'Een Form Field Description gekoppeld aan het HTML-element `input` via het `aria-describedby` attribuut. De Form Field Description wordt voorgelezen door een screenreader bij focus op het input element.',
       },
     },
     status: { type: [] },
@@ -623,7 +624,7 @@ export const FormFieldDescriptionAsParagraph: Story = {
     docs: {
       description: {
         story:
-          'De kleur en typografie van de tekst komen overeen met het design van de Form Field Description. De witruimte boven en onder de Form Field Description is niet anders, dan wanneer het HTML-element div wordt gebruikt.',
+          'De kleur en typografie van de tekst komen overeen met de stijl van de Form Field Description. De witruimte boven en onder de Form Field Description is niet anders, dan wanneer het HTML-element `div` wordt gebruikt.',
       },
     },
     status: { type: [] },
@@ -805,7 +806,7 @@ export const FormFieldDescriptionDisabled: Story = {
 };
 
 export const FormFieldDescriptionDisabledWithParagraphElement: Story = {
-  name: 'Form Field Description disabled met HTML-element p',
+  name: 'Form Field Description disabled met HTML-element `p`',
   globals: {
     dir: 'ltr',
     lang: 'nl',
@@ -828,7 +829,7 @@ export const FormFieldDescriptionDisabledWithParagraphElement: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'De tekst in het `p` element heeft de kleur van een disabled Form Field Description.',
+        story: 'De tekst in het HTML-element `p` heeft de kleur van een disabled Form Field Description.',
       },
     },
     status: { type: [] },
@@ -987,7 +988,7 @@ export const FormFieldDescriptionLangLTR: Story = {
     docs: {
       description: {
         story:
-          'De ondersteunende tekst staat in het Engels, terwijl de rest van de pagina in het Nederlands is. De afwijkende taal is expliciet aangegeven, zodat de tekst correct wordt uitgesproken door een screenreader. De afwijkende taal is aangegeven met het HTML-attribuut `lang`.',
+          'De tekst staat in het Engels, terwijl de rest van de pagina in het Nederlands is. De afwijkende taal is expliciet aangegeven, zodat de tekst correct wordt uitgesproken door een screenreader. De afwijkende taal is aangegeven met het HTML-attribuut `lang`.',
       },
     },
     status: { type: [] },
@@ -1039,7 +1040,7 @@ export const FormFieldDescriptionLangRTL: Story = {
     docs: {
       description: {
         story:
-          'De ondersteunende tekst is in het Arabisch, een taal met een andere schrijf- en leesrichting. De richting van de tekst past bij de de taal. De taal is aangegeven met het HTML-attribuut `lang`. De richting is aangegeven met het HTML-attribuut `dir`, zodat de tekst van rechts naar links wordt weergegeven.',
+          'De tekst is in het Arabisch, een taal met een andere schrijf- en leesrichting. De richting van de tekst past bij de taal. De taal is aangegeven met het HTML-attribuut `lang`. De richting is aangegeven met het HTML-attribuut `dir`, zodat de tekst van rechts naar links wordt weergegeven.',
       },
     },
     status: { type: [] },
@@ -1140,7 +1141,7 @@ export const FormFieldDescriptionLargeText: Story = {
     docs: {
       description: {
         story:
-          'De pagina is gezoomd naar 200% via de browser (paginazoom), waardoor zowel de tekst als het invoerveld twee keer zo groot worden. De ondersteunende tekst blijft goed leesbaar en loopt niet buiten de ruimte van het element.',
+          'De pagina is gezoomd naar 200% via de browser (paginazoom), waardoor zowel de tekst als het invoerveld twee keer zo groot worden. De tekst blijft goed leesbaar en loopt niet buiten de ruimte van het element.',
       },
     },
     status: { type: [] },
@@ -1189,7 +1190,7 @@ export const FormFieldDescriptionTextZoom: Story = {
     docs: {
       description: {
         story:
-          'De standaard tekstgrootte van de pagina is vergroot van 16px naar 32px, zoals bij een gebruikersvoorkeur voor grotere tekst (WCAG-criterium 1.4.4, "Herschalen van tekst"). Alleen de tekst, die in `rem` is opgegeven, wordt hierdoor groter; het invoerveld schaalt niet automatisch mee. De ondersteunende tekst blijft goed leesbaar en loopt niet buiten de ruimte van het element. Deze story is alleen los te bekijken, niet op de documentatiepagina, omdat de tekstgrootte op paginaniveau wordt ingesteld.',
+          'De standaard tekstgrootte van de pagina is vergroot van 16px naar 32px, zoals bij een gebruikersvoorkeur voor grotere tekst (WCAG-criterium 1.4.4, "Herschalen van tekst"). Alleen de tekst, die in `rem` is opgegeven, wordt hierdoor groter; het invoerveld schaalt niet automatisch mee. De tekst blijft goed leesbaar en loopt niet buiten de ruimte van het element. Deze story is alleen los te bekijken, niet op de documentatiepagina, omdat de tekstgrootte op paginaniveau wordt ingesteld.',
       },
     },
     status: { type: [] },
@@ -1225,7 +1226,7 @@ export const FormFieldDescriptionWordBreak: Story = {
         </div>
         <FormFieldDescription id={DESCRIPTION_ID}>
           Een postcode bestaat uit 4 cijfers, een spatie en 2 letters. Bijvoorbeeld: 1234 AB. De
-          onvolledigheidscontrolemechanismevalidatieprocedure kan constateren dat het veld Poostcode niet is ingevuld.
+          onvolledigheidscontrolemechanismevalidatieprocedure kan constateren dat het veld Postcode niet is ingevuld.
           Dit resulteert dan in een onacceptabele gegevensverwerkingsfoutmelding binnen ons geïntegreerde
           automatiseringsplatform voor klantgegevensbeheer.
         </FormFieldDescription>
@@ -1239,7 +1240,7 @@ export const FormFieldDescriptionWordBreak: Story = {
     docs: {
       description: {
         story:
-          'De ondersteunende tekst bevat buitengewoon lange woorden. Woorden worden afgebroken aan het einde van de regel en vervolgd op de volgende regel.  Tekst valt niet buiten beeld.',
+          'De tekst bevat buitengewoon lange woorden. Woorden worden afgebroken aan het einde van de regel en vervolgd op de volgende regel. Tekst valt niet buiten beeld.',
       },
     },
     status: { type: [] },
@@ -1275,10 +1276,10 @@ export const FormFieldDescriptionSmallViewport: Story = {
           <label htmlFor={INPUT_ID}>Naam</label>
         </div>
         <FormFieldDescription id={DESCRIPTION_ID}>
-          Een postcode bestaat uit 4 cijfers, een spatie en 2 letters. Bijvoorbeeld: 1234 AB. Er is een probleem
-          opgetreden bij het verwerken van uw gegevens. Het veld Naam is verplicht en mag niet leeg blijven. Vul het
-          veld Naam in met uw volledige voor- en achternaam (bijv. Jan de Vries). Controleer of er geen onbedoelde
-          spaties of leestekens in het veld staan.
+          Vul uw voor- en achternaam in zoals deze op uw identiteitsbewijs staan. Heeft u meerdere voornamen? Dan hoeft
+          u alleen uw eerste voornaam in te vullen. Vermeld eventuele tussenvoegsels, zoals ‘de’, ‘van’ of ‘van der’,
+          vóór uw achternaam. Een voorbeeld van een volledig ingevulde naam is Jan de Vries. U hoeft geen aanspreekvorm
+          of titel toe te voegen, zoals meneer, mevrouw of dr.
         </FormFieldDescription>
         <div>
           <input id={INPUT_ID} aria-describedby={DESCRIPTION_ID} type="text" autoComplete="postal-code" />
@@ -1290,7 +1291,7 @@ export const FormFieldDescriptionSmallViewport: Story = {
     docs: {
       description: {
         story:
-          'De lange foutmelding is in een kleine viewport te zien zonder dat er tekst buiten het beeld valt. De boodschap blijft leesbaar omdat deze over meerdere regels wordt verdeeld. De kleine viewport is vergelijkbaar met 400% zoom. Er valt geen tekst buiten beeld aan de rechterkant, en aan de onderkant is scrollen mogelijk.',
+          'De lange tekst is in een kleine viewport te zien zonder dat er tekst buiten het beeld valt. De boodschap blijft leesbaar omdat deze over meerdere regels wordt verdeeld. De kleine viewport is vergelijkbaar met 400% zoom. Er valt geen tekst buiten beeld aan de rechterkant, en aan de onderkant is scrollen mogelijk.',
       },
     },
     status: { type: [] },
@@ -1339,7 +1340,7 @@ export const FormFieldDescriptionForcedColorsMode: Story = {
     docs: {
       description: {
         story:
-          'De ondersteunende tekst blijft goed leesbaar in de modus voor hoge contrastkleurinstellingen. De tekstkleur past zich aan de systeemkleuren aan, zodat de boodschap ook in deze weergave duidelijk te zien is. Dit is een gesimuleerde weergave binnen Storybook (via de toolbar-knop "Forced Colors"), controleer voor definitieve verificatie ook de echte Forced Colors mode via de browser DevTools of het besturingssysteem.',
+          'De tekst blijft goed leesbaar in de modus voor hoge contrastkleurinstellingen. De tekstkleur past zich aan de systeemkleuren aan, zodat de boodschap ook in deze weergave duidelijk te zien is. Dit is een gesimuleerde weergave binnen Storybook (via de toolbar-knop "Forced Colors"), controleer voor definitieve verificatie ook de echte Forced Colors mode via de browser DevTools of het besturingssysteem.',
       },
     },
     status: { type: [] },
