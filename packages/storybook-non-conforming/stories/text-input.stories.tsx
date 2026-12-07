@@ -525,3 +525,26 @@ export const TextInputConfirmEmail: Story = {
     status: { type: [] },
   },
 };
+
+export const TextInputInert: Story = {
+  name: 'Text Input die actief lijkt maar niet te gebruiken is (inert)',
+  render: () => (
+    <div inert>
+      <div>
+        <label htmlFor="fc4bd48c-05c5-4633-9785-610e63523736">Voornaam</label>
+      </div>
+      <div>
+        <TextInput id="fc4bd48c-05c5-4633-9785-610e63523736" autoComplete="given-name" />
+      </div>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'De container van het label en de Text Input heeft het `inert` HTML-attribuut. Daardoor kun je niet in de Text Input klikken, kom je er met de Tab-toets niet in, en verdwijnen label en Text Input uit de accessibility tree. De Text Input ziet er wel actief uit, dus het is onduidelijk waarom je niets kunt invullen. Gebruik `disabled` als de Text Input tijdelijk niet gebruikt kan worden, of laat de Text Input weg als die niet nodig is.',
+      },
+    },
+    status: { type: [] },
+  },
+};
