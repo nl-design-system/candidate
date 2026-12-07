@@ -2,7 +2,7 @@
 
 # Ordered List
 
-Lijst waarvan de volgorde van items betekenis heeft.
+A list where the order of items matters.
 
 ## Installation
 
