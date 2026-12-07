@@ -216,7 +216,7 @@ export const TextInputDefault: Story = {
     docs: {
       description: {
         story:
-          'Een Text Input met een label. Het label is gekoppeld via het `for` HTML-attribuut, zodat de Text Input een toegankelijke naam heeft. Je kunt de Text Input bereiken en bedienen met het toetsenbord.',
+          'Een Text Input met een label. Een screenreader noemt de naam van het label, "Naam", als de Text Input de focus krijgt. Als je op het label klikt, krijgt de Text Input de focus. De browser kan je naam automatisch invullen.',
       },
     },
     status: { type: [] },
