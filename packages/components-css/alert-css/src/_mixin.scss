@@ -1,3 +1,133 @@
 @mixin nl-alert {
-  /* TODO: Add styling */
+  border-radius: var(--nl-alert-border-radius);
+  border-style: solid;
+  border-width: var(--nl-alert-border-width);
+  border-inline-start-width: var(--nl-alert-border-inline-start-width);
+  box-sizing: border-box;
+  column-gap: var(--nl-alert-column-gap);
+  display: flex;
+  margin-block-end: var(--nl-alert-margin-block-end);
+  margin-block-start: var(--nl-alert-margin-block-start);
+  padding-block-end: var(--nl-alert-padding-block-end);
+  padding-block-start: var(--nl-alert-padding-block-start);
+  padding-inline-end: var(--nl-alert-padding-inline-end);
+  padding-inline-start: var(--nl-alert-padding-inline-start);
+}
+
+@mixin nl-alert--forced-colors {
+  border-color: CanvasText;
+
+  /* Without background colors, the border is the only visible boundary of the Alert */
+  border-width: max(var(--nl-alert-border-width), 1px);
+  border-inline-start-width: max(var(--nl-alert-border-inline-start-width), 1px);
+}
+
+@mixin nl-alert__icon {
+  --nl-icon-block-size: var(--nl-alert-icon-size);
+  --nl-icon-color: var(--_nl-alert-icon-color);
+  --nl-icon-inline-size: var(--nl-alert-icon-size);
+
+  /* Background color per purpose, for a design where the icon has its own colored column */
+  background-color: var(--_nl-alert-icon-background-color);
+
+  /* Follow the rounded corners of the Alert, so the icon background does not stick out */
+  border-end-start-radius: max(0px, calc(var(--nl-alert-border-radius) - var(--nl-alert-border-width)));
+  border-start-start-radius: max(0px, calc(var(--nl-alert-border-radius) - var(--nl-alert-border-width)));
+  color: var(--_nl-alert-icon-color);
+  flex-shrink: 0;
+  margin-block: 0;
+  padding-block-end: var(--nl-alert-icon-padding-block-end);
+  padding-block-start: var(--nl-alert-icon-padding-block-start);
+  padding-inline-end: var(--nl-alert-icon-padding-inline-end);
+  padding-inline-start: var(--nl-alert-icon-padding-inline-start);
+}
+
+@mixin nl-alert__icon--forced-colors {
+  --nl-icon-color: currentColor;
+
+  color: currentColor;
+}
+
+@mixin nl-alert__content {
+  background-color: var(--nl-alert-content-background-color);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  margin-block: 0;
+  min-inline-size: 0;
+  padding-block-end: var(--nl-alert-content-padding-block-end);
+  padding-block-start: var(--nl-alert-content-padding-block-start);
+  padding-inline-end: var(--nl-alert-content-padding-inline-end);
+  padding-inline-start: var(--nl-alert-content-padding-inline-start);
+  row-gap: var(--nl-alert-content-row-gap);
+}
+
+@mixin nl-alert__message {
+  display: flex;
+  flex-direction: column;
+  margin-block: 0;
+  row-gap: var(--nl-alert-message-row-gap);
+}
+
+@mixin nl-alert__header {
+  margin-block: 0;
+  padding-block-end: var(--nl-alert-header-padding-block-end);
+  padding-block-start: var(--nl-alert-header-padding-block-start);
+}
+
+@mixin nl-alert__heading {
+  /* Spacing comes from the header tokens, color from the purpose */
+  color: inherit;
+  font-size: var(--nl-alert-heading-font-size);
+  font-weight: var(--nl-alert-heading-font-weight);
+  line-height: var(--nl-alert-heading-line-height);
+  margin-block: 0;
+}
+
+@mixin nl-alert__body {
+  margin-block: 0;
+  padding-block-end: var(--nl-alert-body-padding-block-end);
+  padding-block-start: var(--nl-alert-body-padding-block-start);
+}
+
+@mixin nl-alert__footer {
+  margin-block: 0;
+  padding-block-end: var(--nl-alert-footer-padding-block-end);
+  padding-block-start: var(--nl-alert-footer-padding-block-start);
+}
+
+@mixin nl-alert--info {
+  --_nl-alert-icon-background-color: var(--nl-alert-info-icon-background-color);
+  --_nl-alert-icon-color: var(--nl-alert-info-icon-color);
+
+  background-color: var(--nl-alert-info-background-color);
+  border-color: var(--nl-alert-info-border-color);
+  color: var(--nl-alert-info-color);
+}
+
+@mixin nl-alert--error {
+  --_nl-alert-icon-background-color: var(--nl-alert-error-icon-background-color);
+  --_nl-alert-icon-color: var(--nl-alert-error-icon-color);
+
+  background-color: var(--nl-alert-error-background-color);
+  border-color: var(--nl-alert-error-border-color);
+  color: var(--nl-alert-error-color);
+}
+
+@mixin nl-alert--success {
+  --_nl-alert-icon-background-color: var(--nl-alert-success-icon-background-color);
+  --_nl-alert-icon-color: var(--nl-alert-success-icon-color);
+
+  background-color: var(--nl-alert-success-background-color);
+  border-color: var(--nl-alert-success-border-color);
+  color: var(--nl-alert-success-color);
+}
+
+@mixin nl-alert--warning {
+  --_nl-alert-icon-background-color: var(--nl-alert-warning-icon-background-color);
+  --_nl-alert-icon-color: var(--nl-alert-warning-icon-color);
+
+  background-color: var(--nl-alert-warning-background-color);
+  border-color: var(--nl-alert-warning-border-color);
+  color: var(--nl-alert-warning-color);
 }
