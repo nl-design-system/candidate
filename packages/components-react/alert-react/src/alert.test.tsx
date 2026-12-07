@@ -105,6 +105,11 @@ describe('Alert', () => {
 
       expect(element).toHaveAttribute('id', 'root-id');
     });
+    it('can set an HTML-attribute `hidden`', () => {
+      render(<Alert purpose="info" hidden>{body}</Alert>);
+      const alert = screen.getByRole('status', { hidden: true });
+      expect(alert).not.toBeVisible();
+    });
     it.each(PURPOSES)('renders the modifier class for purpose "%s"', (purpose) => {
       const { container } = render(<Alert purpose={purpose}>{body}</Alert>);
       const element = container.querySelector(':only-child');
