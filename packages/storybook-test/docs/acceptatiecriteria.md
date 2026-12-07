@@ -33,7 +33,7 @@ In `packages/storybook-test/stories/<component>.stories.tsx`:
 
 ```tsx
 import acceptanceCriteriaData from '../../docs/<component>-docs/stories/acceptance-criteria';
-import { CustomDocsStory } from '../config/custom-docs';
+import { CustomDocsStory } from '@nl-design-system-candidate/storybook-shared/src/config/custom-docs';
 
 const meta = {
   parameters: {

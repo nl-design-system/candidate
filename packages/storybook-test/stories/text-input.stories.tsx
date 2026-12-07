@@ -16,7 +16,7 @@ import acceptanceCriteria from '../../docs/text-input-docs/docs/acceptance-crite
 import componentMarkdown from '../../docs/text-input-docs/docs/component.md?raw';
 import reactMeta from '../../docs/text-input-docs/stories/text-input.react.meta';
 import acceptanceCriteriaData from '../../docs/text-input-docs/stories/acceptance-criteria';
-import { CustomDocsStory } from '../config/custom-docs';
+import { CustomDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 import tokens from '../../tokens/text-input-tokens/tokens.json';
 import { FormFieldDescription } from '../../components-react/form-field-description-react/src/form-field-description';
 import {
@@ -75,7 +75,7 @@ import {
   WCAG22_338_ACCESSIBLE_AUTHENTICATION_MINIMUM,
   WCAG22_412_NAME_ROLE_VALUE,
   WCAG22_413_STATUS_MESSAGES,
-} from '../src/WcagTests';
+} from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
 
 /**
  * Simulates a user stylesheet for WCAG 1.4.12 Text Spacing, like the bookmarklets used to test it.
