@@ -127,7 +127,6 @@ const meta = {
           WCAG22_125_AUDIO_DESCRIPTION_PRERECORDED,
           WCAG22_132_MEANINGFUL_SEQUENCE,
           WCAG22_133_SENSORY_CHARACTERISTICS,
-          WCAG22_134_ORIENTATION,
           WCAG22_135_IDENTIFY_INPUT_PURPOSE,
           WCAG22_141_USE_OF_COLOR,
           WCAG22_145_IMAGES_OF_TEXT,
@@ -165,6 +164,7 @@ const meta = {
         notTested: [
           WCAG22_111_NON_TEXT_CONTENT,
           WCAG22_131_INFO_AND_RELATIONSHIPS,
+          WCAG22_134_ORIENTATION,
           WCAG22_142_AUDIO_CONTROL,
           WCAG22_143_CONTRAST_MINIMUM,
           WCAG22_144_RESIZE_TEXT,
@@ -215,6 +215,7 @@ export const UnorderedListDefault: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -259,6 +260,7 @@ export const UnorderedListNestedUnorderedList: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -305,6 +307,7 @@ export const UnorderedListNestedOrderedList: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -360,6 +363,7 @@ export const UnorderedListThreeLevelsNesting: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -403,6 +407,7 @@ De taal van de lijst wordt ingesteld op Arabisch via het HTML-attribuut \`lang="
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -447,6 +452,7 @@ De taal van de lijst wordt ingesteld op Arabisch via het HTML-attribuut \`lang="
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -501,6 +507,7 @@ export const UnorderedListCustomMarkerNoLabel: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -556,6 +563,7 @@ export const UnorderedListCustomMarkerLabel: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -609,6 +617,7 @@ export const UnorderedListCustomMarkerInformativeIconAccessible: Story = {
       date: '2026-11-27',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -649,6 +658,7 @@ export const UnorderedListHidden: Story = {
       date: '2026-11-27',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -688,6 +698,7 @@ export const UnorderedListDirParentOnly: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -731,6 +742,7 @@ De styling wordt behouden door de NL HTML-component, deze past de styling van de
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -773,6 +785,7 @@ De styling wordt behouden door de NL HTML-component, deze past de styling van de
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -817,6 +830,7 @@ export const UnorderedListAlternativeHTMLDivs: Story = {
       date: '2026-11-27',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -861,6 +875,7 @@ export const UnorderedListAlternativeHTMLSpans: Story = {
       date: '2026-11-27',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -905,6 +920,7 @@ export const UnorderedListHTMLParagraphsInListItem: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -950,6 +966,7 @@ export const UnorderedListNLParagraphsInListItem: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -998,6 +1015,7 @@ export const UnorderedListColumnLayout: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1042,6 +1060,7 @@ export const UnorderedListLongItemAcrossColumns: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1123,6 +1142,7 @@ Toetsenbordgebruikers kunnen het scrollgebied bereiken met de Tab-toets en daarn
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1166,6 +1186,7 @@ export const UnorderedListRichTextEditorParagraph: Story = {
       date: '2026-11-27',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1210,6 +1231,7 @@ export const UnorderedListRichTextEditorNLParagraph: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1265,6 +1287,7 @@ export const UnorderedListRichTextEditorNested: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1304,6 +1327,7 @@ export const UnorderedListCentered: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1353,6 +1377,7 @@ De tekstafstand is vergroot volgens [WCAG Succescriterium 1.4.12 Tekstafstand](h
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1397,6 +1422,7 @@ export const UnorderedList200PercentZoom: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1437,6 +1463,7 @@ export const UnorderedListForcedColors: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1477,6 +1504,7 @@ export const UnorderedListOneItem: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1543,6 +1571,7 @@ export const UnorderedListSoManyItems: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1585,6 +1614,7 @@ export const UnorderedListVeryLargeScreen: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1630,6 +1660,7 @@ export const UnorderedListLinkInItem: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1694,6 +1725,7 @@ export const UnorderedListTableInItem: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1734,6 +1766,7 @@ export const UnorderedListCssResetFull: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1773,6 +1806,7 @@ export const UnorderedListCssResetComponent: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1813,6 +1847,7 @@ export const UnorderedListCssResetTheme: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1867,6 +1902,7 @@ export const UnorderedListInvalidCssValues: Story = {
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
@@ -1906,6 +1942,7 @@ De markers zijn verborgen met de CSS-eigenschap \`list-style-type: ""\` in plaat
       date: '2026-11-27',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
         WCAG22_142_AUDIO_CONTROL,
         WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
