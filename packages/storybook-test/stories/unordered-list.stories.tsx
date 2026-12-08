@@ -135,7 +135,6 @@ const meta = {
           WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
           WCAG22_241_BYPASS_BLOCKS,
           WCAG22_242_PAGE_TITLED,
-          WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
           WCAG22_245_MULTIPLE_WAYS,
           WCAG22_246_HEADINGS_AND_LABELS,
           WCAG22_247_FOCUS_VISIBLE,
@@ -176,6 +175,7 @@ const meta = {
           WCAG22_222_PAUSE_STOP_HIDE,
           WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
           WCAG22_243_FOCUS_ORDER,
+          WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
           WCAG22_312_LANGUAGE_OF_PARTS,
         ],
         pass: [],
@@ -229,7 +229,7 @@ export const UnorderedListDefault: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -275,7 +275,7 @@ export const UnorderedListNestedUnorderedList: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -323,7 +323,7 @@ export const UnorderedListNestedOrderedList: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -380,7 +380,7 @@ export const UnorderedListThreeLevelsNesting: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -426,7 +426,7 @@ De taal van de lijst wordt ingesteld op Arabisch via het HTML-attribuut \`lang="
         WCAG22_243_FOCUS_ORDER,
         WCAG22_312_LANGUAGE_OF_PARTS,
       ],
-      notTested: [],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT],
     },
   },
 };
@@ -472,7 +472,7 @@ De taal van de lijst wordt ingesteld op Arabisch via het HTML-attribuut \`lang="
         WCAG22_243_FOCUS_ORDER,
         WCAG22_312_LANGUAGE_OF_PARTS,
       ],
-      notTested: [],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT],
     },
   },
 };
@@ -527,7 +527,7 @@ export const UnorderedListCustomMarkerNoLabel: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -640,7 +640,7 @@ export const UnorderedListCustomMarkerInformativeIconAccessible: Story = {
         WCAG22_243_FOCUS_ORDER,
         WCAG22_312_LANGUAGE_OF_PARTS,
       ],
-      fail: [WCAG22_111_NON_TEXT_CONTENT],
+      fail: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_244_LINK_PURPOSE_IN_CONTEXT],
       notTested: [],
     },
   },
@@ -681,7 +681,7 @@ export const UnorderedListHidden: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -723,7 +723,7 @@ export const UnorderedListDirParentOnly: Story = {
         WCAG22_243_FOCUS_ORDER,
         WCAG22_312_LANGUAGE_OF_PARTS,
       ],
-      notTested: [],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT],
     },
   },
 };
@@ -767,7 +767,7 @@ De styling wordt behouden door de NL HTML-component, deze past de styling van de
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -811,7 +811,7 @@ De styling wordt behouden door de NL HTML-component, deze past de styling van de
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -857,7 +857,7 @@ export const UnorderedListAlternativeHTMLDivs: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -903,7 +903,7 @@ export const UnorderedListAlternativeHTMLSpans: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -949,7 +949,7 @@ export const UnorderedListHTMLParagraphsInListItem: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -996,7 +996,7 @@ export const UnorderedListNLParagraphsInListItem: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1046,7 +1046,7 @@ export const UnorderedListColumnLayout: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1092,7 +1092,7 @@ export const UnorderedListLongItemAcrossColumns: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1175,7 +1175,7 @@ Toetsenbordgebruikers kunnen het scrollgebied bereiken met de Tab-toets en daarn
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1220,7 +1220,7 @@ export const UnorderedListRichTextEditorParagraph: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1266,7 +1266,7 @@ export const UnorderedListRichTextEditorNLParagraph: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1322,6 +1322,7 @@ export const UnorderedListRichTextEditorNested: Story = {
         WCAG22_222_PAUSE_STOP_HIDE,
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
       ],
       notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
     },
@@ -1364,7 +1365,7 @@ export const UnorderedListCentered: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1415,7 +1416,7 @@ De tekstafstand is vergroot volgens [WCAG Succescriterium 1.4.12 Tekstafstand](h
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1461,7 +1462,7 @@ export const UnorderedList200PercentZoom: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1503,7 +1504,7 @@ export const UnorderedListForcedColors: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1545,7 +1546,7 @@ export const UnorderedListOneItem: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1613,7 +1614,7 @@ export const UnorderedListSoManyItems: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1657,7 +1658,7 @@ export const UnorderedListVeryLargeScreen: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1703,6 +1704,7 @@ export const UnorderedListLinkInItem: Story = {
         WCAG22_222_PAUSE_STOP_HIDE,
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
       ],
       notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
     },
@@ -1770,7 +1772,7 @@ export const UnorderedListTableInItem: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1812,7 +1814,7 @@ export const UnorderedListCssResetFull: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1853,7 +1855,7 @@ export const UnorderedListCssResetComponent: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1895,7 +1897,7 @@ export const UnorderedListCssResetTheme: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1951,7 +1953,7 @@ export const UnorderedListInvalidCssValues: Story = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
@@ -1992,7 +1994,7 @@ De markers zijn verborgen met de CSS-eigenschap \`list-style-type: ""\` in plaat
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
       ],
-      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_312_LANGUAGE_OF_PARTS],
+      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_244_LINK_PURPOSE_IN_CONTEXT, WCAG22_312_LANGUAGE_OF_PARTS],
     },
   },
 };
