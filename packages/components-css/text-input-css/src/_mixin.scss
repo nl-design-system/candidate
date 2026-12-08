@@ -1,8 +1,11 @@
 /*
- * States change `--_nl-text-input-border-width` and `--_nl-text-input-border-color`. The extra border width is an
- * inset `box-shadow`, so the layout doesn't shift.
+ * States set the private border variables. Extra border width is an inset `box-shadow`, so the layout doesn't shift.
+ *
+ * `--nl-text-input-autocomplete-ui-size` is space for a password manager button. Not a design token: use `0px` to
+ * turn it off.
  */
 @mixin nl-text-input {
+  --_nl-text-input-autocomplete-ui-size: var(--nl-text-input-autocomplete-ui-size, 44px);
   --_nl-text-input-border-color: var(--nl-text-input-border-color);
   --_nl-text-input-border-width: var(--nl-text-input-border-width);
 
@@ -94,28 +97,29 @@
   color: GrayText !important;
 }
 
+/* Size token is the width of the whole field, plus the space for a password manager button. */
 @mixin nl-text-input--xs {
-  inline-size: var(--nl-text-input-xs-inline-size);
+  inline-size: calc(var(--nl-text-input-xs-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
 }
 
 @mixin nl-text-input--sm {
-  inline-size: var(--nl-text-input-sm-inline-size);
+  inline-size: calc(var(--nl-text-input-sm-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
 }
 
 @mixin nl-text-input--md {
-  inline-size: var(--nl-text-input-md-inline-size);
+  inline-size: calc(var(--nl-text-input-md-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
 }
 
 @mixin nl-text-input--lg {
-  inline-size: var(--nl-text-input-lg-inline-size);
+  inline-size: calc(var(--nl-text-input-lg-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
 }
 
 @mixin nl-text-input--xl {
-  inline-size: var(--nl-text-input-xl-inline-size);
+  inline-size: calc(var(--nl-text-input-xl-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
 }
 
 @mixin nl-text-input--stretch {
-  inline-size: var(--nl-text-input-stretch-inline-size, 100%);
+  inline-size: 100%;
 }
 
 /*
