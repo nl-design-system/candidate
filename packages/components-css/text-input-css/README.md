@@ -73,6 +73,23 @@ If you use SCSS:
 Use a relative unit such as `rem` for the `--nl-text-input-{size}-inline-size` design tokens. With a `px` value the input
 field does not grow when a user enlarges the text, and the value or placeholder no longer fits.
 
+### Space for autofill buttons
+
+Password managers can show a button at the end of the input field, for example to fill in a password. The
+`--nl-text-input-autocomplete-ui-size` CSS custom property makes the input field wider by that amount, so the button
+doesn't cover a value of the expected length. The default is `44px`. The `--nl-text-input-{size}-inline-size` design
+tokens are the width of the whole input field, and this space is added on top. It only applies to the size modifiers
+(`--xs` to `--xl`).
+
+This is not a design token: set it in your own CSS when you need to. Use `0px` (not `0`) when you are sure there is no
+such button.
+
+```css
+.my-search-field {
+  --nl-text-input-autocomplete-ui-size: 0px;
+}
+```
+
 Do not combine `--invalid` with `--disabled`, and do not combine `--disabled` with `--read-only`.
 
 ## HTML classes
