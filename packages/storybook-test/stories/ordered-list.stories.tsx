@@ -140,8 +140,9 @@ export const OrderedListNestedOrderedList: Story = {
   parameters: {
     docs: {
       description: {
-        story:
-          'Een geordende lijst met een geordende geneste lijst in een van de items. De geneste lijst begint opnieuw bij 1 en is visueel ingesprongen vergeleken met het item daarboven, zodat de verschillende niveaus goed te onderscheiden zijn.',
+        story: `Een geordende lijst met een geordende geneste lijst in een van de items. De geneste lijst begint opnieuw bij 1 en is visueel ingesprongen vergeleken met het item daarboven, zodat de verschillende niveaus goed te onderscheiden zijn.
+
+De twee lijsten zijn ook voor hulpsoftware te onderscheiden: eerst is er een lijst van 2 items, en in het eerste lijst-item staat een tweede lijst met 2 items.`,
       },
     },
     acceptanceCriteria: {
