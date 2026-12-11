@@ -1,15 +1,14 @@
 import { clsx } from 'clsx';
 import { forwardRef, type HTMLAttributes, type LiHTMLAttributes, type OlHTMLAttributes, type ReactNode } from 'react';
 
-// `role` is not configurable: the component always sets `role="list"`.
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface OrderedListProps extends Omit<OlHTMLAttributes<HTMLOListElement>, 'role'> {}
+export interface OrderedListProps extends OlHTMLAttributes<HTMLOListElement> {}
 
 export const OrderedList = forwardRef<HTMLDivElement, OrderedListProps>((props, forwardedRef) => {
   const { children, className, ...restProps } = props;
 
   return (
-    <ol className={clsx('nl-ordered-list', className)} ref={forwardedRef} {...restProps} role="list">
+    <ol className={clsx('nl-ordered-list', className)} ref={forwardedRef} role="list" {...restProps}>
       {children}
     </ol>
   );
@@ -36,7 +35,7 @@ export const OrderedListMarker = forwardRef<HTMLSpanElement, OrderedListMarkerPr
 
   return (
     <span className={clsx('nl-ordered-list__marker', className)} ref={forwardedRef} {...restProps}>
-      <span className="nl-ordered-list__marker-content" aria-hidden="true">
+      <span className="nl-ordered-list__marker-content" aria-hidden={label ? 'true' : 'undefined'}>
         {children}
       </span>
       {label && <span className="nl-ordered-list__marker-label">{labelWithSpace}</span>}
