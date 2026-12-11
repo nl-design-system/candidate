@@ -30,6 +30,9 @@ const meta = {
   component: OrderedList,
   parameters: {
     docs: {
+      components: {
+        DocsStory: NonConformingDocsStory,
+      },
       description: {
         component: componentMarkdown,
       },
@@ -37,31 +40,18 @@ const meta = {
         type: 'dynamic',
       },
     },
-    parameters: {
-      // TODO: When component is implemented, enable Chromatic
-      chromatic: { disableSnapshot: true },
-      docs: {
-        components: {
-          DocsStory: NonConformingDocsStory,
-        },
-        description: {
-          component: componentMarkdown,
-        },
-        source: {
-          type: 'dynamic',
-        },
+    // TODO: When component is implemented, enable Chromatic
+    chromatic: { disableSnapshot: true },
+    externalLinks: [
+      {
+        name: 'Open op NL Design System',
+        url: 'https://nldesignsystem.nl/ordered-list',
       },
-      externalLinks: [
-        {
-          name: 'Open op NL Design System',
-          url: 'https://nldesignsystem.nl/ordered-list',
-        },
-        {
-          name: 'Open op GitHub',
-          url: packageJSON.homepage,
-        },
-      ],
-    },
+      {
+        name: 'Open op GitHub',
+        url: packageJSON.homepage,
+      },
+    ],
   },
   title: 'Componenten/Ordered List',
 } satisfies Meta<typeof OrderedList>;
@@ -405,5 +395,93 @@ Het probleem ontstaat omdat de alternatieve tekst van de marker de naam van het 
 Gebruik een standaard lijstmarker, of stel een toegankelijke alternatieve tekst in die de boodschap van de marker overbrengt, zodat de boodschap voor iedereen duidelijk is.`,
       },
     },
+  },
+};
+
+export const OrderedListListStyleTypeEmptyString: Story = {
+  name: 'Fout: Ordered List zonder `role="list"` en met `list-style-type: ""`',
+  render: (args) => (
+    <OrderedList role="" {...args}>
+      <OrderedListItem
+        marker={
+          <Icon role="img" aria-label="Stap 1.">
+            <ExampleIconStep1 />
+          </Icon>
+        }
+        style={{ listStyleType: '' }}
+      >
+        Verzamel documenten.
+      </OrderedListItem>
+      <OrderedListItem
+        marker={
+          <Icon role="img" aria-label="Stap 2.">
+            <ExampleIconStep2 />
+          </Icon>
+        }
+        style={{ listStyleType: '' }}
+      >
+        Maak een afspraak.
+      </OrderedListItem>
+    </OrderedList>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: `De CSS in dit voorbeeld heeft als resultaat dat de lijst niet prettig werkt in screenreaders.
+
+Context: wanneer je een Custom Marker hebt, dan kun je de standaard markers verbergen met \`li { list-style-type: none; }\`. Dan onstaat een probleem: in WebKit-browsers HTML-element \`ol\` niet meer herkenbaar als \`list\` role in de accessibility tree, waardoor de Ordered List niet toegankelijk is voor hulpsoftware. Een effectieve workaround is om \`role="list"\` toe te voegen aan lijsten met een Custom Marker. In sommige gevallen zou het handiger zijn om een workaround te hebben waarvoor je de HTML niet hoeft aan te passen.
+
+\`list-style-type: ""\` lijkt een veelbelovende oplossing om de \`::marker\` te verbergen terwijl de lijst beschikbaar blijft in de accessibility tree. Dat lijst is zo wel beschikbaar, maar de gebruikerservaring met een screenreader is zo onduidelijk dat het geen goed alternatief is.`,
+      },
+    },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        note: 'Elke list item wordt eerst aangekondigd als "Bullet", het is onduidelijk waar die bullet vandaan komt. Als je pauzeert bij de \'bullet\' dan wordt door VoiceOver iets bizars aangekondigd: AXListMarker. Het tekstalternatief voor de iconen wordt in de verkeerde taal voorgelezen, in het Engels in plaats van Nederlands.',
+        log: [
+          {
+            lang: 'en',
+            message: 'list, 2 items',
+          },
+          {
+            lang: 'en',
+            message: 'bullet, 1 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'You are currently on AXListMarker',
+          },
+          {
+            lang: 'en',
+            message: 'Stap 1, image',
+          },
+          {
+            lang: 'nl',
+            message: 'Verzamel documenten.',
+          },
+          {
+            lang: 'en',
+            message: 'bullet, 1 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'Stap 2, image',
+          },
+          {
+            lang: 'nl',
+            message: 'Maak een afspraak.',
+          },
+          {
+            lang: 'en',
+            message: '2 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
