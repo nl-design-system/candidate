@@ -24,6 +24,7 @@ import { OrderedList, OrderedListItem } from '../../components-react/ordered-lis
 import listAcceptanceCriteria from '../../docs/ordered-list-docs/docs/acceptance-criteria';
 import componentMarkdown from '../../docs/ordered-list-docs/docs/component.md?raw';
 import { CustomDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
+import { VerticalWritingModeDecorator } from '@nl-design-system-candidate/storybook-shared/src/VerticalWritingModeDecorator';
 import {
   WCAG22_131_INFO_AND_RELATIONSHIPS,
   WCAG22_412_NAME_ROLE_VALUE,
@@ -118,6 +119,46 @@ export const OrderedListDefault: Story = {
         '333cbdb6-d00b-4355-a941-2562a0a4d421',
       ],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-09',
+        log: [
+          {
+            lang: 'en',
+            message: 'list 3 items',
+          },
+          {
+            lang: 'nl',
+            message: '1. Paspoortfoto, niet ouder dan 6 maanden',
+          },
+          {
+            lang: 'en',
+            message: '1 of 3',
+          },
+          {
+            lang: 'nl',
+            message: '2. Je oude paspoort',
+          },
+          {
+            lang: 'en',
+            message: '2 of 3',
+          },
+          {
+            lang: 'nl',
+            message: '3. Je afspraakbevestiging',
+          },
+          {
+            lang: 'en',
+            message: '3 of 3',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -151,6 +192,62 @@ De twee lijsten zijn ook voor hulpsoftware te onderscheiden: eerst is er een lij
     testResult: {
       pass: [WCAG22_131_INFO_AND_RELATIONSHIPS, WCAG22_412_NAME_ROLE_VALUE],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-09',
+        log: [
+          {
+            lang: 'en',
+            message: 'list 2 items',
+          },
+          {
+            lang: 'nl',
+            message: '1. Verzamel de benodigde documenten',
+          },
+          {
+            lang: 'en',
+            message: '1 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'list 2 items, level 2',
+          },
+          {
+            lang: 'nl',
+            message: '1. Geldig identiteitsbewijs',
+          },
+          {
+            lang: 'en',
+            message: '1 of 2',
+          },
+          {
+            lang: 'nl',
+            message: '2. Bewijs van inschrijving',
+          },
+          {
+            lang: 'en',
+            message: '2 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+          {
+            lang: 'nl',
+            message: '2. Dien de aanvraag in',
+          },
+          {
+            lang: 'en',
+            message: '2 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -341,6 +438,46 @@ export const OrderedListLowercaseRomanNum: Story = {
           'Een geordende lijst met Romeinse cijfers in kleine letters (i, ii, iii) in plaats van de standaard nummers (1, 2, 3) om de items te ordenen.',
       },
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-09',
+        log: [
+          {
+            lang: 'en',
+            message: 'list 3 items',
+          },
+          {
+            lang: 'nl',
+            message: 'i. Algemene bepalingen',
+          },
+          {
+            lang: 'en',
+            message: '1 of 3',
+          },
+          {
+            lang: 'nl',
+            message: 'i, i. Duur van de overeenkomst',
+          },
+          {
+            lang: 'en',
+            message: '2 of 3',
+          },
+          {
+            lang: 'nl',
+            message: 'i, i, i. Beëindiging',
+          },
+          {
+            lang: 'en',
+            message: '3 of 3',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -362,6 +499,47 @@ export const OrderedListUppercaseRomanNum: Story = {
           'Een geordende lijst met Romeinse cijfers hoofdletters (I, II, III) in plaats van de standaard nummers (1, 2, 3) om de items te ordenen.',
       },
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-09',
+        note: 'De lijstnummering wordt niet consistent voorgelezen.',
+        log: [
+          {
+            lang: 'en',
+            message: 'list 3 items',
+          },
+          {
+            lang: 'nl',
+            message: 'i. Inleiding',
+          },
+          {
+            lang: 'en',
+            message: '1 of 3',
+          },
+          {
+            lang: 'nl',
+            message: 'Twee. Doelstellingen',
+          },
+          {
+            lang: 'en',
+            message: '2 of 3',
+          },
+          {
+            lang: 'nl',
+            message: 'Drie. Conclusie',
+          },
+          {
+            lang: 'en',
+            message: '3 of 3',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
@@ -536,7 +714,7 @@ export const OrderedListCustomMarkerLabel: Story = {
         story: `Een geordende lijst met een icoon als marker. Het icoon is verborgen voor hulpsoftware. De betekenis van de marker wordt aangeboden als visueel verborgen tekst welke wordt opgelezen voor screenreadergebruikers. De boodschap van het icoon is toegankelijk voor alle bezoekers.`,
       },
     },
-    transcript: [
+    transcripts: [
       {
         title: 'Safari, macOS, VoiceOver',
         log: [
@@ -608,9 +786,10 @@ export const OrderedListCustomMarkerInformativeIconAccessible: Story = {
           'Een geordende lijst met een icoon als marker. Het icoon is zichtbaar voor hulpsoftware en bevat zelf de tekst die de betekenis van de marker beschrijft. Deze tekst wordt door hulpsoftware gebruikt als alternatieve tekst van het icoon. De boodschap van het icoon is toegankelijk voor alle bezoekers.',
       },
     },
-    transcript: [
+    transcripts: [
       {
         title: 'Safari, macOS, VoiceOver',
+        note: 'De informatie "1 of 2" wordt alleen voorgelezen aan het eind van de zin. Dat is anders dan zonder custom marker, dan wordt het cijfer ook aan het begin uitgesproken.',
         log: [
           {
             lang: 'en',
@@ -685,6 +864,7 @@ export const OrderedListCustomMarkerLabelRTL: Story = {
 export const OrderedListCustomMarkerLabelVerticalWritingModeIcon: Story = {
   name: 'Ordered List met Custom Marker en toegankelijke tekst die visueel verborgen is, in vertical writing mode',
   globals: { dir: 'ltr', lang: 'ja', writingMode: 'vertical-rl' },
+  decorators: [VerticalWritingModeDecorator],
   args: {},
   render: (args) => (
     <OrderedList {...args}>
@@ -704,11 +884,52 @@ export const OrderedListCustomMarkerLabelVerticalWritingModeIcon: Story = {
 Lees meer hierover in het volgende artikel: [How to make list markers stand upright in vertical text](https://www.w3.org/International/questions/qa-upright-counters-in-vertical)`,
       },
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-09',
+        log: [
+          {
+            lang: 'en',
+            message: 'list 3 items',
+          },
+          {
+            lang: 'ja',
+            message: '仕込む前に生芋を１／４ぐらいの大きさにカット。',
+          },
+          {
+            lang: 'en',
+            message: '1 of 3',
+          },
+          {
+            lang: 'ja',
+            message: 'すり潰した生芋',
+          },
+          {
+            lang: 'en',
+            message: '2 of 3',
+          },
+          {
+            lang: 'ja',
+            message: 'ながらのパケット式の定量練り、通称バタ練り機',
+          },
+          {
+            lang: 'en',
+            message: '3 of 3',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 export const OrderedListCustomMarkerLabelVerticalWritingMode: Story = {
   name: 'Ordered List met Custom Marker en toegankelijke tekst die visueel verborgen is, in vertical writing mode',
   globals: { dir: 'ltr', lang: 'ja', writingMode: 'vertical-rl' },
+  decorators: [VerticalWritingModeDecorator],
   args: {},
   render: (args) => (
     <OrderedList {...args}>
@@ -750,6 +971,46 @@ export const OrderedListCustomMarkerLabelVerticalWritingMode: Story = {
         story: `Een geordende lijst met een icoon als marker. De tekst is right-to-left, en het icoon staat aan het begin van de zin, aan de rechterkant.`,
       },
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-09',
+        log: [
+          {
+            lang: 'en',
+            message: 'list 3 items',
+          },
+          {
+            lang: 'ja',
+            message: '仕込む前に生芋を１／４ぐらいの大きさにカット。',
+          },
+          {
+            lang: 'en',
+            message: '1 of 3',
+          },
+          {
+            lang: 'ja',
+            message: 'すり潰した生芋',
+          },
+          {
+            lang: 'en',
+            message: '2 of 3',
+          },
+          {
+            lang: 'ja',
+            message: 'ながらのパケット式の定量練り、通称バタ練り機',
+          },
+          {
+            lang: 'en',
+            message: '3 of 3',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 

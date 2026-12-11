@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { Icon } from '@nl-design-system-candidate/icon-react';
 import { IconCircleNumber1Filled as ExampleIconStep1 } from '@tabler/icons-react';
-import { cleanup, render } from '@testing-library/react';
+import { render, screen, cleanup } from '@testing-library/react';
 import { createRef, type ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { OrderedList, type OrderedListProps, OrderedListItem } from './ordered-list';
@@ -56,16 +56,29 @@ describe('Ordered List', () => {
       const element = container.querySelector('ol');
       expect(element).toBeInTheDocument();
     });
-    it('always has the HTML-attribute `role="list"`', () => {
+    it('includes the HTML-attribute `role="list"` on the HTML-element `ol` by default', () => {
       const { container } = renderList();
       const element = container.querySelector('ol');
       expect(element).toHaveAttribute('role', 'list');
     });
-    it('does not allow overriding the HTML-attribute `role`', () => {
-      // @ts-expect-error: `role` is not configurable
-      const { container } = renderList({ role: 'presentation' });
+    it('has the ARIA role `list`', () => {
+      renderList();
+      const element = screen.getByRole('list');
+      expect(element).toBeInTheDocument();
+    });
+    it('allows removing the HTML-attribute `role`', () => {
+      // With great power comes great responsibility.
+      // But if you insist on keeping your HTML minimal, it is possible to keep things accessible.
+      const { container } = renderList({ role: undefined });
       const element = container.querySelector('ol');
-      expect(element).toHaveAttribute('role', 'list');
+      expect(element).not.toHaveAttribute('role');
+    });
+    it('has the ARIA role `list` even when `role="list"` is omitted`', () => {
+      // It only fails to be recognized as a list in WebKit browsers with `list-style: none`,
+      // but that scenario cannot be tested in this test environment.
+      renderList({ role: undefined });
+      const element = screen.getByRole('list');
+      expect(element).toBeInTheDocument();
     });
     it('supports forwarding the HTML-attribute `hidden` to the underlying HTML-element `ol`', () => {
       const { container } = renderList({ hidden: true });
@@ -227,11 +240,31 @@ describe('Ordered List Custom Marker when `marker` is provided', () => {
       const element = container.querySelector('.nl-ordered-list__marker');
       expect(element).toBeInTheDocument();
     });
+
+    it('adds `nl-ordered-list__marker-content` class by default', () => {
+      const { container } = renderList({}, <OrderedListItem marker={markerIcon}>Item 1</OrderedListItem>);
+      const markerContentElement = container.querySelector('.nl-ordered-list__marker-content');
+      expect(markerContentElement).toBeInTheDocument();
+    });
+
+    it('renders `nl-ordered-list__marker-content` inside `nl-ordered-list__marker`', () => {
+      const { container } = renderList({}, <OrderedListItem marker={markerIcon}>Item 1</OrderedListItem>);
+      const element = container.querySelector('.nl-ordered-list__marker');
+      const markerContentElement = element?.querySelector('.nl-ordered-list__marker-content');
+      expect(markerContentElement).toBeInTheDocument();
+    });
+
     it('does not render the marker label HTML-element `span`', () => {
       // @ts-expect-error `markerLabel` is required with `marker`; this test documents what renders for that invalid combination
       const { container } = renderList({}, <OrderedListItem marker={markerIcon}>Item 1</OrderedListItem>);
       const element = container.querySelector('.nl-ordered-list__marker-label');
       expect(element).not.toBeInTheDocument();
+    });
+    it('the content of the marker is part of the accessibility tree', () => {
+      // @ts-expect-error `markerLabel` is required with `marker`; this test documents what renders for that invalid combination
+      const { container } = renderList({}, <OrderedListItem marker="Step 1. ">Log in.</OrderedListItem>);
+      const element = container.querySelector('.nl-ordered-list__item');
+      expect(element).toHaveTextContent('Step 1. Log in.');
     });
   });
 
