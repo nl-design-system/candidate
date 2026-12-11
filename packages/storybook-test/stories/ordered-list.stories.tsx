@@ -138,15 +138,10 @@ const meta = {
         WCAG22_242_PAGE_TITLED,
         WCAG22_245_MULTIPLE_WAYS,
         WCAG22_246_HEADINGS_AND_LABELS,
-        WCAG22_247_FOCUS_VISIBLE,
         WCAG22_251_POINTER_GESTURES,
-        WCAG22_252_POINTER_CANCELLATION,
-        WCAG22_253_LABEL_IN_NAME,
         WCAG22_254_MOTION_ACTUATION,
         WCAG22_257_DRAGGING_MOVEMENTS,
-        WCAG22_258_TARGET_SIZE_MINIMUM,
         WCAG22_311_LANGUAGE_OF_PAGE,
-        WCAG22_321_ON_FOCUS,
         WCAG22_322_ON_INPUT,
         WCAG22_323_CONSISTENT_NAVIGATION,
         WCAG22_324_CONSISTENT_IDENTIFICATION,
@@ -177,7 +172,13 @@ const meta = {
         WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
         WCAG22_243_FOCUS_ORDER,
         WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
         WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
   },
@@ -226,7 +227,13 @@ export const OrderedListDefault: Story = {
         WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_145_IMAGES_OF_TEXT,
         WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
         WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
       ],
     },
     acceptanceCriteriaResult: {
@@ -317,7 +324,34 @@ De twee lijsten zijn ook voor hulpsoftware te onderscheiden: eerst is er een lij
       pass: ['2fe7f3cc-d765-4a06-8465-55cf18cec404', 'b306c549-a18d-4ab6-85a2-c4bbebbb9fab'],
     },
     testResult: {
-      pass: [WCAG22_131_INFO_AND_RELATIONSHIPS, WCAG22_412_NAME_ROLE_VALUE],
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
     },
     transcripts: [
       {
@@ -398,6 +432,36 @@ export const OrderedListNestedUnorderedList: Story = {
     acceptanceCriteriaResult: {
       pass: ['b306c549-a18d-4ab6-85a2-c4bbebbb9fab'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -433,6 +497,36 @@ export const OrderedListThreeLevelsNesting: Story = {
     acceptanceCriteriaResult: {
       pass: ['b306c549-a18d-4ab6-85a2-c4bbebbb9fab'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -459,6 +553,36 @@ export const OrderedListStart: Story = {
   parameters: {
     acceptanceCriteria: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
     },
     docs: {
       description: {
@@ -487,6 +611,36 @@ export const OrderedListReversed: Story = {
     acceptanceCriteria: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -510,6 +664,36 @@ export const OrderedListLowercaseLetters: Story = {
   parameters: {
     acceptanceCriteria: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
     },
     docs: {
       description: {
@@ -535,6 +719,36 @@ export const OrderedListUppercaseLetters: Story = {
     acceptanceCriteria: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -558,6 +772,36 @@ export const OrderedListLowercaseRomanNum: Story = {
   parameters: {
     acceptanceCriteria: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
     },
     docs: {
       description: {
@@ -620,6 +864,36 @@ export const OrderedListUppercaseRomanNum: Story = {
     </OrderedList>
   ),
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -690,6 +964,36 @@ export const OrderedListEnglish: Story = {
     acceptanceCriteriaResult: {
       pass: ['2a409ac6-531b-4d71-82cd-2b82a85b63b8'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story: 'Een geordende lijst met in een Nederlandstalige pagina, waarvan de inhoud van de lijst Engelstalig is.',
@@ -715,6 +1019,36 @@ export const OrderedListEnglishItem: Story = {
     acceptanceCriteriaResult: {
       pass: ['2a409ac6-531b-4d71-82cd-2b82a85b63b8'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story: 'Een geordende lijst met in een Nederlandstalige pagina, waarvan de inhoud van de lijst Engelstalig is.',
@@ -736,6 +1070,36 @@ export const OrderedListArabicNumDirRTL: Story = {
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['2a409ac6-531b-4d71-82cd-2b82a85b63b8'],
+    },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
     },
     docs: {
       description: {
@@ -765,6 +1129,36 @@ export const OrderedListLangDirOnHTML: Story = {
     </OrderedList>
   ),
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story: `Een geordende lijst die rechts-naar-links wordt weergegeven met Arabische tekst en Arabisch-Indische nummering.
@@ -793,6 +1187,36 @@ export const OrderedListTypeOverridesLanguage: Story = {
     </OrderedList>
   ),
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story: `Een geordende lijst met Arabische tekst waarbij zowel het HTML-attribuut \`lang="ar"\` als het HTML-attribuut \`type="i"\` zijn ingesteld.
@@ -836,6 +1260,36 @@ export const OrderedListCustomMarkerLabel: Story = {
     </OrderedList>
   ),
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      fail: [WCAG22_145_IMAGES_OF_TEXT],
+    },
     docs: {
       description: {
         story: `Een geordende lijst met een icoon als marker. Het icoon is verborgen voor hulpsoftware. De betekenis van de marker wordt aangeboden als visueel verborgen tekst welke wordt opgelezen voor screenreadergebruikers. De boodschap van het icoon is toegankelijk voor alle bezoekers.`,
@@ -906,6 +1360,36 @@ export const OrderedListCustomMarkerInformativeIconAccessible: Story = {
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
+    testResult: {
+      pass: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      fail: [WCAG22_145_IMAGES_OF_TEXT],
     },
     docs: {
       description: {
@@ -980,6 +1464,36 @@ export const OrderedListCustomMarkerLabelRTL: Story = {
     acceptanceCriteriaResult: {
       pass: ['db46b84e-c927-4fe4-9129-6581d369aceb'],
     },
+    testResult: {
+      pass: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
+      notTested: [
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      fail: [WCAG22_145_IMAGES_OF_TEXT],
+    },
     docs: {
       description: {
         story: `Een geordende lijst met een icoon als marker. De tekst is right-to-left, en het icoon staat aan het begin van de zin, aan de rechterkant.`,
@@ -1003,6 +1517,37 @@ export const OrderedListCustomMarkerLabelVerticalWritingModeIcon: Story = {
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['ef625a00-8dd7-402d-bedd-acfad6311a8e'],
+    },
+    testResult: {
+      pass: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
+      notTested: [
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      fail: [],
     },
     docs: {
       description: {
@@ -1093,6 +1638,36 @@ export const OrderedListCustomMarkerLabelVerticalWritingMode: Story = {
     acceptanceCriteriaResult: {
       pass: ['ef625a00-8dd7-402d-bedd-acfad6311a8e'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      fail: [WCAG22_145_IMAGES_OF_TEXT],
+    },
     docs: {
       description: {
         story: `Een geordende lijst met een icoon als marker. De tekst is right-to-left, en het icoon staat aan het begin van de zin, aan de rechterkant.`,
@@ -1156,6 +1731,36 @@ export const OrderedListHidden: Story = {
     acceptanceCriteriaResult: {
       pass: ['c94c4733-5390-4412-8e68-64d4500f0a07'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1180,6 +1785,36 @@ export const OrderedListDirParentOnly: Story = {
     acceptanceCriteriaResult: {
       pass: ['db46b84e-c927-4fe4-9129-6581d369aceb'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1203,6 +1838,36 @@ export const OrderedListNLHTMLAll: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story: `Een geordende lijst zonder classes binnen een NL HTML-component.
@@ -1255,6 +1920,36 @@ export const OrderedListAlternativeHTMLDivs: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1282,6 +1977,36 @@ export const OrderedListAlternativeHTMLSpans: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1309,6 +2034,36 @@ export const OrderedListHTMLParagraphsInListItem: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story: `Een geordende lijst waarvan het eerste item begint met platte tekst, gevolgd door twee alinea's in HTML-elementen \`p\`. De alinea's staan recht onder de tekst van het item, niet onder het nummer. De witruimte tussen de alinea's komt uit de alinea-witruimte van het thema. Screenreadergebruikers horen een lijst met drie items, waarbij beide alinea's bij het eerste item horen.`,
@@ -1335,6 +2090,36 @@ export const OrderedListNLParagraphsInListItem: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1365,6 +2150,36 @@ export const OrderedListColumnLayout: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1391,6 +2206,36 @@ export const OrderedListLongItemAcrossColumns: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1453,6 +2298,36 @@ export const OrderedListHorizontalScrollMobile: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
+    },
     docs: {
       description: {
         story: `Een geordende lijst met zes niveaus, weergegeven op een mobiel scherm. Elk niveau springt verder in, waardoor er op het diepste niveau maar weinig ruimte overblijft. In plaats van dat de tekst daar wordt afgebroken tot een paar letters per regel, krijgt elke regel minimaal ruimte voor ongeveer 20 tekens en kan de bezoeker de lijst horizontaal scrollen om de volledige breedte te bekijken.
@@ -1481,6 +2356,36 @@ export const OrderedListRichTextEditorParagraph: Story = {
   args: {},
   parameters: {
     docs: {
+      testResult: {
+        pass: [
+          WCAG22_131_INFO_AND_RELATIONSHIPS,
+          WCAG22_134_ORIENTATION,
+          WCAG22_141_USE_OF_COLOR,
+          WCAG22_142_AUDIO_CONTROL,
+          WCAG22_143_CONTRAST_MINIMUM,
+          WCAG22_144_RESIZE_TEXT,
+          WCAG22_1410_REFLOW,
+          WCAG22_1411_NON_TEXT_CONTRAST,
+          WCAG22_1412_TEXT_SPACING,
+          WCAG22_211_KEYBOARD,
+          WCAG22_212_NO_KEYBOARD_TRAP,
+          WCAG22_222_PAUSE_STOP_HIDE,
+          WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+          WCAG22_243_FOCUS_ORDER,
+        ],
+        notTested: [
+          WCAG22_111_NON_TEXT_CONTENT,
+          WCAG22_145_IMAGES_OF_TEXT,
+          WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+          WCAG22_247_FOCUS_VISIBLE,
+          WCAG22_252_POINTER_CANCELLATION,
+          WCAG22_253_LABEL_IN_NAME,
+          WCAG22_258_TARGET_SIZE_MINIMUM,
+          WCAG22_312_LANGUAGE_OF_PARTS,
+          WCAG22_321_ON_FOCUS,
+          WCAG22_412_NAME_ROLE_VALUE,
+        ],
+      },
       description: {
         story:
           'Een geordende lijst zoals een Rich Text Editor die kan opslaan, zonder CSS classes binnen een element met de `nl-html--all` class. Het tweede item begint met platte tekst; na het indrukken van Enter volgt een alinea in het HTML-element `p`. De alinea staat recht onder de tekst van het item, niet onder het nummer. De witruimte boven en onder de alinea komt uit de alinea-witruimte van het thema; is die 0, dan sluit de alinea direct aan op de tekst ervoor en op het volgende item. Screenreadergebruikers horen een lijst met drie items, waarbij de alinea bij het tweede item hoort.',
@@ -1506,6 +2411,36 @@ export const OrderedListRichTextEditorNLParagraph: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1543,6 +2478,32 @@ export const OrderedListRichTextEditorNested: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_145_IMAGES_OF_TEXT, WCAG22_312_LANGUAGE_OF_PARTS],
+    },
     docs: {
       description: {
         story:
@@ -1564,6 +2525,36 @@ export const OrderedListCentered: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1588,6 +2579,36 @@ export const OrderedListIncreasedTextSpacing: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       // De decorator zet stijlen op `:root`; in een eigen iframe blijven die binnen deze story op de docs-pagina.
       story: { inline: false, iframeHeight: 240 },
@@ -1622,6 +2643,36 @@ export const OrderedList200PercentZoom: Story = {
     acceptanceCriteriaResult: {
       pass: ['3352a56a-2b68-49d9-8638-b4cd5fc4eecc'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       // De decorator zet stijlen op `:root`; in een eigen iframe blijven die binnen deze story op de docs-pagina.
       story: { inline: false, iframeHeight: 240 },
@@ -1649,6 +2700,36 @@ export const OrderedListForcedColors: Story = {
     acceptanceCriteriaResult: {
       pass: ['d0f97da6-9c70-45fb-b825-b71d651942da'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1671,6 +2752,36 @@ export const OrderedListOneItem: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1720,6 +2831,36 @@ export const OrderedListSoManyItems: Story = {
   args: {},
   parameters: {
     docs: {
+      testResult: {
+        pass: [
+          WCAG22_131_INFO_AND_RELATIONSHIPS,
+          WCAG22_134_ORIENTATION,
+          WCAG22_141_USE_OF_COLOR,
+          WCAG22_142_AUDIO_CONTROL,
+          WCAG22_143_CONTRAST_MINIMUM,
+          WCAG22_144_RESIZE_TEXT,
+          WCAG22_1410_REFLOW,
+          WCAG22_1411_NON_TEXT_CONTRAST,
+          WCAG22_1412_TEXT_SPACING,
+          WCAG22_211_KEYBOARD,
+          WCAG22_212_NO_KEYBOARD_TRAP,
+          WCAG22_222_PAUSE_STOP_HIDE,
+          WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+          WCAG22_243_FOCUS_ORDER,
+        ],
+        notTested: [
+          WCAG22_111_NON_TEXT_CONTENT,
+          WCAG22_145_IMAGES_OF_TEXT,
+          WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+          WCAG22_247_FOCUS_VISIBLE,
+          WCAG22_252_POINTER_CANCELLATION,
+          WCAG22_253_LABEL_IN_NAME,
+          WCAG22_258_TARGET_SIZE_MINIMUM,
+          WCAG22_312_LANGUAGE_OF_PARTS,
+          WCAG22_321_ON_FOCUS,
+          WCAG22_412_NAME_ROLE_VALUE,
+        ],
+      },
       description: {
         story:
           'Een geordende lijst bestaande uit 30 items. Ook met heel veel items blijft de opmaak goed toegepast: de nummers met twee cijfers passen in de inspringing en de tekst van alle items begint op dezelfde plek. Screenreadergebruikers horen dat de lijst 30 items bevat.',
@@ -1746,6 +2887,36 @@ export const OrderedListVeryLargeScreen: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1773,6 +2944,32 @@ export const OrderedListLinkInItem: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_145_IMAGES_OF_TEXT, WCAG22_312_LANGUAGE_OF_PARTS],
+    },
     docs: {
       description: {
         story:
@@ -1820,6 +3017,36 @@ export const OrderedListTableInItem: Story = {
   args: {},
   parameters: {
     acceptanceCriteriaResult: ['b306c549-a18d-4ab6-85a2-c4bbebbb9fab'],
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1847,6 +3074,36 @@ export const OrderedListReversedAndStart: Story = {
     acceptanceCriteria: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1870,6 +3127,36 @@ export const OrderedListUpperCaseAlphabeticAndStart: Story = {
   parameters: {
     acceptanceCriteria: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
+    },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
     },
     docs: {
       description: {
@@ -1895,6 +3182,36 @@ export const OrderedListLangArabicReversed: Story = {
     acceptanceCriteria: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
     },
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1917,6 +3234,36 @@ export const OrderedListCssResetFull: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1938,6 +3285,36 @@ export const OrderedListCssResetComponent: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1963,6 +3340,36 @@ export const OrderedListCssResetTheme: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
@@ -1999,6 +3406,36 @@ export const OrderedListInvalidCssValues: Story = {
   ),
   args: {},
   parameters: {
+    testResult: {
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_134_ORIENTATION,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+      ],
+      notTested: [
+        WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_145_IMAGES_OF_TEXT,
+        WCAG22_244_LINK_PURPOSE_IN_CONTEXT,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_252_POINTER_CANCELLATION,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+    },
     docs: {
       description: {
         story:
