@@ -1363,7 +1363,6 @@ export const OrderedListCustomMarkerInformativeIconAccessible: Story = {
     },
     testResult: {
       pass: [
-        WCAG22_111_NON_TEXT_CONTENT,
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_134_ORIENTATION,
         WCAG22_141_USE_OF_COLOR,
@@ -1389,7 +1388,7 @@ export const OrderedListCustomMarkerInformativeIconAccessible: Story = {
         WCAG22_321_ON_FOCUS,
         WCAG22_412_NAME_ROLE_VALUE,
       ],
-      fail: [WCAG22_145_IMAGES_OF_TEXT],
+      fail: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_145_IMAGES_OF_TEXT],
     },
     docs: {
       description: {
@@ -3472,5 +3471,6 @@ export const OrderedListNoCssVariables: Story = {
     },
     acceptanceCriteriaResult: {
       pass: ['010391a6-90e2-4ebb-90a8-3f6b2ac1c599'],
+    },
   },
 };
