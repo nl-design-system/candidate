@@ -1,5 +1,49 @@
 @use "mixin";
 
+/* State selectors have the same specificity, keep this order: hover, focus-visible, invalid, read-only, disabled. */
+
 .nl-text-area {
   @include mixin.nl-text-area;
+}
+
+.nl-text-area::placeholder,
+.nl-text-area__placeholder {
+  @include mixin.nl-text-area__placeholder;
+}
+
+/* No hover style on fields that can't be changed, or in Forced Colors mode, where it would shift the layout. */
+@media (forced-colors: none) {
+  .nl-text-area:where(:hover:not(:disabled, [readonly], .nl-text-area--disabled, .nl-text-area--read-only)) {
+    @include mixin.nl-text-area--hover;
+  }
+}
+
+.nl-text-area:where(:focus-visible) {
+  @include mixin.nl-text-area--focus-visible;
+}
+
+.nl-text-area--invalid {
+  @include mixin.nl-text-area--invalid;
+}
+
+.nl-text-area--read-only,
+.nl-text-area:where([readonly]) {
+  @include mixin.nl-text-area--read-only;
+}
+
+.nl-text-area--disabled,
+.nl-text-area:where(:disabled) {
+  @include mixin.nl-text-area--disabled;
+}
+
+/* Browsers don't use `GrayText` for `<textarea disabled>` in Forced Colors mode. */
+@media screen and (forced-colors: active) {
+  .nl-text-area {
+    @include mixin.nl-text-area--forced-colors;
+  }
+
+  .nl-text-area--disabled,
+  .nl-text-area:where(:disabled) {
+    @include mixin.nl-text-area--forced-colors-disabled;
+  }
 }
