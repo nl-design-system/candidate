@@ -101,6 +101,7 @@ export const NonConformingDocsStory = (props: DocsStoryProps) => {
         heading="Gevonden problemen"
         headingLevel={4}
       />
+      <TranscriptDocs {...props} />
     </div>
   );
 };
