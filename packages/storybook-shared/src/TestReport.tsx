@@ -37,6 +37,11 @@ const baselineVersions: Baseline[] = [
     href: 'https://nldesignsystem.nl/baseline/2026-09/',
     text: 'NL Design System Baseline: september 2026',
   },
+  {
+    date: '2026-12-11',
+    href: 'https://nldesignsystem.nl/baseline/2026-12/',
+    text: 'NL Design System Baseline: december 2026',
+  },
 ];
 
 export const isNlDesginSystemTest = (testId: string) => testId === 'https://example.com/';
