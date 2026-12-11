@@ -38,6 +38,16 @@ const data: AcceptanceCriterium[] = [
   },
   {
     // TODO: Uitzoeken: hoe gaan we om met acceptatiecriteria uit de Definition of Done?
+    id: '7d0711b9-e418-4580-bac0-38c672da6bc1',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    // TODO: Dit is nog geen goede titel
+    title: 'De component werkt met een grote hoeveelheid content.',
+  },
+  {
+    // TODO: Uitzoeken: hoe gaan we om met acceptatiecriteria uit de Definition of Done?
     id: '09025312-2f1a-4f30-8f06-8a8ff8d3dc86',
     context: ['component'],
     sc: '',
@@ -158,12 +168,88 @@ const data: AcceptanceCriterium[] = [
     title: 'De design tokens van het Voorbeeld thema voldoen aan alle eisen.',
   },
   {
+    id: 'c94c4733-5390-4412-8e68-64d4500f0a07',
+    sc: '',
+    context: ['component'],
+    status: '',
+    tags: ['developer'],
+    title: 'Het globale HTML-attribuut "hidden" werkt op alle onderdelen van de component.',
+  },
+  {
     id: 'ff8df8c2-e4d2-44b2-a2c2-a29ff9c02c50',
     sc: '',
     context: ['component'],
     status: '',
     tags: ['developer'],
     title: 'De design tokens hebben metadata in `tokens.json`',
+  },
+  {
+    id: 'fa9cd3f7-17e1-4cfb-8593-315a080af636',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'De component ondersteunt relevante semantische HTML-elementen en de gebruikelijke HTML-attributen.',
+  },
+  {
+    id: 'b306c549-a18d-4ab6-85a2-c4bbebbb9fab',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'Relevante componenten kunnen genest worden binnen de component.',
+  },
+  {
+    id: '4af2479c-0ad2-477e-a3cd-60fa4b48e008',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'CSS-componenten hebben geen side effects op andere HTML-elementen op de pagina, tenzij een uitzondering van toepassing is.',
+  },
+  {
+    id: '31fb2885-01a7-429f-9f58-8dda9750b508',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'CSS met side-effects wordt gepubliceerd in een apart, optioneel bestand.',
+  },
+  {
+    id: 'e91b529b-2b28-4257-89ec-769d01ac5e5e',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Gebruikersinstellingen voor line-height worden niet geblokkeerd door hoe in CSS de line-height is ingesteld.',
+  },
+  {
+    id: 'ac43a265-fb69-4802-94a1-b8349e5e5c4c',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'Gebruikersinstellingen voor font-size worden niet geblokkeerd door hoe in CSS de font-size is ingesteld.',
+  },
+  {
+    id: 'fccd71d2-a1db-4a6f-aaa0-504ba1cf6f18',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Gebruikersinstellingen voor letter-spacing worden niet geblokkeerd door hoe in CSS de letter-spacing is ingesteld.',
+  },
+  {
+    id: '5be82def-ff0c-4ab2-91b3-f98809b708e5',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Gebruikersinstellingen voor word-spacing worden niet geblokkeerd door hoe in CSS de word-spacing is ingesteld.',
   },
 ];
 
