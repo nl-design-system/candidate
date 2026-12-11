@@ -2,7 +2,7 @@
 
 # Text Area CSS
 
-Input field for editing multiple lines of text.
+The Textarea component is a multi-line text input that allows users to enter and edit larger amounts of plain text. It's ideal for collecting free-form information, such as comments, feedback, descriptions, or messages.
 
 ## Installation
 
@@ -24,7 +24,7 @@ Using yarn
 yarn add @nl-design-system-candidate/text-area-css
 ```
 
-You can import the CSS directly from a CDN
+If you use a CDN, you can import the CSS like this:
 
 ```html
 <link
@@ -33,17 +33,120 @@ You can import the CSS directly from a CDN
 />
 ```
 
-You can import the CSS directly from the `node_modules/`
+If you don't use a CDN, you can import the CSS from `node_modules/`:
 
 ```html
 <link rel="stylesheet" href="node_modules/@nl-design-system-candidate/text-area-css/dist/text-area.css" />
 ```
 
-You can import the CSS from JavaScript
+If you use CSS imports from JavaScript:
 
 ```js
 import '@nl-design-system-candidate/text-area-css/dist/text-area.css';
 ```
+
+If you use SCSS:
+
+```scss
+@use '@nl-design-system-candidate/text-area-css/forward.scss';
+```
+
+## CSS classes
+
+| name                         | description                                                             |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| `.nl-text-area`              | The main class. Use it on a `<textarea>` element.                       |
+| `.nl-text-area__placeholder` | Placeholder styling for an element that is not a `<textarea>`.          |
+| `.nl-text-area--invalid`     | Invalid state. Combine it with `aria-invalid="true"`.                   |
+| `.nl-text-area--disabled`    | Disabled state. `<textarea disabled>` gets this styling automatically.  |
+| `.nl-text-area--read-only`   | Read-only state. `<textarea readonly>` gets this styling automatically. |
+
+Do not combine `--invalid` with `--disabled`, and do not combine `--disabled` with `--read-only`.
+
+## HTML classes
+
+Use `nl-html--text-area` on a container to style `<textarea>` elements without component classes. The states are
+detected automatically:
+
+| detected via            | styling       |
+| ----------------------- | ------------- |
+| `[aria-invalid="true"]` | `--invalid`   |
+| `:user-invalid`         | `--invalid`   |
+| `[readonly]`            | `--read-only` |
+| `:disabled`             | `--disabled`  |
+
+```html
+<div class="nl-html--text-area">
+  <label for="description">Description</label>
+  <textarea id="description" name="description"></textarea>
+</div>
+```
+
+## SCSS mixins
+
+| name                                   | description                                                                                                             |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `nl-text-area`                         | Styles for the text area                                                                                                |
+| `nl-text-area__placeholder`            | Styles for the placeholder                                                                                              |
+| `nl-text-area--hover`                  | Styles for the hover state                                                                                              |
+| `nl-text-area--focus-visible`          | Styles for the focus-visible state                                                                                      |
+| `nl-text-area--invalid`                | Styles for the invalid state                                                                                            |
+| `nl-text-area--read-only`              | Styles for the read-only state                                                                                          |
+| `nl-text-area--disabled`               | Styles for the disabled state                                                                                           |
+| `nl-text-area--forced-colors`          | Styles for Forced Colors mode: shows the state border as a real border, because Forced Colors mode removes `box-shadow` |
+| `nl-text-area--forced-colors-disabled` | Styles for the disabled state in Forced Colors mode                                                                     |
+
+## Usage
+
+Always link the Text Area to a label.
+
+```html
+<label for="description">Description</label>
+<textarea id="description" class="nl-text-area" name="description"></textarea>
+```
+
+### Placeholder
+
+Use `::placeholder` for a `<textarea>`, or use `.nl-text-area__placeholder` when styling a separate placeholder element.
+
+```html
+<label for="description">Description</label>
+<textarea id="description" class="nl-text-area" name="description" placeholder="Describe what happened"></textarea>
+```
+
+### Invalid
+
+```html
+<label for="description">Description</label>
+<p id="description-error">Enter a description.</p>
+<textarea
+  id="description"
+  class="nl-text-area nl-text-area--invalid"
+  name="description"
+  aria-describedby="description-error"
+  aria-invalid="true"
+></textarea>
+```
+
+### SCSS usage
+
+Import the mixins via `forward` (Sass internally uses `_forward.scss`) and use them in your own SCSS:
+
+```scss
+@use '@nl-design-system-candidate/text-area-css/forward.scss' as text-area;
+
+.example-text-area {
+  @include text-area.nl-text-area;
+}
+
+.example-text-area:disabled {
+  @include text-area.nl-text-area--disabled;
+}
+```
+
+Depending on the tools used, it may be necessary to configure Sass with `loadPaths` so that
+`@nl-design-system-candidate/text-area-css` can be found in the `node_modules` folder.
+See [Configuring Sass with `loadPaths`](https://github.com/nl-design-system/candidate/tree/main/packages/components-css#configuring-sass-with-loadpaths) for more information.
 
 ## Design Tokens
 
