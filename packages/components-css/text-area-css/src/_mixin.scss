@@ -1,3 +1,87 @@
 @mixin nl-text-area {
-  /* TODO: Add styling */
+  --_nl-text-area-border-color: var(--nl-text-area-border-color);
+  --_nl-text-area-border-width: var(--nl-text-area-border-width);
+
+  background-color: var(--nl-text-area-background-color);
+  border-color: var(--_nl-text-area-border-color);
+  border-radius: var(--nl-text-area-border-radius);
+  border-style: solid;
+  border-width: var(--nl-text-area-border-width);
+  box-shadow: inset 0 0 0 calc(var(--_nl-text-area-border-width) - var(--nl-text-area-border-width))
+    var(--_nl-text-area-border-color);
+  box-sizing: border-box;
+  color: var(--nl-text-area-color);
+  font-family: var(--nl-text-area-font-family);
+  font-size: var(--nl-text-area-font-size);
+  font-weight: var(--nl-text-area-font-weight);
+  line-height: var(--nl-text-area-line-height);
+
+  /* Don't overflow the container on a small screen. */
+  max-inline-size: min(var(--nl-text-area-max-inline-size, 100%), 100%);
+  min-block-size: var(--nl-text-area-min-block-size);
+  padding-block-end: var(--nl-text-area-padding-block-end);
+  padding-block-start: var(--nl-text-area-padding-block-start);
+  padding-inline-end: var(--nl-text-area-padding-inline-end);
+  padding-inline-start: var(--nl-text-area-padding-inline-start);
+}
+
+/* Forced Colors mode removes `box-shadow`: use a real border, so the invalid state doesn't rely on color only. */
+@mixin nl-text-area--forced-colors {
+  border-width: var(--_nl-text-area-border-width);
+}
+
+@mixin nl-text-area__placeholder {
+  color: var(--nl-text-area-placeholder-color);
+
+  /* Firefox lowers the placeholder opacity by default, revert that effect to avoid color contrast issues. */
+  opacity: 100%;
+}
+
+/* Do not use this state when the component is not interactive, for example when it is disabled or readonly. */
+@mixin nl-text-area--hover {
+  --_nl-text-area-border-width: var(--nl-text-area-hover-border-width);
+}
+
+/*
+ * The `focus-border-*` tokens style the focus ring, the border itself doesn't change: a solid border next to the
+ * dashed ring would hide the dashes.
+ */
+@mixin nl-text-area--focus-visible {
+  background-color: var(--nl-text-area-focus-background-color);
+  color: var(--nl-text-area-focus-color);
+  outline-color: var(--nl-text-area-focus-border-color);
+  outline-offset: 0;
+  outline-style: dashed;
+  outline-width: var(--nl-text-area-focus-border-width);
+}
+
+@mixin nl-text-area--invalid {
+  --_nl-text-area-border-color: var(--nl-text-area-invalid-border-color);
+  --_nl-text-area-border-width: var(--nl-text-area-invalid-border-width);
+
+  background-color: var(--nl-text-area-invalid-background-color);
+  color: var(--nl-text-area-invalid-color);
+}
+
+@mixin nl-text-area--read-only {
+  --_nl-text-area-border-color: var(--nl-text-area-read-only-border-color);
+
+  background-color: var(--nl-text-area-read-only-background-color);
+  color: var(--nl-text-area-read-only-color);
+}
+
+/* Resets the border width, in case `--invalid` is also set. */
+@mixin nl-text-area--disabled {
+  --_nl-text-area-border-color: var(--nl-text-area-disabled-border-color);
+  --_nl-text-area-border-width: var(--nl-text-area-border-width);
+
+  background-color: var(--nl-text-area-disabled-background-color);
+  color: var(--nl-text-area-disabled-color);
+  cursor: not-allowed;
+}
+
+/* Forcefully apply CSS system-color values using `!important`. */
+@mixin nl-text-area--forced-colors-disabled {
+  border-color: GrayText !important;
+  color: GrayText !important;
 }
