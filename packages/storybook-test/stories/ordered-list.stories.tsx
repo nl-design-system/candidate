@@ -118,6 +118,7 @@ export const OrderedListDefault: Story = {
         'e7c5e770-08ab-4882-a3ce-6b5da83e0c5f',
         '333cbdb6-d00b-4355-a941-2562a0a4d421',
       ],
+      notApplicable: ['a897be30-519a-4df5-8541-f95d714a5721'],
     },
     transcripts: [
       {
@@ -186,7 +187,7 @@ export const OrderedListNestedOrderedList: Story = {
 De twee lijsten zijn ook voor hulpsoftware te onderscheiden: eerst is er een lijst van 2 items, en in het eerste lijst-item staat een tweede lijst met 2 items.`,
       },
     },
-    acceptanceCriteria: {
+    acceptanceCriteriaResult: {
       pass: ['2fe7f3cc-d765-4a06-8465-55cf18cec404', 'b306c549-a18d-4ab6-85a2-c4bbebbb9fab'],
     },
     testResult: {
@@ -330,7 +331,7 @@ export const OrderedListStart: Story = {
     </>
   ),
   parameters: {
-    acceptanceCriteria: {
+    acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
     },
     docs: {
@@ -357,7 +358,7 @@ export const OrderedListReversed: Story = {
     </>
   ),
   parameters: {
-    acceptanceCriteria: {
+    acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
     },
     docs: {
@@ -381,7 +382,7 @@ export const OrderedListLowercaseLetters: Story = {
     </OrderedList>
   ),
   parameters: {
-    acceptanceCriteria: {
+    acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
     },
     docs: {
@@ -405,7 +406,7 @@ export const OrderedListUppercaseLetters: Story = {
     </OrderedList>
   ),
   parameters: {
-    acceptanceCriteria: {
+    acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
     },
     docs: {
@@ -429,7 +430,7 @@ export const OrderedListLowercaseRomanNum: Story = {
     </OrderedList>
   ),
   parameters: {
-    acceptanceCriteria: {
+    acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
     },
     docs: {
@@ -1275,7 +1276,11 @@ export const OrderedListLongItemAcrossColumns: Story = {
 
 export const OrderedListHorizontalScrollMobile: Story = {
   name: 'Ordered List met horizontaal scrollen op klein scherm',
-  globals: { lang: 'nl', dir: 'ltr' },
+  globals: {
+    lang: 'nl',
+    dir: 'ltr',
+    viewport: { value: 'phone' },
+  },
   decorators: [
     (Story) => (
       <div
@@ -1290,7 +1295,6 @@ export const OrderedListHorizontalScrollMobile: Story = {
       </div>
     ),
   ],
-  globals: { viewport: { value: 'phone' } },
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem>
@@ -1336,8 +1340,8 @@ Toetsenbordgebruikers kunnen het scrollgebied bereiken met de Tab-toets en daarn
   },
 };
 
-export const OrderedListRichTextEditorParagraph: Story = {
-  name: 'Ordered List in Rich Text Editor met HTML-elementen p',
+export const OrderedListVanillaHtmlParagraph: Story = {
+  name: 'Ordered List in vanilla HTML met HTML-elementen p',
   globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
     <div className="nl-html nl-html--all">
@@ -1362,8 +1366,8 @@ export const OrderedListRichTextEditorParagraph: Story = {
   },
 };
 
-export const OrderedListRichTextEditorNLParagraph: Story = {
-  name: 'Ordered List in Rich Text Editor met NL Paragraph-componenten',
+export const OrderedListVanillaHtmlNLParagraph: Story = {
+  name: 'Ordered List in vanilla HTML met NL Paragraph-componenten',
   globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
     <div className="nl-html nl-html--all">
@@ -1388,8 +1392,8 @@ export const OrderedListRichTextEditorNLParagraph: Story = {
   },
 };
 
-export const OrderedListRichTextEditorNested: Story = {
-  name: 'Ordered List in Rich Text Editor met meerdere niveaus',
+export const OrderedListVanillaHtmlNested: Story = {
+  name: 'Ordered List in vanilla HTML met meerdere niveaus',
   globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
     <div className="nl-html nl-html--all">
@@ -1461,6 +1465,13 @@ export const OrderedListIncreasedTextSpacing: Story = {
   ),
   args: {},
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: [
+        'e91b529b-2b28-4257-89ec-769d01ac5e5e',
+        'fccd71d2-a1db-4a6f-aaa0-504ba1cf6f18',
+        '5be82def-ff0c-4ab2-91b3-f98809b708e5',
+      ],
+    },
     docs: {
       // De decorator zet stijlen op `:root`; in een eigen iframe blijven die binnen deze story op de docs-pagina.
       story: { inline: false, iframeHeight: 240 },
@@ -1508,8 +1519,11 @@ export const OrderedList200PercentZoom: Story = {
 
 export const OrderedListForcedColors: Story = {
   name: 'Ordered List in Forced Colors modus',
-  globals: { lang: 'nl', dir: 'ltr' },
-  globals: { forcedColors: 'active' },
+  globals: {
+    lang: 'nl',
+    dir: 'ltr',
+    forcedColors: 'active',
+  },
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
@@ -1592,6 +1606,9 @@ export const OrderedListSoManyItems: Story = {
   ),
   args: {},
   parameters: {
+    acceptanceCriteriaResults: {
+      pass: ['7d0711b9-e418-4580-bac0-38c672da6bc1'],
+    },
     docs: {
       description: {
         story:
@@ -1717,7 +1734,7 @@ export const OrderedListReversedAndStart: Story = {
   ),
   args: {},
   parameters: {
-    acceptanceCriteria: {
+    acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
     },
     docs: {
@@ -1741,7 +1758,7 @@ export const OrderedListUpperCaseAlphabeticAndStart: Story = {
   ),
   args: {},
   parameters: {
-    acceptanceCriteria: {
+    acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
     },
     docs: {
@@ -1765,7 +1782,7 @@ export const OrderedListLangArabicReversed: Story = {
   ),
   args: {},
   parameters: {
-    acceptanceCriteria: {
+    acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
     },
     docs: {
@@ -1796,11 +1813,14 @@ export const OrderedListCssResetFull: Story = {
           'Een geordende lijst waarin de styling van de component en het thema niet worden toegepast. De browser toont de lijst met zijn eigen lettertype, nummers en inspringing. De combinatie van de HTML en de browser styling houdt de lijst visueel bruikbaar en toegankelijk.',
       },
     },
+    acceptanceCriteriaResult: {
+      pass: ['333cbdb6-d00b-4355-a941-2562a0a4d421'],
+    },
   },
 };
 
-export const OrderedListCssResetComponent: Story = {
-  name: 'Ordered List met CSS reset op component',
+export const OrderedListNoSideEffects: Story = {
+  name: 'Ordered List heeft geen effect op het ol HTML-element wanneer je geen class name gebruikt',
   globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
     <ol role="list">
@@ -1817,11 +1837,14 @@ export const OrderedListCssResetComponent: Story = {
           'Een geordende lijst zonder de CSS classes van de component, binnen een pagina waarop het thema wel actief is. Het thema levert alleen design tokens; zonder component classes gebruikt de lijst die niet, dus de lijst krijgt het lettertype, de nummers en de inspringing van de browser. De combinatie van de HTML en de browser styling houdt de lijst visueel bruikbaar en toegankelijk.',
       },
     },
+    acceptanceCriteriaResult: {
+      pass: ['4af2479c-0ad2-477e-a3cd-60fa4b48e008'],
+    },
   },
 };
 
-export const OrderedListCssResetTheme: Story = {
-  name: 'Ordered List met CSS reset op thema',
+export const OrderedListNoCssVariables: Story = {
+  name: 'Ordered List waar de CSS variables niet zijn ingesteld',
   globals: {
     lang: 'nl',
     dir: 'ltr',
@@ -1842,41 +1865,8 @@ export const OrderedListCssResetTheme: Story = {
           'Een geordende lijst waarin de styling van de component wel wordt toegepast, maar de styling van het thema niet. De combinatie van de HTML, de browser styling en de component styling houdt de lijst visueel bruikbaar en toegankelijk.',
       },
     },
-  },
-};
-
-export const OrderedListInvalidCssValues: Story = {
-  name: 'Ordered List met ongeldige CSS voor alle properties',
-  globals: { lang: 'nl', dir: 'ltr' },
-  decorators: [
-    createCustomPropertiesDecorator({
-      '--nl-ordered-list-color': '10px',
-      '--nl-ordered-list-font-family': '10px',
-      '--nl-ordered-list-font-size': 'red',
-      '--nl-ordered-list-item-margin-block-end': 'red',
-      '--nl-ordered-list-item-margin-block-start': 'red',
-      '--nl-ordered-list-item-padding-inline-start': 'red',
-      '--nl-ordered-list-line-height': 'red',
-      '--nl-ordered-list-margin-block-end': 'red',
-      '--nl-ordered-list-margin-block-start': 'red',
-      '--nl-ordered-list-marker-color': '10px',
-      '--nl-ordered-list-padding-inline-start': 'red',
-    }),
-  ],
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
-      <OrderedListItem>Je oude paspoort</OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Een geordende lijst waarvan alle design tokens een ongeldige waarde hebben, bijvoorbeeld een kleur van `10px` of een inspringing van `red`. De browser negeert die waarden en valt terug op de overgeërfde of standaardwaarde van elke eigenschap. De lijst blijft visueel bruikbaar en toegankelijk.',
-      },
+    acceptanceCriteriaResult: {
+      pass: ['010391a6-90e2-4ebb-90a8-3f6b2ac1c599'],
     },
   },
 };
