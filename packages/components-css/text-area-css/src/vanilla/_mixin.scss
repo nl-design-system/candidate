@@ -1,0 +1,44 @@
+@use "../mixin";
+
+/* State selectors have the same specificity, keep this order: hover, focus-visible, invalid, read-only, disabled. */
+@mixin nl-html--text-area {
+  textarea {
+    @include mixin.nl-text-area;
+  }
+
+  textarea::placeholder {
+    @include mixin.nl-text-area__placeholder;
+  }
+
+  @media (forced-colors: none) {
+    textarea:where(:hover:not(:disabled, :read-only)) {
+      @include mixin.nl-text-area--hover;
+    }
+  }
+
+  textarea:where(:focus-visible) {
+    @include mixin.nl-text-area--focus-visible;
+  }
+
+  textarea:where([aria-invalid="true" i], :user-invalid) {
+    @include mixin.nl-text-area--invalid;
+  }
+
+  textarea:where(:read-only) {
+    @include mixin.nl-text-area--read-only;
+  }
+
+  textarea:where(:disabled) {
+    @include mixin.nl-text-area--disabled;
+  }
+
+  @media screen and (forced-colors: active) {
+    textarea {
+      @include mixin.nl-text-area--forced-colors;
+    }
+
+    textarea:where(:disabled) {
+      @include mixin.nl-text-area--forced-colors-disabled;
+    }
+  }
+}

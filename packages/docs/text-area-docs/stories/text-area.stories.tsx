@@ -7,9 +7,7 @@ type Story = StoryObj<typeof _meta>;
 
 export const TextArea: Story = {
   name: 'Text Area',
-  args: {
-    children: 'Text Area',
-  },
+  args: {},
   parameters: {
     docs: {
       description: {

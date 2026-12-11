@@ -6,6 +6,7 @@ import '../../components-css/text-area-css/src/test.scss';
 import { mergeCssMeta } from '../src/helpers/merge-css-meta';
 import { getExternalLinks } from '../src/helpers/external-links';
 import description from '@nl-design-system-candidate/text-area-docs/docs/description.md?raw';
+import * as Stories from '@nl-design-system-candidate/text-area-docs/stories/text-area.stories';
 
 const externalLinks = getExternalLinks(
   'https://nldesignsystem.nl/text-area',
@@ -27,4 +28,4 @@ const meta = {
 
 export default meta;
 
-// export const TextArea = Stories.TextArea;
+export const TextArea = Stories.TextArea;
