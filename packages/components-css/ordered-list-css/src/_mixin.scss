@@ -21,6 +21,7 @@
 
 @mixin nl-ordered-list__marker {
   color: var(--nl-ordered-list-marker-color);
+  font-weight: var(--nl-ordered-list-marker-font-weight);
 }
 
 @mixin nl-ordered-list__marker-content {
