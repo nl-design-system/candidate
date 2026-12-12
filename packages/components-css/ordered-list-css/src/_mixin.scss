@@ -23,6 +23,10 @@
   color: var(--nl-ordered-list-marker-color);
 }
 
+@mixin nl-ordered-list__marker-content {
+  writing-mode: initial;
+}
+
 // Aligns the custom marker with native ::marker behavior:
 // its negative margin offsets its own width, while item padding separates
 // the marker from the text and keeps wrapped lines aligned with the text.
@@ -59,8 +63,7 @@
   white-space: nowrap !important;
 }
 
-// An empty string hides the native marker like `none`, but WebKit only removes list semantics for `none`.
-// This keeps the list recognizable for assistive technology even when `role="list"` is missing.
 @mixin nl-ordered-list__item--custom-marker {
-  list-style-type: "";
+  // Hide the browser default marker for this list item. Instead only show the custom marker.
+  list-style-type: none;
 }

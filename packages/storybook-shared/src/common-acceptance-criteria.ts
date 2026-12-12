@@ -251,6 +251,89 @@ const data: AcceptanceCriterium[] = [
     title:
       'Gebruikersinstellingen voor word-spacing worden niet geblokkeerd door hoe in CSS de word-spacing is ingesteld.',
   },
+  {
+    id: 'ece8f667-c222-47ee-acb2-a1e85a19df90',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'De component heeft een goede gebruikerservaring met screenreaders, en gebruikelijke concepten werken op de gebruikelijke manier.',
+  },
+  {
+    id: 'cdc56d2b-e708-40b1-b3ca-0e676db8c2a5',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'De CSS selectors van de component hebben een zo laag mogelijke specificity en complexiteit.',
+  },
+  {
+    id: '44075c06-7d42-45d9-a0a1-12cb9404bc7f',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'De CSS selectors van de component gebruiken BEM naamgeving.',
+  },
+  {
+    id: '9acadab4-e8bc-46c5-a7b7-1006760ea01c',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'De SCSS mixins van de component gebruiken BEM naamgeving.',
+  },
+  {
+    id: '09041bca-80bd-45a2-bba5-513c84c37c67',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'De CSS implementatie voor BEM class names gebruikt mixins, en bevat zelf geen implementatie-details.',
+  },
+  {
+    id: '9de777b2-8bb2-4d1d-b6f7-6547ec797a4c',
+    context: ['component', 'usage'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Componenten zijn alleen beschikbaar in de normale de focusvolgorde wanneer het interactieve componenten zijn, focus nodig is om te scrollen, of wanneer het inactieve interactieve componenten zijn.',
+  },
+  {
+    id: '8cf7f96f-b3d8-4fb5-afe8-9940f94dc3f5',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'De tekstinhoud van de component kan vertaald worden door hulpsoftware.',
+  },
+  {
+    id: '1bd1ec87-fe8b-4e95-9809-793ea35ce96d',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'De tekstinhoud die niet vertaald moet worden door hulpsoftware is in HTML gemarkeerd met `translate="no"`.',
+  },
+  {
+    id: '464e7e8f-81a4-4571-9aa9-b42c4268ed7c',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'CSS class names van onofficiële uitbreidingen gebruiken een CSS prefix, waarmee conflicten met toekomstige officiële uitbreidingen worden voorkomen.',
+  },
+  {
+    id: 'e7c1c1b8-f6b2-41bb-83ce-998a54d78963',
+    context: ['usage'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'In documentatie wordt `example` gebruikt als API prefix in codevoorbeelden.',
+  },
 ];
 
 export default data;
