@@ -5,6 +5,8 @@
 }
 
 .nl-ordered-list:where(:not([type]):lang(ar)) {
+  // Override the default marker for Arabic.
+  // Allow the marker configured with the `type` attribute to take precedence.
   @include mixin.nl-ordered-list--lang-ar;
 }
 
@@ -22,7 +24,7 @@
 }
 
 .nl-ordered-list__marker-content {
-  writing-mode: initial;
+  @include mixin.nl-ordered-list__marker-content;
 }
 
 .nl-ordered-list__item:where(:has(> .nl-ordered-list__marker)) {

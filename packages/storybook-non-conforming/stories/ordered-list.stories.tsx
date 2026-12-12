@@ -4,7 +4,6 @@ import {
   IconCircleNumber1Filled as ExampleIconStep1,
   IconCircleNumber2Filled as ExampleIconStep2,
   IconCircleNumber3Filled as ExampleIconStep3,
-  IconPointFilled as ExampleIconPointFilled,
 } from '@tabler/icons-react';
 import '../../components-css/icon-css/src/icon.scss';
 import '../../components-css/ordered-list-css/src/ordered-list.scss';
@@ -22,6 +21,8 @@ import {
   type OrderedListProps,
 } from '../../components-react/ordered-list-react/src/ordered-list';
 import { Icon } from '../../components-react/icon-react/src/icon';
+import acceptanceCriteria from '../../docs/button-docs/stories/acceptance-criteria';
+import commonAcceptanceCriteria from '@nl-design-system-candidate/storybook-shared/src/common-acceptance-criteria';
 
 const meta = {
   argTypes: {
@@ -29,6 +30,7 @@ const meta = {
   },
   component: OrderedList,
   parameters: {
+    acceptanceCriteriaList: [...acceptanceCriteria, ...commonAcceptanceCriteria],
     docs: {
       components: {
         DocsStory: NonConformingDocsStory,
@@ -61,31 +63,91 @@ export default meta;
 type Story = StoryObj<OrderedListProps>;
 
 export const OrderedListNoRole: Story = {
-  name: 'Fout: Ordered List zonder HTML-attribuut role="list"',
+  globals: { lang: 'nl', dir: 'ltr' },
+  name: 'Fout: Ordered List met `list-style-type: none` en zonder HTML-attribuut role="list"',
   render: () => (
-    <ol className="nl-ordered-list">
-      <li className="nl-ordered-list__item">Paspoortfoto, niet ouder dan 6 maanden.</li>
-      <li className="nl-ordered-list__item">Je oude paspoort.</li>
-      <li className="nl-ordered-list__item">Je afspraakbevestiging.</li>
+    <ol className="nl-ordered-list" style={{ listStyleType: 'none' }}>
+      <li className="nl-ordered-list__item">Als eerste: een paspoortfoto, niet ouder dan 6 maanden.</li>
+      <li className="nl-ordered-list__item">Daarna: je oude paspoort.</li>
+      <li className="nl-ordered-list__item">Ten slotte: je afspraakbevestiging.</li>
     </ol>
   ),
   parameters: {
     docs: {
       description: {
-        story: `Bezoekers zien een genummerde lijst, maar niet alle screenreadergebruikers krijgen betrouwbaar te horen dat dit een geordende lijst is. Zonder de juiste semantiek is de volgorde van de items onduidelijk.
+        story: `Bezoekers zien een genummerde lijst, maar niet alle screenreadergebruikers krijgen betrouwbaar te horen dat dit een lijst is. Zonder de juiste semantiek is de volgorde van de items onduidelijk. Als de lijst veel items bevat, dan is het ook onhandig dat je niet in één keer alle items kan overslaan en naar het begin of eind kan gaan.
 
-Het probleem ontstaat omdat WebKit-browsers het HTML-element \`ol\` niet meer als lijst herkennen zodra de nummering met CSS wordt verborgen, bijvoorbeeld met \`list-style: none\` of een Custom Marker. Of dat gebeurt, hangt af van de CSS van de pagina en het thema. Voeg daarom altijd het HTML-attribuut \`role="list"\` toe, zodat de reeks als geordende lijst wordt herkend en correct wordt voorgelezen.
-
-De React-component zet \`role="list"\` automatisch; deze fout ontstaat alleen bij HTML met de CSS classes.`,
+Het probleem ontstaat omdat WebKit-browsers het HTML-element \`ol\` niet meer als lijst herkennen zodra de nummering met CSS wordt verborgen, bijvoorbeeld met \`list-style: none\` of een Custom Marker. Of dat gebeurt, hangt af van de CSS van de pagina en het thema. Voeg daarom altijd het HTML-attribuut \`role="list"\` toe, zodat de reeks als geordende lijst wordt herkend en correct wordt voorgelezen.`,
       },
     },
     testResult: {
-      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS, 'ece8f667-c222-47ee-acb2-a1e85a19df90'],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        note: "De lijst wordt niet aangekondigd als lijst. De gebruikerservaring is hetzelfde als drie Paragraph componenten, ofwel: drie gewone alinea's.",
+        log: [
+          {
+            lang: 'nl',
+            message: 'Als eerste: een paspoortfoto, niet ouder dan 6 maanden.',
+          },
+          {
+            lang: 'nl',
+            message: 'Daarna: je oude paspoort.',
+          },
+          {
+            lang: 'nl',
+            message: 'Ten slotte: je afspraakbevestiging.',
+          },
+        ],
+      },
+      {
+        title: 'Chrome 159, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        note: 'De lijst wordt in Chrome wel gewoon aangekondigd als lijst.',
+        log: [
+          {
+            lang: 'en',
+            message: 'list, 3 items',
+          },
+          {
+            lang: 'nl',
+            message: 'Als eerste: een paspoortfoto, niet ouder dan 6 maanden.',
+          },
+          {
+            lang: 'en',
+            message: '1 of 3',
+          },
+          {
+            lang: 'nl',
+            message: 'Daarna: je oude paspoort.',
+          },
+          {
+            lang: 'en',
+            message: '2 of 3',
+          },
+          {
+            lang: 'nl',
+            message: 'Ten slotte: je afspraakbevestiging.',
+          },
+          {
+            lang: 'en',
+            message: '3 of 3',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
 export const OrderedListCustomMarkerNoRole: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met Custom Marker zonder HTML-attribuut role="list"',
   render: () => (
     <ol className="nl-ordered-list">
@@ -126,12 +188,62 @@ De React-component zet \`role="list"\` automatisch; deze fout ontstaat alleen bi
       },
     },
     testResult: {
-      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS, 'ece8f667-c222-47ee-acb2-a1e85a19df90'],
+      pass: ['e7c1c1b8-f6b2-41bb-83ce-998a54d78963'],
     },
+    transcripts: [
+      {
+        title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        note: "De lijst wordt niet aangekondigd als lijst. De gebruikerservaring is hetzelfde als twee Paragraph componenten, ofwel: twee gewone alinea's.",
+        log: [
+          {
+            lang: 'nl',
+            message: 'Stap 1. Verzamel documenten.',
+          },
+          {
+            lang: 'nl',
+            message: 'Stap 2. Maak een afspraak.',
+          },
+        ],
+      },
+      {
+        title: 'Chrome 159, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        note: 'De lijst wordt in Chrome wel gewoon aangekondigd als lijst.',
+        log: [
+          {
+            lang: 'en',
+            message: 'list, 2 items',
+          },
+          {
+            lang: 'nl',
+            message: 'Stap 1. Verzamel documenten.',
+          },
+          {
+            lang: 'en',
+            message: '1 of 2',
+          },
+          {
+            lang: 'nl',
+            message: 'Stap 2. Maak een afspraak.',
+          },
+          {
+            lang: 'en',
+            message: '2 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
 export const OrderedListTabIndex: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met HTML-attribuut tabindex',
   render: (args) => (
     <OrderedList {...args} tabIndex={0}>
@@ -149,12 +261,13 @@ Het probleem ontstaat omdat een niet-interactief element via het HTML-attribuut 
       },
     },
     testResult: {
-      fail: [WCAG22_243_FOCUS_ORDER],
+      fail: [WCAG22_243_FOCUS_ORDER, '9de777b2-8bb2-4d1d-b6f7-6547ec797a4c'],
     },
   },
 };
 
 export const OrderedListAriaPosSetSize: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met HTML-attributen aria-posinset en aria-setsize',
   render: (args) => (
     <OrderedList {...args}>
@@ -177,10 +290,43 @@ Het probleem ontstaat doordat de WAI-ARIA-attributen \`aria-posinset\` en \`aria
     testResult: {
       fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
     },
+    transcripts: [
+      {
+        title: 'Chrome 159, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        log: [
+          {
+            lang: 'en',
+            message: 'list, 5 items',
+          },
+          {
+            lang: 'nl',
+            message: '1. Paspoortfoto, niet ouder dan 6 maanden.',
+          },
+          {
+            lang: 'en',
+            message: '2 of 5',
+          },
+          {
+            lang: 'nl',
+            message: '2. Je oude paspoort.',
+          },
+          {
+            lang: 'en',
+            message: '4 of 5',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
 export const OrderedListEmojiNoAlt: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met Unicode emoji Custom Marker zonder toegankelijk alternatief',
   render: (args) => (
     <OrderedList {...args}>
@@ -201,10 +347,44 @@ Het probleem ontstaat omdat de emoji als marker is gebruikt zonder toegankelijke
     testResult: {
       fail: [WCAG22_111_NON_TEXT_CONTENT],
     },
+    transcripts: [
+      {
+        title: 'Chrome 159, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        note: '"Nummertoets 1" is niet duidelijk.',
+        log: [
+          {
+            lang: 'en',
+            message: 'list, 2 items',
+          },
+          {
+            lang: 'nl',
+            message: 'Nummertoets 1 Verzamel documenten.',
+          },
+          {
+            lang: 'en',
+            message: '1 of 2',
+          },
+          {
+            lang: 'nl',
+            message: 'Nummertoets 2 Plan een afspraak.',
+          },
+          {
+            lang: 'en',
+            message: '1 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
 export const OrderedListEmojiAltInCssContent: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met Unicode emoji Custom Marker via CSS-eigenschap content',
   render: (args) => (
     <OrderedList {...args} className="nl-ordered-list--example-emoji-marker">
@@ -222,11 +402,46 @@ Het probleem ontstaat omdat de marker via de CSS-eigenschap \`content\` is toege
     },
     testResult: {
       fail: [WCAG22_111_NON_TEXT_CONTENT],
+      pass: ['e7c1c1b8-f6b2-41bb-83ce-998a54d78963'],
     },
+    transcripts: [
+      {
+        title: 'Chrome 159, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        note: '"Nummertoets 1" is niet duidelijk.',
+        log: [
+          {
+            lang: 'en',
+            message: 'list, 2 items',
+          },
+          {
+            lang: 'nl',
+            message: 'Nummertoets 1 Verzamel documenten.',
+          },
+          {
+            lang: 'en',
+            message: '1 of 2',
+          },
+          {
+            lang: 'nl',
+            message: 'Nummertoets 2 Plan een afspraak.',
+          },
+          {
+            lang: 'en',
+            message: '1 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
 export const OrderedListListStyleImage: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met Custom Marker via CSS-eigenschap list-style-image en pseudo-element marker',
   render: (args) => (
     <OrderedList {...args} className="nl-ordered-list--example-image-marker">
@@ -242,10 +457,47 @@ export const OrderedListListStyleImage: Story = {
 Het probleem ontstaat omdat de marker via de CSS-eigenschap \`list-style-image\` is toegevoegd in plaats van als toegankelijke marker in de HTML. Gebruik een standaard lijstmarker, of stel een toegankelijke alternatieve tekst beschikbaar, zodat de boodschap voor iedereen duidelijk is.`,
       },
     },
+    acceptanceCriteriaResult: {
+      pass: ['e7c1c1b8-f6b2-41bb-83ce-998a54d78963'],
+    },
+    transcripts: [
+      {
+        title: 'Chrome 159, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        note: 'De nummers aan het begin van de List Item worden niet voorgelezen.',
+        log: [
+          {
+            lang: 'en',
+            message: 'list, 2 items',
+          },
+          {
+            lang: 'nl',
+            message: 'Verzamel documenten.',
+          },
+          {
+            lang: 'en',
+            message: '1 of 2',
+          },
+          {
+            lang: 'nl',
+            message: 'Plan een afspraak.',
+          },
+          {
+            lang: 'en',
+            message: '1 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
 export const OrderedListCounterContent: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met Custom Marker via CSS-eigenschappen counter-reset en counter-increment in CSS-eigenschap content',
   render: (args) => (
     <OrderedList {...args} className="nl-ordered-list--example-counter-marker">
@@ -261,10 +513,48 @@ export const OrderedListCounterContent: Story = {
 Het probleem ontstaat omdat de tekst met de CSS-eigenschappen \`counter-reset\` en \`counter-increment\` via de CSS-eigenschap \`content\` is opgebouwd, in plaats van als toegankelijke tekst in de HTML. Gebruik een standaard lijstmarker, of stel een toegankelijke alternatieve tekst beschikbaar, zodat de boodschap voor iedereen duidelijk is.`,
       },
     },
+    acceptanceCriteriaResult: {
+      fail: ['8cf7f96f-b3d8-4fb5-afe8-9940f94dc3f5'],
+      pass: ['464e7e8f-81a4-4571-9aa9-b42c4268ed7c', 'e7c1c1b8-f6b2-41bb-83ce-998a54d78963'],
+    },
+    transcripts: [
+      {
+        title: 'Chrome 159, VoiceOver, macOS 26.7.3, English',
+        date: '2026-12-03',
+        note: 'De tekst die met CSS `content` is ingesteld wordt voorgelezen alsof het gewoon onderdeel is van de tekst.',
+        log: [
+          {
+            lang: 'en',
+            message: 'list, 2 items',
+          },
+          {
+            lang: 'nl',
+            message: 'Stap 1. Verzamel documenten.',
+          },
+          {
+            lang: 'en',
+            message: '1 of 2',
+          },
+          {
+            lang: 'nl',
+            message: 'Stap 2. Maak een afspraak.',
+          },
+          {
+            lang: 'en',
+            message: '2 of 2',
+          },
+          {
+            lang: 'en',
+            message: 'end of list',
+          },
+        ],
+      },
+    ],
   },
 };
 
 export const OrderedListSVGNotAccessible: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
   name: "Fout: Ordered List met SVG's als leestekens zonder toegankelijke implementatie",
   render: (args) => (
     <OrderedList {...args}>
@@ -291,6 +581,9 @@ export const OrderedListSVGNotAccessible: Story = {
     </OrderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['e7c1c1b8-f6b2-41bb-83ce-998a54d78963'],
+    },
     docs: {
       description: {
         story: `Bezoekers zien een afbeelding als marker, maar deze bevat geen alternatieve tekst en wordt daardoor niet voorgelezen voor screenreadergebruikers. Hierdoor voelt de lijst minder logisch en kunnen de stappen moeilijker worden begrepen. Visueel is de marker duidelijk, maar de informatie over de marker is niet toegankelijk.
@@ -301,11 +594,12 @@ Het probleem ontstaat omdat de afbeeldingen, in dit geval een SVG, als marker is
   },
 };
 
+/*
 export const OrderedListDecorativeIcon: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met decoratief icoon als Custom Marker',
   render: (args) => (
     <OrderedList {...args}>
-      {/* @ts-expect-error Fout met opzet: Custom Marker zonder markerLabel */}
       <OrderedListItem
         marker={
           <Icon>
@@ -315,7 +609,6 @@ export const OrderedListDecorativeIcon: Story = {
       >
         Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
       </OrderedListItem>
-      {/* @ts-expect-error Fout met opzet: Custom Marker zonder markerLabel */}
       <OrderedListItem
         marker={
           <Icon>
@@ -325,7 +618,6 @@ export const OrderedListDecorativeIcon: Story = {
       >
         Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
       </OrderedListItem>
-      {/* @ts-expect-error Fout met opzet: Custom Marker zonder markerLabel */}
       <OrderedListItem
         marker={
           <Icon>
@@ -338,6 +630,9 @@ export const OrderedListDecorativeIcon: Story = {
     </OrderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['e7c1c1b8-f6b2-41bb-83ce-998a54d78963'],
+    },
     docs: {
       description: {
         story: `Bezoekers zien een lijst met bolletjes voor markers. Bolletjes zijn decoratief en hebben geen echte betekenis voor de stapvolgorde. Dit is niet de bedoeling, omdat een geordende lijst een lijst is waarin de stapvolgorde een betekenis heeft.
@@ -348,9 +643,62 @@ Als een lijst wel leestekens nodig heeft voor nummering, dan is het de bedoeling
     },
   },
 };
+*/
 
 export const OrderedListInformativeIconBadAlt: Story = {
-  name: 'Fout: Ordered List met Custom Marker met informatief icoon met ontoegankelijke tekst',
+  globals: { lang: 'nl', dir: 'ltr' },
+  name: 'Fout: Ordered List met Custom Marker met informatief icoon met ontoegankelijk tekst-alternatief',
+  render: (args) => (
+    <OrderedList {...args}>
+      <OrderedListItem
+        marker={
+          <Icon role="img" aria-label="Nummer Eén Icoon.">
+            <ExampleIconStep1 />
+          </Icon>
+        }
+      >
+        Verzamel documenten.
+      </OrderedListItem>
+      <OrderedListItem
+        marker={
+          <Icon role="img" aria-label="Nummer Twee Icoon.">
+            <ExampleIconStep2 />
+          </Icon>
+        }
+      >
+        Maak een afspraak.
+      </OrderedListItem>
+      <OrderedListItem
+        marker={
+          <Icon role="img" aria-label="Nummer Drie Icoon.">
+            <ExampleIconStep3 />
+          </Icon>
+        }
+      >
+        Haal uw nieuwe paspoort op.
+      </OrderedListItem>
+    </OrderedList>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: `Bezoekers zien een informatief icoon als marker, maar screenreadergebruikers krijgen een ontoegankelijke boodschap over wat die marker betekent. Hierdoor voelt de lijst minder logisch en kunnen de stappen moeilijker worden begrepen. Visueel is de marker duidelijk, maar de informatie over de marker is niet toegankelijk.
+
+Het probleem ontstaat omdat de alternatieve tekst van de marker de naam van het icoon bevat (bijvoorbeeld "Nummer Drie Icoon."), in plaats van de boodschap van het icoon (bijvoorbeeld "Stap 3.").
+
+Gebruik een standaard lijstmarker, of stel een toegankelijke alternatieve tekst in die de boodschap van de marker overbrengt, zodat de boodschap voor iedereen duidelijk is.`,
+      },
+    },
+    acceptanceCriteriaResult: {
+      pass: ['e7c1c1b8-f6b2-41bb-83ce-998a54d78963'],
+      fail: [WCAG22_111_NON_TEXT_CONTENT],
+    },
+  },
+};
+
+export const OrderedListInformativeIconBadCustomMakerLabel: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
+  name: 'Fout: Ordered List met Custom Marker met informatief icoon met ontoegankelijke Custom Marker Label',
   render: (args) => (
     <OrderedList {...args}>
       <OrderedListItem
@@ -395,10 +743,15 @@ Het probleem ontstaat omdat de alternatieve tekst van de marker de naam van het 
 Gebruik een standaard lijstmarker, of stel een toegankelijke alternatieve tekst in die de boodschap van de marker overbrengt, zodat de boodschap voor iedereen duidelijk is.`,
       },
     },
+    acceptanceCriteriaResult: {
+      fail: [WCAG22_111_NON_TEXT_CONTENT],
+      pass: ['e7c1c1b8-f6b2-41bb-83ce-998a54d78963'],
+    },
   },
 };
 
 export const OrderedListListStyleTypeEmptyString: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List zonder `role="list"` en met `list-style-type: ""`',
   render: (args) => (
     <OrderedList role="" {...args}>
@@ -425,6 +778,10 @@ export const OrderedListListStyleTypeEmptyString: Story = {
     </OrderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      fail: ['ece8f667-c222-47ee-acb2-a1e85a19df90'],
+      pass: [WCAG22_111_NON_TEXT_CONTENT, WCAG22_131_INFO_AND_RELATIONSHIPS, 'e7c1c1b8-f6b2-41bb-83ce-998a54d78963'],
+    },
     docs: {
       description: {
         story: `De CSS in dit voorbeeld heeft als resultaat dat de lijst niet prettig werkt in screenreaders.
@@ -438,7 +795,7 @@ Context: wanneer je een Custom Marker hebt, dan kun je de standaard markers verb
       {
         title: 'Safari 27.2, VoiceOver, macOS 26.7.3, English',
         date: '2026-12-03',
-        note: 'Elke list item wordt eerst aangekondigd als "Bullet", het is onduidelijk waar die bullet vandaan komt. Als je pauzeert bij de \'bullet\' dan wordt door VoiceOver iets bizars aangekondigd: AXListMarker. Het tekstalternatief voor de iconen wordt in de verkeerde taal voorgelezen, in het Engels in plaats van Nederlands.',
+        note: 'Elke list item wordt eerst aangekondigd als "Bullet", het is onduidelijk waar die bullet vandaan komt. Als je pauzeert bij de \'bullet\' dan wordt door VoiceOver iets onbegrijpelijks aangekondigd: AXListMarker. Het tekstalternatief voor de iconen wordt in de verkeerde taal voorgelezen, in het Engels in plaats van Nederlands.',
         log: [
           {
             lang: 'en',
