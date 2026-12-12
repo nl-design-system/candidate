@@ -4,7 +4,7 @@ import { forwardRef, type HTMLAttributes, type LiHTMLAttributes, type OlHTMLAttr
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface OrderedListProps extends OlHTMLAttributes<HTMLOListElement> {}
 
-export const OrderedList = forwardRef<HTMLDivElement, OrderedListProps>((props, forwardedRef) => {
+export const OrderedList = forwardRef<HTMLOListElement, OrderedListProps>((props, forwardedRef) => {
   const { children, className, ...restProps } = props;
 
   return (
@@ -45,10 +45,10 @@ export const OrderedListMarker = forwardRef<HTMLSpanElement, OrderedListMarkerPr
 
 OrderedListMarker.displayName = 'OrderedListMarker';
 
-// A custom marker always needs an accessible label, and a label is meaningless without a marker.
+// You cannot have a `markerLabel` without a `marker`.
 type OrderedListItemMarkerProps =
-  | { marker?: undefined; markerLabel?: undefined }
-  | { marker: ReactNode; markerLabel: ReactNode };
+  | { marker?: never; markerLabel?: never }
+  | { marker: ReactNode; markerLabel?: ReactNode };
 
 export type OrderedListItemProps = LiHTMLAttributes<HTMLLIElement> & {} & OrderedListItemMarkerProps;
 
