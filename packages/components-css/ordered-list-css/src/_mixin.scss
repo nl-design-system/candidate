@@ -24,6 +24,8 @@
 }
 
 @mixin nl-ordered-list__marker-content {
+  // Prevent the icon wrapper's line box from affecting vertical centering using `display: flex`.
+  display: flex;
   writing-mode: initial;
 }
 
@@ -41,11 +43,6 @@
     -1 * (var(--nl-ordered-list-padding-inline-start) + var(--nl-ordered-list-item-padding-inline-start))
   );
   vertical-align: top;
-
-  // Prevent the icon wrapper's line box from affecting vertical centering.
-  > * {
-    display: flex;
-  }
 }
 
 @mixin nl-ordered-list__marker-label {
