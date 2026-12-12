@@ -235,7 +235,6 @@ describe('Ordered List Custom Marker when `marker` is provided', () => {
   // document what the component currently renders in that case; they do not make it a supported configuration.
   describe('and when `markerLabel` is not provided', () => {
     it('renders the custom marker HTML-element `span`', () => {
-      // @ts-expect-error `markerLabel` is required with `marker`; this test documents what renders for that invalid combination
       const { container } = renderList({}, <OrderedListItem marker={markerIcon}>Item 1</OrderedListItem>);
       const element = container.querySelector('.nl-ordered-list__marker');
       expect(element).toBeInTheDocument();
@@ -255,13 +254,11 @@ describe('Ordered List Custom Marker when `marker` is provided', () => {
     });
 
     it('does not render the marker label HTML-element `span`', () => {
-      // @ts-expect-error `markerLabel` is required with `marker`; this test documents what renders for that invalid combination
       const { container } = renderList({}, <OrderedListItem marker={markerIcon}>Item 1</OrderedListItem>);
       const element = container.querySelector('.nl-ordered-list__marker-label');
       expect(element).not.toBeInTheDocument();
     });
     it('the content of the marker is part of the accessibility tree', () => {
-      // @ts-expect-error `markerLabel` is required with `marker`; this test documents what renders for that invalid combination
       const { container } = renderList({}, <OrderedListItem marker="Step 1. ">Log in.</OrderedListItem>);
       const element = container.querySelector('.nl-ordered-list__item');
       expect(element).toHaveTextContent('Step 1. Log in.');
