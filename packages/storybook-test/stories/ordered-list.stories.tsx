@@ -1644,6 +1644,78 @@ export const OrderedListVeryLargeScreen: Story = {
   },
 };
 
+export const OrderedListMarkerFontWeight: Story = {
+  name: 'Ordered List ontwerpkeuze: design met vetgedrukte marker',
+  globals: {
+    lang: 'nl',
+    dir: 'ltr',
+    viewport: { value: 'desktop' },
+  },
+  args: {
+    style: {
+      '--nl-ordered-list-marker-font-weight': 700,
+    },
+  },
+  render: (args) => (
+    // https://wetten.overheid.nl/jci1.3:c:BWBR0001840&hoofdstuk=1&artikel=2&z=2023-02-22&g=2023-02-22
+    <OrderedList {...args}>
+      <OrderedListItem>De wet regelt wie Nederlander is.</OrderedListItem>
+      <OrderedListItem>De wet regelt de toelating en de uitzetting van vreemdelingen.</OrderedListItem>
+      <OrderedListItem>
+        Uitlevering kan slechts geschieden krachtens verdrag. Verdere voorschriften omtrent uitlevering worden bij de
+        wet gegeven.
+      </OrderedListItem>
+      <OrderedListItem>
+        Ieder heeft het recht het land te verlaten, behoudens in de gevallen, bij de wet bepaald.
+      </OrderedListItem>
+    </OrderedList>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Met een design token is het mogelijk de tekst van de marker vetgedrukt te maken. Dit ontwerp komt regelmatig voor.',
+      },
+    },
+  },
+};
+
+export const OrderedListCustomMarkerFontWeight: Story = {
+  name: 'Ordered List ontwerpkeuze: design met vetgedrukte custom marker',
+  globals: {
+    lang: 'nl',
+    dir: 'ltr',
+    viewport: { value: 'desktop' },
+  },
+  args: {
+    style: {
+      '--nl-ordered-list-marker-font-weight': 700,
+    },
+  },
+  render: (args) => (
+    // https://wetten.overheid.nl/jci1.3:c:BWBR0001840&hoofdstuk=1&artikel=2&z=2023-02-22&g=2023-02-22
+    <OrderedList {...args}>
+      <OrderedListItem marker="1">De wet regelt wie Nederlander is.</OrderedListItem>
+      <OrderedListItem marker="2">De wet regelt de toelating en de uitzetting van vreemdelingen.</OrderedListItem>
+      <OrderedListItem marker="3">
+        Uitlevering kan slechts geschieden krachtens verdrag. Verdere voorschriften omtrent uitlevering worden bij de
+        wet gegeven.
+      </OrderedListItem>
+      <OrderedListItem marker="4">
+        Ieder heeft het recht het land te verlaten, behoudens in de gevallen, bij de wet bepaald.
+      </OrderedListItem>
+    </OrderedList>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Met een design token is het mogelijk de tekst van de marker vetgedrukt te maken. Dit ontwerp komt regelmatig voor.',
+      },
+    },
+  },
+};
+
 export const OrderedListLinkInItem: Story = {
   name: 'Ordered List met NL Link-componenten',
   globals: { lang: 'nl', dir: 'ltr' },
