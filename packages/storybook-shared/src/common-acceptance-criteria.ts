@@ -334,6 +334,14 @@ const data: AcceptanceCriterium[] = [
     tags: ['developer'],
     title: 'In documentatie wordt `example` gebruikt als API prefix in codevoorbeelden.',
   },
+  {
+    id: '0094333d-ba14-4a9f-97ed-8fbb4e444707',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'CSS of components must not rely on a `reset.css`. Define properties such as `box-sizing` explicitly.',
+  },
 ];
 
 export default data;

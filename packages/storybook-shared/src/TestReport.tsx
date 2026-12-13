@@ -38,6 +38,11 @@ const baselineVersions: Baseline[] = [
     text: 'NL Design System Baseline: september 2026',
   },
   {
+    date: '2026-11-27',
+    href: 'https://nldesignsystem.nl/baseline/2026-11/',
+    text: 'NL Design System Baseline: november 2026',
+  },
+  {
     date: '2026-12-11',
     href: 'https://nldesignsystem.nl/baseline/2026-12/',
     text: 'NL Design System Baseline: december 2026',

@@ -1,7 +1,7 @@
-/* 
-This is a temporary theme for demonstration purposes. 
-Components that do not yet exist will not be added to the candidate-theme token package. 
-These component tokens can be removed once this pull request https://github.com/nl-design-system/themes/pull/1248 is merged. 
+/*
+This is a temporary theme for demonstration purposes.
+Components that do not yet exist will not be added to the candidate-theme token package.
+These component tokens can be removed once this pull request https://github.com/nl-design-system/themes/pull/1248 is merged.
 */
 
 .candidate-theme {
@@ -33,4 +33,15 @@ These component tokens can be removed once this pull request https://github.com/
   --nl-ordered-list-item-margin-block-end: var(--basis-space-block-sm);
   --nl-ordered-list-item-padding-inline-start: var(--basis-space-inline-md);
   --nl-ordered-list-marker-color: var(--nl-ordered-list-color);
+  --nl-unordered-list-color: var(--basis-color-default-color-document);
+  --nl-unordered-list-font-family: var(--basis-text-font-family-default);
+  --nl-unordered-list-font-size: var(--basis-text-font-size-md);
+  --nl-unordered-list-line-height: var(--basis-text-line-height-md);
+  --nl-unordered-list-margin-block-start: var(--basis-space-none);
+  --nl-unordered-list-margin-block-end: var(--basis-space-none);
+  --nl-unordered-list-padding-inline-start: var(--basis-space-inline-3xl);
+  --nl-unordered-list-item-margin-block-start: var(--basis-space-block-sm);
+  --nl-unordered-list-item-margin-block-end: var(--basis-space-block-sm);
+  --nl-unordered-list-item-padding-inline-start: var(--basis-space-inline-md);
+  --nl-unordered-list-marker-color: var(--nl-unordered-list-color);
 }

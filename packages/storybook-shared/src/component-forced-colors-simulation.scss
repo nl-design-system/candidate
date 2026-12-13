@@ -17,3 +17,8 @@
   --nl-ordered-list-color: currentColor;
   --nl-ordered-list-marker-color: currentColor;
 }
+
+[data-forced-colors="active"] .nl-unordered-list {
+  --nl-unordered-list-color: currentColor;
+  --nl-unordered-list-marker-color: currentColor;
+}
