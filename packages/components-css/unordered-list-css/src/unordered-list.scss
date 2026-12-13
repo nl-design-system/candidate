@@ -21,6 +21,10 @@
   @include mixin.nl-unordered-list__item--custom-marker;
 }
 
+.nl-unordered-list__marker-content {
+  @include mixin.nl-unordered-list__marker-content;
+}
+
 .nl-unordered-list__marker-label {
   @include mixin.nl-unordered-list__marker-label;
 }

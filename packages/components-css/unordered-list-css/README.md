@@ -47,23 +47,25 @@ If you use SCSS:
 
 ## CSS classes
 
-| name                               | description                                                                                                                                |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `.nl-unordered-list`               | The main class. Use it on a `<ul>` element.                                                                                                |
-| `.nl-unordered-list__item`         | The list item class. Use it on each `<li>` element.                                                                                        |
-| `.nl-unordered-list__marker`       | The custom marker container. Use it on a `<span>` as a direct child of `.nl-unordered-list__item`; the item then hides its default marker. |
-| `.nl-unordered-list__marker-label` | Visually hidden label inside a custom marker. Use it on a `<span>` element.                                                                |
-| `.nl-html--all`                    | HTML context class (from `html/unordered-list.css`). Styles every `<ul>` and its direct `<li>` children inside it.                         |
-| `.nl-html--unordered-list`         | HTML context class (from `html/unordered-list.css`). Styles every `<ul>` and its direct `<li>` children inside it.                         |
+| name                                 | description                                                                                                                                |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `.nl-unordered-list`                 | The main class. Use it on a `<ul>` element.                                                                                                |
+| `.nl-unordered-list__item`           | The list item class. Use it on each `<li>` element.                                                                                        |
+| `.nl-unordered-list__marker`         | The custom marker container. Use it on a `<span>` as a direct child of `.nl-unordered-list__item`; the item then hides its default marker. |
+| `.nl-unordered-list__marker-content` | The visible content of the custom marker. Use it on a `<span>` as a direct child of `.nl-unordered-list__marker`.                          |
+| `.nl-unordered-list__marker-label`   | Visually hidden label inside a custom marker. Use it on a `<span>` element.                                                                |
+| `.nl-html--all`                      | HTML context class (from `html/unordered-list.css`). Styles every `<ul>` and its direct `<li>` children inside it.                         |
+| `.nl-html--unordered-list`           | HTML context class (from `html/unordered-list.css`). Styles every `<ul>` and its direct `<li>` children inside it.                         |
 
 ## SCSS mixins
 
-| name                              | description                             |
-| --------------------------------- | --------------------------------------- |
-| `nl-unordered-list`               | Styles for the unordered list container |
-| `nl-unordered-list__item`         | Styles for each list item               |
-| `nl-unordered-list__marker`       | Shared styles for the marker            |
-| `nl-unordered-list__marker-label` | Visually hidden label styles            |
+| name                                | description                             |
+| ----------------------------------- | --------------------------------------- |
+| `nl-unordered-list`                 | Styles for the unordered list container |
+| `nl-unordered-list__item`           | Styles for each list item               |
+| `nl-unordered-list__marker`         | Shared styles for the marker            |
+| `nl-unordered-list__marker-content` | Formatting of the visible marker        |
+| `nl-unordered-list__marker-label`   | Visually hidden label styles            |
 
 ## Usage
 
@@ -89,7 +91,9 @@ readers read the label and the item text as separate words.
 <ul class="nl-unordered-list" role="list">
   <li class="nl-unordered-list__item">
     <span class="nl-unordered-list__marker">
-      <span aria-hidden="true"><!-- icon --></span>
+      <span class="nl-unordered-list__marker-content" aria-hidden="true">
+        <!-- icon -->
+      </span>
       <span class="nl-unordered-list__marker-label">Note:&nbsp;</span>
     </span>
     Bring your old passport

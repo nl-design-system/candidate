@@ -18,6 +18,13 @@ import {
 import { Icon } from '../../components-react/icon-react/src/icon';
 import reactMeta from '../../docs/unordered-list-docs/stories/unordered-list.react.meta';
 import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
+import acceptanceCriteria from '../../docs/unordered-list-docs/docs/acceptance-criteria';
+import commonAcceptanceCriteria from '@nl-design-system-candidate/storybook-shared/src/common-acceptance-criteria';
+import {
+  WCAG22_111_NON_TEXT_CONTENT,
+  WCAG22_131_INFO_AND_RELATIONSHIPS,
+  WCAG22_243_FOCUS_ORDER,
+} from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
 
 const meta = {
   ...merge({
@@ -27,6 +34,7 @@ const meta = {
       // Vul aan door developer
     },
     parameters: {
+      acceptanceCriteriaList: [...acceptanceCriteria, ...commonAcceptanceCriteria],
       // TODO: When component is implemented, enable Chromatic
       chromatic: { disableSnapshot: true },
       docs: {
@@ -60,19 +68,27 @@ export default meta;
 type Story = StoryObj<UnorderedListProps>;
 
 export const UnorderedListNoRole: Story = {
-  name: 'Fout: Unordered List zonder HTML-attribuut role="list"',
+  name: 'Fout: Unordered List met `list-style-type: none` en zonder HTML-attribuut role="list"',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
-    <ul className="nl-unordered-list">
-      <li className="nl-unordered-list__item">
+    <UnorderedList style={{ listStyleType: 'none' }} role={undefined}>
+      <UnorderedListItem>
         Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
-      </li>
-      <li className="nl-unordered-list__item">
+      </UnorderedListItem>
+      <UnorderedListItem>
         Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
-      </li>
-      <li className="nl-unordered-list__item">Uw kind komt zelf mee naar de afspraak voor het aanvragen en ophalen.</li>
-    </ul>
+      </UnorderedListItem>
+      <UnorderedListItem>Uw kind komt zelf mee naar de afspraak voor het aanvragen en ophalen.</UnorderedListItem>
+    </UnorderedList>
   ),
   parameters: {
+    testResult: {
+      fail: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        'ece8f667-c222-47ee-acb2-a1e85a19df90',
+        '9eb6cc6b-d7a6-437f-90c4-25c0d45b5205',
+      ],
+    },
     docs: {
       description: {
         story: `Bezoekers zien een lijst, maar screenreadergebruikers krijgen niet te horen dat dit een ongeordende lijst is. De items lijken als een groep bij elkaar te horen, maar zonder de juiste semantiek is niet duidelijk dat het om een ongeordende lijst gaat.
@@ -87,33 +103,39 @@ De React-component zet \`role="list"\` automatisch; deze fout ontstaat alleen bi
 
 export const UnorderedListCustomMarkerNoRole: Story = {
   name: 'Fout: Unordered List met Custom Marker zonder HTML-attribuut role="list"',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: () => (
-    <ul className="nl-unordered-list">
-      <li className="nl-unordered-list__item">
-        <span className="nl-unordered-list__marker">
-          <span aria-hidden="true">
-            <Icon>
-              <ExampleIconPointFilled />
-            </Icon>
-          </span>
-          <span className="nl-unordered-list__marker-label">Leesteken.&nbsp;</span>
-        </span>
+    <UnorderedList role={undefined}>
+      <UnorderedListItem
+        marker={
+          <Icon>
+            <ExampleIconPointFilled />
+          </Icon>
+        }
+        markerLabel="Leesteken. "
+      >
         Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
-      </li>
-      <li className="nl-unordered-list__item">
-        <span className="nl-unordered-list__marker">
-          <span aria-hidden="true">
-            <Icon>
-              <ExampleIconPointFilled />
-            </Icon>
-          </span>
-          <span className="nl-unordered-list__marker-label">Leesteken.&nbsp;</span>
-        </span>
+      </UnorderedListItem>
+      <UnorderedListItem
+        marker={
+          <Icon>
+            <ExampleIconPointFilled />
+          </Icon>
+        }
+        markerLabel="Leesteken. "
+      >
         Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
-      </li>
-    </ul>
+      </UnorderedListItem>
+    </UnorderedList>
   ),
   parameters: {
+    testResult: {
+      fail: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        'ece8f667-c222-47ee-acb2-a1e85a19df90',
+        '9eb6cc6b-d7a6-437f-90c4-25c0d45b5205',
+      ],
+    },
     docs: {
       description: {
         story: `Bezoekers zien een lijst, maar screenreadergebruikers krijgen niet te horen dat dit een ongeordende lijst is. De items lijken als een groep bij elkaar te horen, maar zonder de juiste semantiek is niet duidelijk dat het om een ongeordende lijst gaat.
@@ -130,6 +152,7 @@ De React-component zet \`role="list"\` automatisch; deze fout ontstaat alleen bi
 
 export const UnorderedListTabIndex: Story = {
   name: 'Fout: Unordered List met HTML-attribuut tabindex',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <UnorderedList {...args}>
       <UnorderedListItem>
@@ -143,6 +166,9 @@ export const UnorderedListTabIndex: Story = {
   ),
   args: { tabIndex: 0 },
   parameters: {
+    testResult: {
+      fail: [WCAG22_243_FOCUS_ORDER],
+    },
     docs: {
       description: {
         story: `Bezoekers die met het toetsenbord navigeren komen onbedoeld in de focusvolgorde van een lijst terecht, terwijl een lijst niet interactief is. Dat voelt onlogisch en verwart de navigatie.
@@ -155,6 +181,7 @@ Het probleem ontstaat omdat een niet-interactief element via het HTML-attribuut 
 
 export const UnorderedListEmojiNoAlt: Story = {
   name: 'Fout: Unordered List met Unicode emoji Custom Marker zonder toegankelijk alternatief',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <UnorderedList {...args}>
       <UnorderedListItem marker="👁️‍🗨️">
@@ -166,6 +193,9 @@ export const UnorderedListEmojiNoAlt: Story = {
     </UnorderedList>
   ),
   parameters: {
+    testResult: {
+      fail: [WCAG22_111_NON_TEXT_CONTENT],
+    },
     docs: {
       description: {
         story: `Bezoekers zien een emoji als marker, maar screenreadergebruikers krijgen geen duidelijke boodschap over wat die marker betekent. Hierdoor voelt de lijst minder logisch en kunnen de items moeilijker worden begrepen. Visueel is de marker duidelijk, maar de informatie over de marker is niet toegankelijk.
@@ -178,6 +208,7 @@ Het probleem ontstaat omdat de emoji als marker is gebruikt zonder toegankelijke
 
 export const UnorderedListEmojiAltInCssContent: Story = {
   name: 'Fout: Unordered List met Unicode emoji Custom Marker via CSS-eigenschap content',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <UnorderedList {...args} className="nl-unordered-list--example-emoji-marker">
       <UnorderedListItem>
@@ -190,6 +221,9 @@ export const UnorderedListEmojiAltInCssContent: Story = {
     </UnorderedList>
   ),
   parameters: {
+    testResult: {
+      fail: [WCAG22_111_NON_TEXT_CONTENT],
+    },
     docs: {
       description: {
         story: `Bezoekers zien een emoji als marker. Screenreaders lezen tekst uit de CSS-eigenschap \`content\` niet allemaal op dezelfde manier voor: de ene screenreader leest de naam van de emoji voor, zoals "oog in tekstballon", de andere slaat de marker over. De boodschap van de marker is daardoor niet voor iedereen betrouwbaar beschikbaar, en de tekst kan niet worden vertaald of gekopieerd.
@@ -202,6 +236,7 @@ Het probleem ontstaat omdat de marker via de CSS-eigenschap \`content\` is toege
 
 export const UnorderedListListStyleImage: Story = {
   name: 'Fout: Unordered List met Custom Marker via CSS-eigenschap list-style-image en pseudo-element marker',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <UnorderedList {...args} className="nl-unordered-list--example-image-marker">
       <UnorderedListItem>Minimaal 10 karakters lang.</UnorderedListItem>
@@ -210,6 +245,9 @@ export const UnorderedListListStyleImage: Story = {
     </UnorderedList>
   ),
   parameters: {
+    testResult: {
+      fail: [WCAG22_111_NON_TEXT_CONTENT],
+    },
     docs: {
       description: {
         story: `Bezoekers zien een afbeelding als marker, maar screenreadergebruikers krijgen geen duidelijke boodschap over wat die marker betekent. Een afbeelding uit de CSS-eigenschap \`list-style-image\` heeft geen alternatieve tekst. Hierdoor voelt de lijst minder logisch en kunnen de items moeilijker worden begrepen. Visueel is de marker duidelijk, maar de informatie over de marker is niet toegankelijk.
@@ -222,6 +260,7 @@ Het probleem ontstaat omdat de marker via de CSS-eigenschap \`list-style-image\`
 
 export const UnorderedListCounterContent: Story = {
   name: 'Fout: Unordered List met Custom Marker via CSS-eigenschappen counter-reset en counter-increment in CSS-eigenschap content',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <UnorderedList {...args} className="nl-unordered-list--example-counter-marker">
       <UnorderedListItem>
@@ -246,6 +285,7 @@ Het probleem ontstaat omdat de tekst met de CSS-eigenschappen \`counter-reset\` 
 
 export const UnorderedListSVGNotAccessible: Story = {
   name: "Fout: Unordered List met SVG's als leestekens zonder toegankelijke implementatie",
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <UnorderedList {...args}>
       <UnorderedListItem
@@ -278,6 +318,9 @@ export const UnorderedListSVGNotAccessible: Story = {
     </UnorderedList>
   ),
   parameters: {
+    testResult: {
+      fail: [WCAG22_111_NON_TEXT_CONTENT],
+    },
     docs: {
       description: {
         story: `Bezoekers zien een afbeelding als marker, maar deze bevat geen alternatieve tekst en wordt daardoor niet voorgelezen voor screenreadergebruikers. Hierdoor voelt de lijst minder logisch en kunnen de items moeilijker worden begrepen. Visueel is de marker duidelijk, maar de informatie over de marker is niet toegankelijk.
@@ -292,6 +335,7 @@ Dit kan via een zichtbare tekst, een visueel verstopte tekst of het WAI-ARIA-att
 
 export const UnorderedListInformativeIconBadAlt: Story = {
   name: 'Fout: Unordered List met Custom Marker met informatief icoon met ontoegankelijke tekst',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <UnorderedList {...args}>
       <UnorderedListItem
@@ -327,6 +371,9 @@ export const UnorderedListInformativeIconBadAlt: Story = {
     </UnorderedList>
   ),
   parameters: {
+    testResult: {
+      fail: [WCAG22_111_NON_TEXT_CONTENT],
+    },
     docs: {
       description: {
         story: `Bezoekers zien een informatief icoon als marker, maar screenreadergebruikers krijgen een ontoegankelijke boodschap over wat die marker betekent. Hierdoor voelt de lijst minder logisch en kunnen de items moeilijker worden begrepen. Visueel is de marker duidelijk, maar de informatie over de marker is niet toegankelijk.

@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { Icon } from '@nl-design-system-candidate/icon-react';
 import { IconPointFilled as ExampleIcon } from '@tabler/icons-react';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { createRef, type ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { UnorderedList, UnorderedListItem, type UnorderedListProps } from './unordered-list';
@@ -59,16 +59,34 @@ describe('Unordered List', () => {
       const element = container.querySelector('ul');
       expect(element).toBeInTheDocument();
     });
-    it('always has the HTML-attribute `role="list"`', () => {
+    it('includes the HTML-attribute `role="list"` on the HTML-element `ul` by default`', () => {
       const { container } = renderList();
       const element = container.querySelector('ul');
       expect(element).toHaveAttribute('role', 'list');
     });
-    it('does not allow overriding the HTML-attribute `role`', () => {
-      // @ts-expect-error: `role` is not configurable
+    it('has the ARIA role `list`', () => {
+      renderList();
+      const element = screen.getByRole('list');
+      expect(element).toBeInTheDocument();
+    });
+    it('allows removing the HTML-attribute `role`', () => {
+      // With great power comes great responsibility.
+      // But if you insist on keeping your HTML minimal, it is possible to keep things accessible.
+      const { container } = renderList({ role: undefined });
+      const element = container.querySelector('ul');
+      expect(element).not.toHaveAttribute('role');
+    });
+    it('has the ARIA role `list` even when `role="list"` is omitted`', () => {
+      // It only fails to be recognized as a list in WebKit browsers with `list-style: none`,
+      // but that scenario cannot be tested in this test environment.
+      renderList({ role: undefined });
+      const element = screen.getByRole('list');
+      expect(element).toBeInTheDocument();
+    });
+    it('allows overriding the HTML-attribute `role`', () => {
       const { container } = renderList({ role: 'presentation' });
       const element = container.querySelector('ul');
-      expect(element).toHaveAttribute('role', 'list');
+      expect(element).toHaveAttribute('role', 'presentation');
     });
     it('supports forwarding the HTML-attribute `hidden` to the underlying HTML-element `ul`', () => {
       const { container } = renderList({ hidden: true });
@@ -234,6 +252,25 @@ describe('Unordered List Custom Marker when `marker` is provided', () => {
         const element = container.querySelector('.nl-unordered-list__marker');
         expect(element).toBeInTheDocument();
         expect(element?.localName).toBe('span');
+      });
+
+      it('adds `nl-unordered-list__marker-content` class by default', () => {
+        const { container } = renderList({}, <UnorderedListItem marker={markerIcon}>Item 1</UnorderedListItem>);
+        const markerContentElement = container.querySelector('.nl-unordered-list__marker-content');
+        expect(markerContentElement).toBeInTheDocument();
+      });
+
+      it('renders `nl-unordered-list__marker-content` inside `nl-unordered-list__marker`', () => {
+        const { container } = renderList({}, <UnorderedListItem marker={markerIcon}>Item 1</UnorderedListItem>);
+        const element = container.querySelector('.nl-unordered-list__marker');
+        const markerContentElement = element?.querySelector('.nl-unordered-list__marker-content');
+        expect(markerContentElement).toBeInTheDocument();
+      });
+
+      it('the content of the marker is part of the accessibility tree', () => {
+        const { container } = renderList({}, <UnorderedListItem marker="Checked. ">Buy flour.</UnorderedListItem>);
+        const element = container.querySelector('.nl-unordered-list__item');
+        expect(element).toHaveTextContent('Checked. Buy flour.');
       });
 
       it('has the HTML-attribute `aria-hidden="true"` on the icon wrapper `span`', () => {

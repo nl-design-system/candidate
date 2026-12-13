@@ -33,11 +33,11 @@
     -1 * (var(--nl-unordered-list-padding-inline-start) + var(--nl-unordered-list-item-padding-inline-start))
   );
   vertical-align: top;
+}
 
-  // Prevent the icon wrapper's line box from affecting vertical centering.
-  > * {
-    display: flex;
-  }
+@mixin nl-unordered-list__marker-content {
+  // Prevent the icon wrapper's line box from affecting vertical centering using `display: flex`.
+  display: flex;
 }
 
 @mixin nl-unordered-list__marker-label {
@@ -55,8 +55,7 @@
   white-space: nowrap !important;
 }
 
-// An empty string hides the native marker like `none`, but WebKit only removes list semantics for `none`.
-// This keeps the list recognizable for assistive technology even when `role="list"` is missing.
 @mixin nl-unordered-list__item--custom-marker {
-  list-style-type: "";
+  // Hide the browser default marker for this list item. Instead only show the custom marker.
+  list-style-type: none;
 }

@@ -19,12 +19,14 @@ import '../../components-css/unordered-list-css/src/unordered-list.scss';
 import '../../components-css/unordered-list-css/src/test.scss';
 import { Icon } from '../../components-react/icon-react/src/icon';
 import { Link } from '../../components-react/link-react/src/link';
-import { Paragraph } from '../../components-react/paragraph-react/src/paragraph';
 import packageJSON from '../../components-react/unordered-list-react/package.json';
 import { UnorderedList, UnorderedListItem } from '../../components-react/unordered-list-react/src/unordered-list';
 import componentMarkdown from '../../docs/unordered-list-docs/docs/component.md?raw';
 import reactMeta from '../../docs/unordered-list-docs/stories/unordered-list.react.meta';
 import tokens from '../../tokens/unordered-list-tokens/tokens.json';
+import acceptanceCriteria from '../../docs/unordered-list-docs/docs/acceptance-criteria';
+import commonAcceptanceCriteria from '@nl-design-system-candidate/storybook-shared/src/common-acceptance-criteria';
+import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import { CustomDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 import {
   LargeLetterSpacingDecorator,
@@ -98,6 +100,7 @@ const meta = {
     subcomponents: { UnorderedListItem },
     decorators: ExampleBodyTextDecorator,
     parameters: {
+      acceptanceCriteriaList: [...acceptanceCriteria, ...commonAcceptanceCriteria],
       docs: {
         components: {
           DocsStory: CustomDocsStory,
@@ -193,6 +196,7 @@ type Story = StoryObj<typeof meta>;
 
 export const UnorderedListDefault: Story = {
   name: 'Unordered List',
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <UnorderedList {...args}>
       <UnorderedListItem>
@@ -205,6 +209,24 @@ export const UnorderedListDefault: Story = {
     </UnorderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: [
+        'e37fec20-6015-4977-ae26-5f67804939cc',
+        '4d698c0b-a33e-4044-a91e-caf7a244556f',
+        'e68c397e-a550-4223-b9ce-8de526faeb8d',
+        '5808be5f-7593-42d8-88e3-d2e83b4ed3d6',
+        'c4a1e6ca-866d-41ec-a48f-9081856f2c05',
+        '9eb6cc6b-d7a6-437f-90c4-25c0d45b5205',
+
+        // Common
+        'b5dc4cd8-3461-471d-8d70-37f4da0ab55e',
+        'b459074a-2b78-4f0a-9c7f-dad68f1afafa',
+        'e7c5e770-08ab-4882-a3ce-6b5da83e0c5f',
+        '333cbdb6-d00b-4355-a941-2562a0a4d421',
+        'a6ca0513-75c5-49fe-a7c6-34fdf3eeba04',
+        '3957fce1-4f9c-4779-b49b-c1df15c47b0f',
+      ],
+    },
     docs: {
       description: {
         story:
@@ -246,6 +268,7 @@ export const UnorderedListDefault: Story = {
 
 export const UnorderedListNestedUnorderedList: Story = {
   name: 'Unordered List met geneste Unordered List',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <UnorderedList {...args}>
@@ -260,6 +283,9 @@ export const UnorderedListNestedUnorderedList: Story = {
     </UnorderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      notApplicable: ['a897be30-519a-4df5-8541-f95d714a5721'],
+    },
     docs: {
       description: {
         story:
@@ -301,6 +327,7 @@ export const UnorderedListNestedUnorderedList: Story = {
 
 export const UnorderedListNestedOrderedList: Story = {
   name: 'Unordered List met geneste Ordered List',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <UnorderedList {...args}>
@@ -358,6 +385,7 @@ export const UnorderedListNestedOrderedList: Story = {
 
 export const UnorderedListThreeLevelsNesting: Story = {
   name: 'Unordered List van drie niveaus',
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   render: (args) => (
     <UnorderedList {...args}>
@@ -434,6 +462,9 @@ export const UnorderedListLangDir: Story = {
     </UnorderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['a2ad685b-4261-42f1-8f94-eb213391bfa2'],
+    },
     docs: {
       description: {
         story: `Een ongeordende lijst die rechts-naar-links wordt weergegeven met Arabische tekst.
@@ -533,6 +564,7 @@ De taal van de lijst wordt ingesteld op Arabisch via het HTML-attribuut \`lang="
 export const UnorderedListCustomMarkerNoLabel: Story = {
   name: 'Unordered List met Custom Marker zonder toegankelijke tekst die visueel verborgen is',
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <UnorderedList {...args}>
       <UnorderedListItem
@@ -556,6 +588,9 @@ export const UnorderedListCustomMarkerNoLabel: Story = {
     </UnorderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['46e208fb-c7fa-4811-a16d-6f0c6c1fd048'],
+    },
     docs: {
       description: {
         story: `Een ongeordende lijst met een icoon als marker. Het icoon is verborgen voor hulpsoftware. Het icoon is decoratief, dus er is geen betekenis van de marker die aan screenreadergebruikers aangeboden hoeft te worden.`,
@@ -597,6 +632,7 @@ export const UnorderedListCustomMarkerNoLabel: Story = {
 export const UnorderedListCustomMarkerLabel: Story = {
   name: 'Unordered List met Custom Marker en toegankelijke tekst die visueel verborgen is',
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <UnorderedList {...args}>
       <UnorderedListItem
@@ -663,6 +699,7 @@ export const UnorderedListCustomMarkerLabel: Story = {
 export const UnorderedListCustomMarkerInformativeIconAccessible: Story = {
   name: 'Unordered List met Custom Marker met informatief icoon met alternatieve tekst',
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <UnorderedList {...args}>
       <UnorderedListItem
@@ -728,6 +765,7 @@ export const UnorderedListCustomMarkerInformativeIconAccessible: Story = {
 export const UnorderedListHidden: Story = {
   name: 'Unordered List verstopt via HTML-attribuut hidden',
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   render: (args) => (
     <UnorderedList {...args} hidden>
       <UnorderedListItem>Paspoortfoto, niet ouder dan 6 maanden</UnorderedListItem>
@@ -736,6 +774,9 @@ export const UnorderedListHidden: Story = {
     </UnorderedList>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['c94c4733-5390-4412-8e68-64d4500f0a07'],
+    },
     docs: {
       description: {
         story:
@@ -784,6 +825,7 @@ export const UnorderedListDirParentOnly: Story = {
       <UnorderedListItem>انتظار التأكيد</UnorderedListItem>
     </UnorderedList>
   ),
+  globals: { lang: 'nl', dir: 'ltr' },
   args: {},
   parameters: {
     docs: {
@@ -837,6 +879,7 @@ export const UnorderedListNLHTMLAll: Story = {
     </div>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -890,6 +933,7 @@ export const UnorderedListNLHTMLUnorderedList: Story = {
     </div>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -947,6 +991,7 @@ export const UnorderedListAlternativeHTMLDivs: Story = {
     </div>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1003,6 +1048,7 @@ export const UnorderedListAlternativeHTMLSpans: Story = {
     </span>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1059,6 +1105,7 @@ export const UnorderedListHTMLParagraphsInListItem: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1114,6 +1161,7 @@ export const UnorderedListNLParagraphsInListItem: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1173,6 +1221,7 @@ export const UnorderedListColumnLayout: Story = {
     </div>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1228,6 +1277,7 @@ export const UnorderedListLongItemAcrossColumns: Story = {
     </div>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1284,7 +1334,11 @@ export const UnorderedListHorizontalScrollMobile: Story = {
       </div>
     ),
   ],
-  globals: { viewport: { value: 'phone' } },
+  globals: {
+    lang: 'nl',
+    dir: 'ltr',
+    viewport: { value: 'phone' },
+  },
   render: (args) => (
     <UnorderedList {...args}>
       <UnorderedListItem>
@@ -1360,8 +1414,8 @@ Toetsenbordgebruikers kunnen het scrollgebied bereiken met de Tab-toets en daarn
   },
 };
 
-export const UnorderedListRichTextEditorParagraph: Story = {
-  name: 'Unordered List in Rich Text Editor met HTML-elementen p',
+export const UnorderedListVanillaHtmlParagraph: Story = {
+  name: 'Unordered List in vanilla HTML met HTML-elementen p',
   render: () => (
     <div className="nl-html nl-html--all">
       <ul role="list">
@@ -1375,6 +1429,7 @@ export const UnorderedListRichTextEditorParagraph: Story = {
     </div>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1415,8 +1470,8 @@ export const UnorderedListRichTextEditorParagraph: Story = {
   },
 };
 
-export const UnorderedListRichTextEditorNLParagraph: Story = {
-  name: 'Unordered List in Rich Text Editor met NL Paragraph-componenten',
+export const UnorderedListVanillaHtmlNLParagraph: Story = {
+  name: 'Unordered List in vanilla HTML met NL Paragraph-componenten',
   render: () => (
     <div className="nl-html nl-html--all">
       <ul role="list">
@@ -1430,6 +1485,7 @@ export const UnorderedListRichTextEditorNLParagraph: Story = {
     </div>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1470,8 +1526,8 @@ export const UnorderedListRichTextEditorNLParagraph: Story = {
   },
 };
 
-export const UnorderedListRichTextEditorNested: Story = {
-  name: 'Unordered List in Rich Text Editor met meerdere niveaus',
+export const UnorderedListVanillaHtmlNested: Story = {
+  name: 'Unordered List in vanilla HTML met meerdere niveaus',
   render: () => (
     <div className="nl-html nl-html--all">
       <ul role="list">
@@ -1496,6 +1552,7 @@ export const UnorderedListRichTextEditorNested: Story = {
     </div>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1544,6 +1601,7 @@ export const UnorderedListCentered: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1597,7 +1655,11 @@ export const UnorderedListIncreasedTextSpacing: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['6548b182-7d74-4b17-93df-1b19c5b48c74'],
+    },
     docs: {
       // De decorator zet stijlen op `:root`; in een eigen iframe blijven die binnen deze story op de docs-pagina.
       story: { inline: false, iframeHeight: 240 },
@@ -1657,7 +1719,11 @@ export const UnorderedList200PercentZoom: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['6d53fdd9-19b4-4fb4-83a6-787504f4f62d', '85f1fe6f-1eb3-4d68-b5a3-c79def30d46d'],
+    },
     docs: {
       // De decorator zet stijlen op `:root`; in een eigen iframe blijven die binnen deze story op de docs-pagina.
       story: { inline: false, iframeHeight: 240 },
@@ -1710,6 +1776,7 @@ export const UnorderedListForcedColors: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1761,6 +1828,7 @@ export const UnorderedListOneItem: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1838,6 +1906,7 @@ export const UnorderedListSoManyItems: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1891,6 +1960,7 @@ export const UnorderedListVeryLargeScreen: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -1947,6 +2017,7 @@ export const UnorderedListLinkInItem: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -2020,6 +2091,7 @@ export const UnorderedListTableInItem: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -2071,6 +2143,7 @@ export const UnorderedListCssResetFull: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -2121,6 +2194,7 @@ export const UnorderedListCssResetComponent: Story = {
     </ul>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -2172,6 +2246,7 @@ export const UnorderedListCssResetTheme: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -2237,6 +2312,7 @@ export const UnorderedListInvalidCssValues: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {
@@ -2287,6 +2363,7 @@ export const UnorderedListNoMarkers: Story = {
     </UnorderedList>
   ),
   args: {},
+  globals: { lang: 'nl', dir: 'ltr' },
   parameters: {
     docs: {
       description: {

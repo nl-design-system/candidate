@@ -1,15 +1,14 @@
 import { clsx } from 'clsx';
 import { forwardRef, type HTMLAttributes, type LiHTMLAttributes, type ReactNode } from 'react';
 
-// `role` is not configurable: the component always sets `role="list"`.
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface UnorderedListProps extends Omit<HTMLAttributes<HTMLUListElement>, 'role'> {}
+export interface UnorderedListProps extends HTMLAttributes<HTMLUListElement> {}
 
 export const UnorderedList = forwardRef<HTMLUListElement, UnorderedListProps>((props, forwardedRef) => {
   const { children, className, ...restProps } = props;
 
   return (
-    <ul className={clsx('nl-unordered-list', className)} ref={forwardedRef} {...restProps} role="list">
+    <ul className={clsx('nl-unordered-list', className)} ref={forwardedRef} role="list" {...restProps}>
       {children}
     </ul>
   );
@@ -36,7 +35,9 @@ export const UnorderedListMarker = forwardRef<HTMLSpanElement, UnorderedListMark
 
   return (
     <span className={clsx('nl-unordered-list__marker', className)} ref={forwardedRef} {...restProps}>
-      <span aria-hidden="true">{children}</span>
+      <span className="nl-unordered-list__marker-content" aria-hidden={label ? 'true' : undefined}>
+        {children}
+      </span>
       {label && <span className="nl-unordered-list__marker-label">{labelWithSpace}</span>}
     </span>
   );
@@ -44,9 +45,9 @@ export const UnorderedListMarker = forwardRef<HTMLSpanElement, UnorderedListMark
 
 UnorderedListMarker.displayName = 'UnorderedListMarker';
 
-// A decorative custom marker may go without a label, but a label is meaningless without a marker.
+// You cannot have a `markerLabel` without a `marker`.
 type UnorderedListItemMarkerProps =
-  | { marker?: undefined; markerLabel?: undefined }
+  | { marker?: never; markerLabel?: never }
   | { marker: ReactNode; markerLabel?: ReactNode };
 
 export type UnorderedListItemProps = LiHTMLAttributes<HTMLLIElement> & {} & UnorderedListItemMarkerProps;
