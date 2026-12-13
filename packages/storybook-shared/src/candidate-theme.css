@@ -33,7 +33,6 @@ These component tokens can be removed once this pull request https://github.com/
   --nl-ordered-list-item-margin-block-end: var(--basis-space-block-sm);
   --nl-ordered-list-item-padding-inline-start: var(--basis-space-inline-md);
   --nl-ordered-list-marker-color: var(--nl-ordered-list-color);
-  --nl-unordered-list-color: var(--nl-ordered-list-color);
   --nl-unordered-list-color: var(--basis-color-default-color-document);
   --nl-unordered-list-font-family: var(--basis-text-font-family-default);
   --nl-unordered-list-font-size: var(--basis-text-font-size-md);
