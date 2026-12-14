@@ -37,18 +37,24 @@ Dit zijn de acceptatiecriteria welke HTML-elementen en HTML-attributen het beste
 #### Must Have elementen
 
 - De Ordered List is opgemaakt met het `ol` HTML-element.
-- De Ordered List bevat één of meer `li` HTML-elementen.
-- De Ordered List Custom Marker is verborgen voor hulptechnologieën met het `aria-hidden="true"` HTML-attribuut.
+- De Ordered List bevat één of meer Ordered List Items.
+- De Ordered List Item is opgemaakt met het `li` HTML-element.
+- De Ordered List Custom Marker is opgemaakt met het `span` HTML-element.
+- De Ordered List Custom Marker bevat één Ordered List Custom Marker Content.
+- De Ordered List Custom Marker Content is opgemaakt met het `span` HTML-element.
+- De Ordered List Custom Marker Content bevat inhoud volgens de acceptatiecriteria van de Icon component.
+- De Ordered List Custom Marker Label is opgemaakt met het `span` HTML-element.
 
 #### Could Have elementen
 
 - De Ordered List Item mag een inhoud bevatten in de vorm van een `p` HTML-element.
 - De Ordered List Item mag een inhoud bevatten in de vorm van [phrasing content](https://html.spec.whatwg.org/multipage/dom.html#phrasing-content).
-- De Ordered List Item mag een geneste Ordered List bevatten in de vorm van een `ol` HTML-element.
-- De Ordered List Item mag een geneste Unordered List bevatten in de vorm van een `ul` HTML-element.
-- De Ordered List Item mag een Ordered List Custom Marker bevatten in de vorm van een `span` HTML-element.
-- De Ordered List Custom Marker mag een informatief label bevatten in de vorm van een `span` HTML-element met een tekstuele inhoud die visueel verborgen is maar beschikbaar blijft voor hulptechnologieën.
-- De inhoud van de Ordered List Custom Marker volgt de acceptatiecriteria van de Icon component in de vorm van een informatieve Icon met een beschrijvende alternatieve tekst.
+- De Ordered List Item mag een geneste Ordered List bevatten.
+- De Ordered List Item mag een geneste Unordered List bevatten.
+- De Ordered List Item mag een Ordered List Custom Marker bevatten.
+- De Ordered List Custom Marker mag een Ordered List Custom Marker Label bevatten.
+- De Ordered List Custom Marker Content mag een inhoud bevatten in de vorm van [phrasing content](https://html.spec.whatwg.org/multipage/dom.html#phrasing-content).
+- De Ordered List Custom Marker Label mag een inhoud bevatten in de vorm van [phrasing content](https://html.spec.whatwg.org/multipage/dom.html#phrasing-content).
 
 ### Welke HTML-attributen het beste zijn voor deze component
 
@@ -66,6 +72,8 @@ Dit zijn de acceptatiecriteria welke HTML-elementen en HTML-attributen het beste
 - De Ordered List accepteert het `type` HTML-attribuut met de waarde `A` om de lijst te nummeren met hoofdletters (`A`, `B`, `C`, ...).
 - De Ordered List accepteert het `type` HTML-attribuut met de waarde `i` om de lijst te nummeren met kleine Romeinse cijfers (`i`, `ii`, `iii`, ...).
 - De Ordered List accepteert het `type` HTML-attribuut met de waarde `I` om de lijst te nummeren met hoofdletters Romeinse cijfers (`I`, `II`, `III`, ...).
+- De Ordered List Custom Marker Content met Ordered List Custom Marker Label is verborgen voor hulptechnologieën met het `aria-hidden="true"` HTML-attribuut.
+- De Ordered List Custom Marker Content zonder Ordered List Custom Marker Label zorgt voor een informatieve tekstuele inhoud die visueel verborgen is maar beschikbaar blijft voor hulptechnologieën.
 
 ### Alternatieve HTML
 
@@ -103,6 +111,7 @@ Voor de HTML component:
 - Element classes:
   - `nl-ordered-list__item`
   - `nl-ordered-list__marker` voor `::marker` als mixin en voor Custom Marker als class
+  - `nl-ordered-list__marker-content`
   - `nl-ordered-list__marker-label`
 
 - HTML classes:
@@ -114,24 +123,25 @@ Voor de HTML component:
 
 #### Geldige combinaties van CSS classes
 
-| Configuratie                    | Geldig | Opmerking                                                     |
-| ------------------------------- | :----: | ------------------------------------------------------------- |
-| `nl-ordered-list`               |   ✅   |                                                               |
-| `nl-ordered-list__item`         |   ✅   | Gebruik als child van `nl-ordered-list`.                      |
-| `nl-ordered-list__marker`       |   ✅   | Gebruik een Custom Marker binnen een `nl-ordered-list__item`. |
-| `nl-ordered-list__marker-label` |   ✅   | Gebruik als child van `nl-ordered-list__marker`.              |
+| Configuratie                      | Geldig | Opmerking                                                     |
+| --------------------------------- | :----: | ------------------------------------------------------------- |
+| `nl-ordered-list`                 |   ✅   |                                                               |
+| `nl-ordered-list__item`           |   ✅   | Gebruik als child van `nl-ordered-list`.                      |
+| `nl-ordered-list__marker`         |   ✅   | Gebruik een Custom Marker binnen een `nl-ordered-list__item`. |
+| `nl-ordered-list__marker-label`   |   ✅   | Gebruik als child van `nl-ordered-list__marker`.              |
+| `nl-ordered-list__marker-content` |   ✅   | Gebruik als child van `nl-ordered-list__marker`.              |
 
-## React API
+### React API
 
-### OrderedList
+#### OrderedList
 
-#### OrderedList extends
+##### OrderedList extends
 
 Extends `OlHTMLAttributes<HTMLOListElement>` voor standaard HTML-attributen en events van een HTML `ol` element.
 
 Alle standaard HTML-attributen en events worden doorgestuurd naar het onderliggende `ol` HTML-element.
 
-#### OrderedList properties
+##### OrderedList properties
 
 De volgende props worden expliciet ondersteund:
 
@@ -142,15 +152,44 @@ De volgende props worden expliciet ondersteund:
 | `ref`       | `Ref<HTMLOListElement>`              | -       | nee       | Ref naar het onderliggende `ol` HTML-element.                                               |
 | `restProps` | `OlHTMLAttributes<HTMLOListElement>` | -       | nee       | Overige standaard HTML-attributen en events worden doorgestuurd naar het `ol` HTML-element. |
 
-### OrderedListItem
+#### OrderedListMarker
 
-#### OrderedListItem extends
+##### OrderedListMarker extends
+
+Extends `<HTMLSpanElement>` voor standaard HTML-attributen en events van een HTML `span` element.
+
+Alle standaard HTML-attributen en events worden doorgestuurd naar het onderliggende `span` HTML-element.
+
+##### OrderedListMarker properties
+
+De volgende props worden expliciet ondersteund:
+
+| Prop        | Type                              | Default | Verplicht | Omschrijving                                                                                  |
+| ----------- | --------------------------------- | ------- | --------- | --------------------------------------------------------------------------------------------- |
+| `children`  | `ReactNode`                       | -       | nee       | De inhoud van de component.                                                                   |
+| `label`     | `ReactNode`                       | -       | nee       | Toegankelijke naam voor de component.                                                         |
+| `className` | `string`                          | -       | nee       | Extra CSS classes naast `nl-ordered-list__marker`.                                            |
+| `ref`       | `Ref<HTMLSpanElement>`            | -       | nee       | Ref naar het onderliggende `span` HTML-element.                                               |
+| `restProps` | `HTMLAttributes<HTMLSpanElement>` | -       | nee       | Overige standaard HTML-attributen en events worden doorgestuurd naar het `span` HTML-element. |
+
+##### Geldige combinaties van React OrderedListMarker properties
+
+| Configuratie                                                     | Geldig | Opmerking                                                               |
+| ---------------------------------------------------------------- | :----: | ----------------------------------------------------------------------- |
+| `<OrderedListMarker><Icon label="Stap 1" /></OrderedListMarker>` |   ✅   | Een Custom Marker waar de `children` voor een toegankelijke naam zorgt. |
+| `<OrderedListMarker label="Stap 1"><Icon /></OrderedListMarker>` |   ✅   | Een Custom Marker waar de `label` voor een toegankelijke naam zorgt.    |
+| `<OrderedListMarker><Icon /></OrderedListMarker>`                |   ❌   | Een Custom Marker moet een toegankelijke naam hebben.                   |
+| `<OrderedListMarker label="Stap 1"></OrderedListMarker>`         |   ❌   | `label` heeft alleen betekenis wanneer ook `children` is opgegeven.     |
+
+#### OrderedListItem
+
+##### OrderedListItem extends
 
 Extends `LiHTMLAttributes<HTMLLIElement>` voor standaard HTML-attributen en events van een HTML `li` element.
 
 Alle standaard HTML-attributen en events worden doorgestuurd naar het onderliggende `li` HTML-element.
 
-#### OrderedListItem properties
+##### OrderedListItem properties
 
 De volgende props worden expliciet ondersteund:
 
@@ -163,10 +202,11 @@ De volgende props worden expliciet ondersteund:
 | `ref`         | `Ref<HTMLLIElement>`              | -       | nee       | Ref naar het onderliggende `li` HTML-element.                                               |
 | `restProps`   | `LiHTMLAttributes<HTMLLIElement>` | -       | nee       | Overige standaard HTML-attributen en events worden doorgestuurd naar het `li` HTML-element. |
 
-#### Geldige combinaties van React OrderedListItem properties
+##### Geldige combinaties van React OrderedListItem properties
 
-| Configuratie                                                                     | Geldig | Opmerking                                                               |
-| -------------------------------------------------------------------------------- | :----: | ----------------------------------------------------------------------- |
-| `<OrderedListItem marker={<Icon />} markerLabel="Stap 1">Item</OrderedListItem>` |   ✅   | Een Custom Marker moet een toegankelijke naam hebben.                   |
-| `<OrderedListItem marker={<Icon />}>Item</OrderedListItem>`                      |   ❌   | `markerLabel` is verplicht wanneer een Custom Marker wordt gebruikt.    |
-| `<OrderedListItem markerLabel="Stap 1">Item</OrderedListItem>`                   |   ❌   | `markerLabel` heeft alleen betekenis wanneer ook `marker` is opgegeven. |
+| Configuratie                                                                     | Geldig | Opmerking                                                                  |
+| -------------------------------------------------------------------------------- | :----: | -------------------------------------------------------------------------- |
+| `<OrderedListItem marker={<Icon label="Stap 1" />Item</OrderedListItem>`         |   ✅   | Een Custom Marker waar de `marker` voor een toegankelijke naam zorgt.      |
+| `<OrderedListItem marker={<Icon />} markerLabel="Stap 1">Item</OrderedListItem>` |   ✅   | Een Custom Marker waar de `markerLabel` voor een toegankelijke naam zorgt. |
+| `<OrderedListItem marker={<Icon />}>Item</OrderedListItem>`                      |   ❌   | Een Custom Marker moet een toegankelijke naam hebben.                      |
+| `<OrderedListItem markerLabel="Stap 1">Item</OrderedListItem>`                   |   ❌   | `markerLabel` heeft alleen betekenis wanneer ook `marker` is opgegeven.    |

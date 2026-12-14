@@ -8,7 +8,7 @@ const meta = {
   argTypes: {
     nlOrderedList: {
       name: 'nl-ordered-list',
-      description: 'De basis class van de component.',
+      description: 'De basis class van de component, op het HTML-element `ol`.',
       control: false,
       type: { name: 'other', value: 'string', required: true },
       table: {
@@ -29,7 +29,17 @@ const meta = {
     nlOrderedListMarker: {
       name: 'nl-ordered-list__marker',
       description:
-        'De Custom Marker, op een HTML-element `span` als direct child van het item. Het item verbergt dan het standaard nummer. Het icoon erin is verborgen voor hulpsoftware met het HTML-attribuut `aria-hidden="true"`.',
+        'De class voor de marker van het item, op een HTML-element `span` als direct child van het item. Het item verbergt dan de standaard nummering.',
+      control: false,
+      table: {
+        category: CLASSES,
+        type: { summary: undefined },
+      },
+    },
+    nlOrderedListMarkerContent: {
+      name: 'nl-ordered-list__marker-content',
+      description:
+        'De class voor de marker content, op een HTML-element `span` als direct child van de marker. Wanneer de marker geen label bevat, wordt de content verborgen voor hulpsoftware met het HTML-attribuut `aria-hidden="true"`.',
       control: false,
       table: {
         category: CLASSES,
@@ -39,7 +49,7 @@ const meta = {
     nlOrderedListMarkerLabel: {
       name: 'nl-ordered-list__marker-label',
       description:
-        'De visueel verborgen tekst van de Custom Marker, op een HTML-element `span`. Verplicht bij een Custom Marker.',
+        'De class voor de marker label met visueel verborgen tekst, op een HTML-element `span` als direct child van de marker. Verplicht wanneer de inhoud van de marker content niet de toegankelijke naam verzorgt.',
       control: false,
       table: {
         category: CLASSES,
@@ -55,7 +65,6 @@ const meta = {
         type: { summary: undefined },
       },
     },
-    // TODO: Ontwikkelfase: aanvullen adhv acceptance-criteria
   },
   component: (props) => <OrderedList {...props} />,
 } satisfies Meta;

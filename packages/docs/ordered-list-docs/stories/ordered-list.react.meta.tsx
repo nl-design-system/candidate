@@ -20,7 +20,6 @@ const meta = {
         },
       },
     },
-    // TODO: Ontwikkelfase: moet de children verstopt? Doe dan `children: { table: { disable: true } }`
     children: {
       control: false,
       description: 'De inhoud van de lijst, doorgaans één of meer `OrderedListItem` componenten.',

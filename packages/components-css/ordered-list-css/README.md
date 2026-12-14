@@ -53,7 +53,7 @@ If you use SCSS:
 | `.nl-ordered-list__item`           | The list item class. Use it on each `<li>` element.                                                                                       |
 | `.nl-ordered-list__marker`         | The custom marker container. Use it on a `<span>` as a direct child of `.nl-ordered-list__item`; the item then hides its default counter. |
 | `.nl-ordered-list__marker-content` | The visible content of the custom marker. Use it on a `<span>` as a direct child of `.nl-ordered-list__marker`.                           |
-| `.nl-ordered-list__marker-label`   | Visually hidden label inside a custom marker. Use it on a `<span>` element.                                                               |
+| `.nl-ordered-list__marker-label`   | Visually hidden label inside a custom marker. Use it on a `<span>` as a direct child of `.nl-ordered-list__marker`.                       |
 | `.nl-html--all`                    | HTML context class (from `html/ordered-list.css`). Styles every `<ol>` and its direct `<li>` children inside it.                          |
 | `.nl-html--ordered-list`           | HTML context class (from `html/ordered-list.css`). Styles every `<ol>` and its direct `<li>` children inside it.                          |
 
