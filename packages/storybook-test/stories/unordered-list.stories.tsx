@@ -16,7 +16,7 @@ import '../../components-css/paragraph-css/src/html/paragraph.scss';
 import '../../components-css/paragraph-css/src/paragraph.scss';
 import '../../components-css/unordered-list-css/src/html/unordered-list.scss';
 import '../../components-css/unordered-list-css/src/unordered-list.scss';
-import '../../components-css/unordered-list-css/src/test.scss';
+import '../../storybook-shared/src/unordered-list-test.css';
 import { Icon } from '../../components-react/icon-react/src/icon';
 import { Link } from '../../components-react/link-react/src/link';
 import packageJSON from '../../components-react/unordered-list-react/package.json';

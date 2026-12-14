@@ -8,7 +8,7 @@ import {
 } from '@tabler/icons-react';
 import '../../components-css/icon-css/src/icon.scss';
 import '../../components-css/unordered-list-css/src/unordered-list.scss';
-import '../../components-css/unordered-list-css/src/test.scss';
+import '../../storybook-shared/src/unordered-list-test.css';
 import packageJSON from '../../components-react/unordered-list-react/package.json';
 import {
   UnorderedList,
