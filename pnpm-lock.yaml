@@ -2123,6 +2123,9 @@ importers:
       '@nl-design-system-candidate/storybook-shared':
         specifier: workspace:*
         version: link:../storybook-shared
+      '@nl-design-system-candidate/text-input-tokens':
+        specifier: workspace:*
+        version: link:../tokens/text-input-tokens
       '@nl-design-system-unstable/voorbeeld-design-tokens':
         specifier: 17.0.0
         version: 17.0.0

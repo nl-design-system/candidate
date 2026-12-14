@@ -534,7 +534,11 @@ export const TextInputInert: Story = {
         <label htmlFor="fc4bd48c-05c5-4633-9785-610e63523736">Voornaam</label>
       </div>
       <div>
-        <TextInput id="fc4bd48c-05c5-4633-9785-610e63523736" autoComplete="given-name" />
+        <TextInput
+          id="fc4bd48c-05c5-4633-9785-610e63523736"
+          autoComplete="given-name"
+          defaultValue="Willem-Alexander Claus George Ferdinand"
+        />
       </div>
     </div>
   ),
@@ -542,7 +546,45 @@ export const TextInputInert: Story = {
     docs: {
       description: {
         story:
-          'De container van het label en de Text Input heeft het `inert` HTML-attribuut. Daardoor kun je niet in de Text Input klikken, kom je er met de Tab-toets niet in, en verdwijnen label en Text Input uit de accessibility tree. De Text Input ziet er wel actief uit, dus het is onduidelijk waarom je niets kunt invullen. Gebruik `disabled` als de Text Input tijdelijk niet gebruikt kan worden, of laat de Text Input weg als die niet nodig is.',
+          'De container van het label en de Text Input heeft het `inert` HTML-attribuut. Daardoor kun je niet in de Text Input klikken, kom je er met de Tab-toets niet in, en verdwijnen label en Text Input uit de accessibility tree. De Text Input ziet er wel actief uit, dus het is onduidelijk waarom je niets kunt invullen. Het is niet mogelijk de inhoud te scrollen, waardoor de informatie niet toegankelijk is wanneer een lange waarde niet volledig in beeld past. Gebruik `disabled` als de Text Input tijdelijk niet gebruikt kan worden, of laat de Text Input weg als die niet nodig is.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputReadOnlyTranslatable: Story = {
+  name: 'Text Input die vertaald moet kunnen worden',
+  globals: {
+    dir: 'ltr',
+    lang: 'nl',
+  },
+  render: () => {
+    return (
+      <>
+        <div>
+          <label htmlFor="67ca8a3d-bf8c-4902-b82b-608849c258c0">Onderwerp</label>
+        </div>
+        <div>
+          <TextInput
+            id="67ca8a3d-bf8c-4902-b82b-608849c258c0"
+            readOnly
+            defaultValue="Uw pakketje is aangekomen"
+            translate="yes"
+          />
+        </div>
+      </>
+    );
+  },
+  parameters: {
+    acceptanceCriteriaResult: {
+      fail: ['8cf7f96f-b3d8-4fb5-afe8-9940f94dc3f5'],
+    },
+    docs: {
+      description: {
+        story: `De inhoud van een Text Input wordt niet vertaald door vertaalsoftware in browsers, ook niet wanneer het HTML-attribuut \`translate="yes"\` en \`readonly\` wordt gebruikt.
+
+Wanneer het nodig is dat informatie vertaalbaar is, gebruik dan een ander component dan de Text Input.`,
       },
     },
     status: { type: [] },

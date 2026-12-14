@@ -9,6 +9,7 @@ export interface AcceptanceCriterium {
   status: string;
   tags: string[];
   title: string;
+  description?: string;
 }
 
 export function AcceptanceCriteriaOverviewChecklist() {

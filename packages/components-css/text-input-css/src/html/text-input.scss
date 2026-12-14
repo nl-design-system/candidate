@@ -1,6 +1,5 @@
 @use "../vanilla/mixin";
 
-.nl-html--all,
-.nl-html--text-input {
+:is(.nl-html--all, .nl-html--text-input) {
   @include mixin.nl-html--text-input;
 }
