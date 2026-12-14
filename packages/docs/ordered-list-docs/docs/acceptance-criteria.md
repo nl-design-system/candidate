@@ -121,17 +121,17 @@ Voor de HTML component:
 | `nl-ordered-list__marker`       |   ✅   | Gebruik een Custom Marker binnen een `nl-ordered-list__item`. |
 | `nl-ordered-list__marker-label` |   ✅   | Gebruik als child van `nl-ordered-list__marker`.              |
 
-## React API
+### React API
 
-### OrderedList
+#### OrderedList
 
-#### OrderedList extends
+##### OrderedList extends
 
 Extends `OlHTMLAttributes<HTMLOListElement>` voor standaard HTML-attributen en events van een HTML `ol` element.
 
 Alle standaard HTML-attributen en events worden doorgestuurd naar het onderliggende `ol` HTML-element.
 
-#### OrderedList properties
+##### OrderedList properties
 
 De volgende props worden expliciet ondersteund:
 
@@ -142,15 +142,15 @@ De volgende props worden expliciet ondersteund:
 | `ref`       | `Ref<HTMLOListElement>`              | -       | nee       | Ref naar het onderliggende `ol` HTML-element.                                               |
 | `restProps` | `OlHTMLAttributes<HTMLOListElement>` | -       | nee       | Overige standaard HTML-attributen en events worden doorgestuurd naar het `ol` HTML-element. |
 
-### OrderedListItem
+#### OrderedListItem
 
-#### OrderedListItem extends
+##### OrderedListItem extends
 
 Extends `LiHTMLAttributes<HTMLLIElement>` voor standaard HTML-attributen en events van een HTML `li` element.
 
 Alle standaard HTML-attributen en events worden doorgestuurd naar het onderliggende `li` HTML-element.
 
-#### OrderedListItem properties
+##### OrderedListItem properties
 
 De volgende props worden expliciet ondersteund:
 
@@ -163,7 +163,7 @@ De volgende props worden expliciet ondersteund:
 | `ref`         | `Ref<HTMLLIElement>`              | -       | nee       | Ref naar het onderliggende `li` HTML-element.                                               |
 | `restProps`   | `LiHTMLAttributes<HTMLLIElement>` | -       | nee       | Overige standaard HTML-attributen en events worden doorgestuurd naar het `li` HTML-element. |
 
-#### Geldige combinaties van React OrderedListItem properties
+##### Geldige combinaties van React OrderedListItem properties
 
 | Configuratie                                                                     | Geldig | Opmerking                                                               |
 | -------------------------------------------------------------------------------- | :----: | ----------------------------------------------------------------------- |
