@@ -88,11 +88,6 @@ import { IconNumber1, IconNumber2 } from '@example/icons';
 
 Pass only the icon to `marker`. `OrderedListItem` renders the marker element around it.
 
-### Do not add `tabIndex`
-
-Do not add `tabIndex` to an `OrderedList`. It is informative and should not become part of the page's tab
-order.
-
 ### Content of an Ordered List Item
 
 The `OrderedListItem` accepts plain text and phrasing content as `children`, for example inline elements such

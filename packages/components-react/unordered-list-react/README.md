@@ -88,11 +88,6 @@ import { IconPointFilled } from '@example/icons';
 
 Pass only the icon to `marker`. `UnorderedListItem` renders the marker element around it.
 
-### Do not add `tabIndex`
-
-Do not add `tabIndex` to an `UnorderedList`. It is informative and should not become part of the page's tab
-order.
-
 ### Content of an Unordered List Item
 
 The `UnorderedListItem` accepts plain text and phrasing content as `children`, for example inline elements such

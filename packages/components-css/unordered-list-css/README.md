@@ -161,11 +161,6 @@ Some attributes need extra attention:
 
 See [Usage](#usage). Without `role="list"`, WebKit browsers may no longer recognize the list as a list.
 
-### Do not add `tabindex`
-
-A list is not interactive. With `tabindex`, keyboard users land on the list in the focus order, which is
-confusing.
-
 ## Design Tokens
 
 All NL Design System components are white label. Use Unordered List design tokens to ensure it matches your brand styles. For more information about design tokens, see
