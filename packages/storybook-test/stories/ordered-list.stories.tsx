@@ -15,7 +15,7 @@ import '../../components-css/ordered-list-css/src/html/ordered-list.scss';
 import '../../components-css/ordered-list-css/src/ordered-list.scss';
 import '../../components-css/paragraph-css/src/html/paragraph.scss';
 import '../../components-css/paragraph-css/src/paragraph.scss';
-import '../../components-css/ordered-list-css/src/test.scss';
+import '../../storybook-shared/src/ordered-list-test.css';
 import { Icon } from '../../components-react/icon-react/src/icon';
 import { Link } from '../../components-react/link-react/src/link';
 import packageJSON from '../../components-react/ordered-list-react/package.json';

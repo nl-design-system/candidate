@@ -7,7 +7,7 @@ import {
 } from '@tabler/icons-react';
 import '../../components-css/icon-css/src/icon.scss';
 import '../../components-css/ordered-list-css/src/ordered-list.scss';
-import '../../components-css/ordered-list-css/src/test.scss';
+import '../../storybook-shared/src/ordered-list-test.css';
 import packageJSON from '../../components-react/ordered-list-react/package.json';
 import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 import {
