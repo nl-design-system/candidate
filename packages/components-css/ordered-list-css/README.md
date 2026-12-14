@@ -92,7 +92,9 @@ readers read the label and the item text as separate words.
 <ol class="nl-ordered-list" role="list">
   <li class="nl-ordered-list__item">
     <span class="nl-ordered-list__marker">
-      <span aria-hidden="true"><!-- icon --></span>
+      <span class="nl-ordered-list__marker-content" aria-hidden="true">
+        <!-- icon -->
+      </span>
       <span class="nl-ordered-list__marker-label">Step 1.&nbsp;</span>
     </span>
     Gather documents
