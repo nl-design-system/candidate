@@ -166,13 +166,12 @@ De volgende props worden expliciet ondersteund:
 
 ##### Geldige combinaties van React OrderedListMarker properties
 
-| Configuratie                                                     | Geldig | Opmerking                                                           |
-| ---------------------------------------------------------------- | :----: | ------------------------------------------------------------------- |
-| `<OrderedListMarker label="Stap 1"><Icon /></OrderedListMarker>` |   ✅   | Een Custom Marker moet een toegankelijke naam hebben.               |
-| `<OrderedListMarker><Icon /></OrderedListMarker>`                |   ❌   | `label` is verplicht wanneer een Custom Marker wordt gebruikt.      |
-| `<OrderedListMarker label="Stap 1"></OrderedListMarker>`         |   ❌   | `label` heeft alleen betekenis wanneer ook `children` is opgegeven. |
-
-TODO: in dit document zeggen we nog dat label verplicht is. In de code is label optioneel.
+| Configuratie                                                     | Geldig | Opmerking                                                               |
+| ---------------------------------------------------------------- | :----: | ----------------------------------------------------------------------- |
+| `<OrderedListMarker><Icon label="Stap 1" /></OrderedListMarker>` |   ✅   | Een Custom Marker waar de `children` voor een toegankelijke naam zorgt. |
+| `<OrderedListMarker label="Stap 1"><Icon /></OrderedListMarker>` |   ✅   | Een Custom Marker waar de `label` voor een toegankelijke naam zorgt.    |
+| `<OrderedListMarker><Icon /></OrderedListMarker>`                |   ❌   | Een Custom Marker moet een toegankelijke naam hebben.                   |
+| `<OrderedListMarker label="Stap 1"></OrderedListMarker>`         |   ❌   | `label` heeft alleen betekenis wanneer ook `children` is opgegeven.     |
 
 #### OrderedListItem
 
@@ -197,8 +196,9 @@ De volgende props worden expliciet ondersteund:
 
 ##### Geldige combinaties van React OrderedListItem properties
 
-| Configuratie                                                                     | Geldig | Opmerking                                                               |
-| -------------------------------------------------------------------------------- | :----: | ----------------------------------------------------------------------- |
-| `<OrderedListItem marker={<Icon />} markerLabel="Stap 1">Item</OrderedListItem>` |   ✅   | Een Custom Marker moet een toegankelijke naam hebben.                   |
-| `<OrderedListItem marker={<Icon />}>Item</OrderedListItem>`                      |   ❌   | `markerLabel` is verplicht wanneer een Custom Marker wordt gebruikt.    |
-| `<OrderedListItem markerLabel="Stap 1">Item</OrderedListItem>`                   |   ❌   | `markerLabel` heeft alleen betekenis wanneer ook `marker` is opgegeven. |
+| Configuratie                                                                     | Geldig | Opmerking                                                                  |
+| -------------------------------------------------------------------------------- | :----: | -------------------------------------------------------------------------- |
+| `<OrderedListItem marker={<Icon label="Stap 1" />Item</OrderedListItem>`         |   ✅   | Een Custom Marker waar de `marker` voor een toegankelijke naam zorgt.      |
+| `<OrderedListItem marker={<Icon />} markerLabel="Stap 1">Item</OrderedListItem>` |   ✅   | Een Custom Marker waar de `markerLabel` voor een toegankelijke naam zorgt. |
+| `<OrderedListItem marker={<Icon />}>Item</OrderedListItem>`                      |   ❌   | Een Custom Marker moet een toegankelijke naam hebben.                      |
+| `<OrderedListItem markerLabel="Stap 1">Item</OrderedListItem>`                   |   ❌   | `markerLabel` heeft alleen betekenis wanneer ook `marker` is opgegeven.    |
