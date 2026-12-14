@@ -1,0 +1,36 @@
+@use "./mixin";
+
+/*
+ * Used for stories in Storybook
+ */
+
+/* Like `:hover` in `text-input.scss`: no hover style on fields that can't be changed, or that are invalid. */
+.nl-text-input.nl-text-input--hover-test:not(
+    :disabled,
+    [readonly],
+    .nl-text-input--disabled,
+    .nl-text-input--read-only,
+    .nl-text-input--invalid
+  ) {
+  @include mixin.nl-text-input--hover;
+}
+
+.nl-text-input.nl-text-input--focus-visible-test {
+  @include mixin.nl-text-input--focus-visible;
+}
+
+/* Forced colors */
+.nl-text-input.nl-text-input--forced-colors-test {
+  @include mixin.nl-text-input--forced-colors;
+}
+
+.nl-text-input.nl-text-input--forced-colors-test:where(:disabled, .nl-text-input--disabled) {
+  @include mixin.nl-text-input--forced-colors-disabled;
+}
+
+/* No hover style in Forced Colors mode, see `text-input.scss`. */
+.nl-text-input.nl-text-input--forced-colors-test:where(:hover, .nl-text-input--hover-test):not(
+    .nl-text-input--invalid
+  ) {
+  --_nl-text-input-border-width: var(--nl-text-input-border-width);
+}
