@@ -9,14 +9,30 @@ $nl-text-input-types: ':not([type]), [type="text" i], [type="email" i], [type="u
     @include mixin.nl-text-input;
   }
 
+  input:where(#{$nl-text-input-types}):where(:not([hidden])) {
+    @include mixin.nl-text-input--visible;
+  }
+
+  input:where([type="time" i], [type="datetime-local" i])::-webkit-datetime-edit-millisecond-field,
+  input:where([type="time" i], [type="datetime-local" i])::-webkit-datetime-edit-second-field,
+  input:where([type="time" i], [type="datetime-local" i])::-webkit-datetime-edit-minute-field,
+  input:where([type="time" i], [type="datetime-local" i])::-webkit-datetime-edit-hour-field,
+  input:where([type="date" i], [type="datetime-local" i])::-webkit-datetime-edit-day-field,
+  input:where([type="date" i], [type="datetime-local" i])::-webkit-datetime-edit-month-field,
+  input:where([type="date" i], [type="datetime-local" i], [type="week" i])::-webkit-datetime-edit-year-field,
+  input:where([type="week" i])::-webkit-datetime-edit-week-field,
   input:where(#{$nl-text-input-types})::placeholder {
     @include mixin.nl-text-input__placeholder;
   }
 
-  @media (forced-colors: none) {
+  @media (hover: hover) and (forced-colors: none) {
     input:where(#{$nl-text-input-types}):where(:hover:not(:disabled, :read-only)) {
       @include mixin.nl-text-input--hover;
     }
+  }
+
+  input:where(#{$nl-text-input-types}):where(:active:not(:disabled, :read-only)) {
+    @include mixin.nl-text-input--active;
   }
 
   input:where(#{$nl-text-input-types}):where(:focus-visible) {

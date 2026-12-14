@@ -97,6 +97,25 @@ const data: AcceptanceCriterium[] = [
     title: 'De component gebruikt in forced colors mode de juiste systeemkleuren.',
   },
   {
+    id: '24816483-9b70-4879-bb41-dbcf2cdb2f69',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    // TODO: Dit is nog geen goede titel
+    title:
+      'Alle varianten die een eigen design hebben in forced colors mode, zijn vastgelegd in acceptatiecriteria van de component.',
+  },
+  {
+    id: '45f03083-f93f-4c0c-a915-3b8ec0b84c4a',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    // TODO: Dit is nog geen goede titel
+    title: 'Alle forced colors mode varianten worden getest met visuele regressietests.',
+  },
+  {
     // TODO: Uitzoeken: hoe gaan we om met acceptatiecriteria uit de Definition of Done?
     id: '333cbdb6-d00b-4355-a941-2562a0a4d421',
     context: ['component'],
@@ -126,6 +145,8 @@ const data: AcceptanceCriterium[] = [
     // TODO: Dit is nog geen goede titel
     title:
       'De component klopt visueel wanneer alternatieve HTML-elementen worden gebruikt, zoals `div`, `span` en custom elements.',
+    description:
+      'Stel `display` expliciet in. Bijvoorbeeld: wanneer je semantische HTML-elementen gebruikt zoals `input` en `button`, dan gaat dit automatisch goed. Maar voor Custom Elements (bijvoorbeeld in Web Components via de CSS selector `:host`), of wanneer je met een `div` of `span` rendert gaat dit niet goed. Test daarom ook met `span` in visuele regressietests.',
   },
   {
     id: 'b459074a-2b78-4f0a-9c7f-dad68f1afafa',
@@ -341,6 +362,160 @@ const data: AcceptanceCriterium[] = [
     status: '',
     tags: ['developer'],
     title: 'CSS of components must not rely on a `reset.css`. Define properties such as `box-sizing` explicitly.',
+  },
+  {
+    id: '9795e029-e479-43a5-9302-c62f4d4984fb',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'CSS van component gebruikt CSS logical properties, dus `inset-inline-start` in plaats van `left`, enzovoorts. Er zijn enkele uitzonderingen, die kunnen bij nieuwe ontwikkelingen gedocumenteerd worden.',
+  },
+  {
+    id: '9795e029-e479-43a5-9302-c62f4d4984fb',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'CSS van component gebruikt CSS logical values, dus `text-align: start` in plaats van `text-align: left`. Er zijn enkele uitzonderingen, die kunnen bij nieuwe ontwikkelingen gedocumenteerd worden.',
+  },
+  {
+    id: '158f5731-7e63-412c-b880-b9ba3f0ecf94',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'CSS selectors houden rekening met case-insensitive en case-sensitive attributen',
+  },
+  {
+    id: 'bd2aa3bb-1f09-4790-b540-5388244100c4',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'De minimale pointer target size van interactieve componenten is standaard hardcoded 44x44px, tenzij via CSS variables een andere keuze is gemaakt.',
+  },
+  {
+    id: '644d031a-d2c5-4450-8350-c02aad1b95d9',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'Elke design token wordt getest in visuele regressietests.',
+  },
+  {
+    id: '1bcd2cb3-be9d-45e6-95da-a44a86dc2aa2',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'De component zonder ingestelde design tokens wordt getest in visuele regressietests.',
+  },
+  {
+    id: '4b567514-c42f-4aca-bdcf-e36b1b36d836',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'De vanilla HTML component wordt getest in visuele regressietests.',
+  },
+  {
+    id: 'b090f39b-2477-4f3b-af97-09a3e73007a7',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Elke CSS selector wordt getest in visuele regressietests. Voor CSS selectors waarvoor dit niet mogelijk is, zoals `:hover`, voor animaties of bepaalde `@media` queries, is een handmatige test opgenomen in het testplan.',
+  },
+  {
+    id: 'b090f39b-2477-4f3b-af97-09a3e73007a7',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Voor alle CSS implementaties zijn visuele regressietests. Voor bepaalde implementaties is dat alleen mogelijk door simulatie via een `test`-class name, zoals `.example-component--test-hover` en `.example-component--test-forced-colors`.',
+  },
+  {
+    id: '7eadb29f-370c-422f-9023-b1fc84c6d4ea',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Componenten die een variant zijn op een HTML-element, zoals `button` en `input`, worden ontworpen om een goede drop-in replacement te zijn voor het vanilla HTML-element.',
+  },
+  {
+    id: '22c373be-655e-4496-9f15-a3f682b64887',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'De Design Tokens van componenten bevatten platform-onafhankelijke waarden, geen CSS-specifieke keywords zoals bijvoorbeeld `none` of `fit-content`.',
+  },
+  {
+    id: '97e41aeb-de58-4d5e-adf2-dfc09c0cc168',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Gebruik geen vaste of minimale afmetingen die niet passen bij 400% zoom. Houdt ook rekening met witruimte om de component heen die gebruikelijk is. Dus geen `min-inline-size: 400px` of `inline-size: 400px`.',
+  },
+  {
+    id: '9509f6f4-5718-41d2-b43a-98d5f2451bd2',
+    context: ['usage'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Houdt voldoende ruimte rondom een focusable component, zodat de focus ring zichtbaar is, of gebruik een inset-focus-ring als alternatief.',
+  },
+  {
+    id: '595e805c-f1b4-4cb0-954d-86f52526ae5e',
+    context: ['usage'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'Er is geen layout shift bij de active state',
+  },
+  {
+    id: '0b3ac415-1bd4-45cd-ab83-7f1336b61aa6',
+    context: ['usage'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'Er is geen layout shift bij de focus state',
+  },
+  {
+    id: '5bae71f8-1832-41f8-ac8c-6bc22c9923a9',
+    context: ['usage'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'Er is geen layout shift bij de hover state',
+  },
+  {
+    id: 'fe166d80-113d-4fb5-ae87-abca4d21c992',
+    context: ['usage'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'Er is geen layout shift bij de current state',
+  },
+  {
+    id: '64bca077-1e6d-4e5d-bd6b-1f4e5a8b866d',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Interactieve componenten gebruiken de standaard `-webkit-tap-highlight-color`, tenzij de active state een duidelijk ontwerp heeft.',
   },
 ];
 

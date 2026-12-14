@@ -1,56 +1,193 @@
+@mixin reset-placeholder {
+  /* Firefox lowers the `::placeholder` opacity by default, revert that effect to avoid color contrast issues. */
+  opacity: 100%;
+}
+
+/**
+ * Explicitly inherit certain typography settings, for HTML-elements that would ignore
+ * the typography defined in a parent element.
+ *
+ * HTML-elements with native rendering don't inherit these properties as regular elements such as `div` and `span` do.
+ *
+ * Examples of such elements are:
+ *
+ * - `button`
+ * - `input`
+ * - `select`
+ * - `textarea`
+ *
+ * Enabling `inherit` behavior for `letter-spacing` and `word-spacing` helps to make
+ * the text spacing configurable for WCAG SC 1.4.12, even when the `<input>` element
+ * is inside the Shadow DOM.
+ *
+ * The `* { letter-spacing: 0.12em; word-spacing: 0.16em; }` user stylesheet that is typically
+ * used for testing, would otherwise only affect Text Input in light DOM.
+ */
+@mixin inherit-typography {
+  font-feature-settings: inherit;
+  letter-spacing: inherit;
+  text-rendering: inherit;
+  -moz-text-size-adjust: inherit;
+  -webkit-text-size-adjust: inherit;
+  text-size-adjust: inherit;
+  word-spacing: inherit;
+}
+
 /*
  * States set the private border variables. Extra border width is an inset `box-shadow`, so the layout doesn't shift.
- *
- * `--nl-text-input-autocomplete-ui-size` is space for a password manager button. Not a design token: use `0px` to
- * turn it off.
  */
 @mixin nl-text-input {
-  --_nl-text-input-autocomplete-ui-size: var(--nl-text-input-autocomplete-ui-size, 44px);
+  /* `<input>` doesn't inherit `font-feature-settings` by default, so explicitly enable inheritance so
+   * OpenType features of the page also apply to the value.
+   *
+   * Configure `max-inline-size` to prevent overflow the container on a small screen,
+   * even when `inline-size` is configured.
+   *
+   * The `inset` `box-shadow` we draw to visually achieve a thicker border
+   * without causing layout shifts, must be the first `box-shadow` in the declaration.
+   * Box shadows are drawn back-to-front, so the box shadow for the border will sit on top
+   * of any other box shadows.
+   *
+   * Configure `appearance: none` on the `<input>` element to avoid issues on mobile devices,
+   * on Android and iOS.
+   *
+   * The minimum pointer target size is configurable, to some extent.
+   * By default the minimum size is 44x44px. Using CSS variables the minimum size can be adjusted,
+   * but 24x24px is the absolute minimum.
+   *
+   * A large value for the `min-inline-size` CSS variable could cause the component to overflow
+   * the container, so the `min-inline-size` will be capped at `100%` of the container.
+   *
+   * Configure some properties that the user agent stylesheet provides for the `<input>` element.
+   * This allows consistent rendering with custom elements and `span`. For example:
+   * `text-align`, `display`, `overflow`, `scrollbar-width`, `white-space` and `box-sizing`.
+   *
+   * `background-color`, `border-color` and `color` have fallback values throughout this implementation,
+   * to provide sufficient contrast even when CSS variables are not configured. Fallbacks use CSS system colors
+   * directly, or indirectly via `currentColor`.
+   */
+
   --_nl-text-input-border-color: var(--nl-text-input-border-color);
   --_nl-text-input-border-width: var(--nl-text-input-border-width);
 
-  background-color: var(--nl-text-input-background-color);
-  border-color: var(--_nl-text-input-border-color);
+  @include inherit-typography;
+
+  /* Ensure the "tap highlight color" is kept at user agent defaults
+   * unless the design token for active background color is configured.
+   * The assumption is that the active.background-color is chosen carefully
+   * to maintain a clear visual indication of which component is activated.
+   *
+   * When `--nl-text-input-active-background-color` is configured, use
+   * `-webkit-tap-highlight-color: transparent`, otherwise
+   * use a value that is effectively `-webkit-tap-highlight-color: transparent`.
+   */
+  --_nl-text-input-tap-highlight-color: color-mix(
+    in oklab,
+    oklab(100% 0 0 / 0%) 100%,
+    var(--nl-text-input-active-background-color) 0%
+  );
+
+  appearance: none;
+  background-color: var(--nl-text-input-background-color, Field);
+  block-size: initial; /* harden */
+  border-color: var(--_nl-text-input-border-color, currentColor);
   border-radius: var(--nl-text-input-border-radius);
   border-style: solid;
-  border-width: var(--nl-text-input-border-width);
-  box-shadow: inset 0 0 0 calc(var(--_nl-text-input-border-width) - var(--nl-text-input-border-width))
-    var(--_nl-text-input-border-color);
+  border-width: var(--nl-text-input-border-width, 1px);
+  box-shadow:
+    inset 0 0 0 calc(var(--_nl-text-input-border-width) - var(--nl-text-input-border-width))
+      var(--_nl-text-input-border-color),
+    var(--nl-text-input-box-shadow, 0 0 0 transparent);
   box-sizing: border-box;
-  color: var(--nl-text-input-color);
-  column-gap: var(--nl-text-input-column-gap);
+  color: var(--nl-text-input-color, FieldText);
   font-family: var(--nl-text-input-font-family);
-
-  /* `<input>` doesn't inherit `font-feature-settings`, so OpenType features of the page also apply to the value. */
-  font-feature-settings: inherit;
-  font-size: var(--nl-text-input-font-size);
+  font-size: var(--nl-text-input-font-size, inherit);
   font-weight: var(--nl-text-input-font-weight);
-  line-height: var(--nl-text-input-line-height);
-
-  /* Don't overflow the container on a small screen. */
+  line-height: var(--nl-text-input-line-height, inherit);
   max-inline-size: 100%;
-  min-inline-size: var(--nl-text-input-min-inline-size);
+  min-block-size: max(var(--nl-text-input-min-block-size, 44px), 24px);
+  min-inline-size: max(min(var(--nl-text-input-min-inline-size, 44px), 100%), 24px);
   padding-block-end: var(--nl-text-input-padding-block-end);
   padding-block-start: var(--nl-text-input-padding-block-start);
-  padding-inline-end: var(--nl-text-input-padding-inline-end);
-  padding-inline-start: var(--nl-text-input-padding-inline-start);
+  padding-inline-end: var(--nl-text-input-padding-inline-end, 1ch);
+  padding-inline-start: var(--nl-text-input-padding-inline-start, 1ch);
+  -webkit-tap-highlight-color: var(--_nl-text-input-tap-highlight-color, inherit);
+  text-align: start;
+  touch-action: manipulation;
+}
+
+@mixin nl-text-input--visible {
+  display: inline-block;
+}
+
+@mixin nl-text-input--scroll {
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+@mixin nl-text-input--nowrap {
+  white-space: nowrap;
 }
 
 /* Forced Colors mode removes `box-shadow`: use a real border, so the invalid state doesn't rely on color only. */
 @mixin nl-text-input--forced-colors {
-  border-width: var(--_nl-text-input-border-width);
+  /* In forced-colors mode, there must always be a border, or else the Text Input will
+   * not be visually apparent. Therefor require at least a 1px border-width.
+   *
+   * Using `max()` is tricky: when `--_nl-text-input-border-width` is unitless `0` instead of `0px`,
+   * the calculation will fail and `border-width` will not fall back to `1px`.
+   * This means users must be careful not to configure a border-width with a unitless value,
+   * because that could break the design of the border in forced-colors mode.
+   */
+  border-width: max(var(--_nl-text-input-border-width), 1px);
 }
 
 @mixin nl-text-input__placeholder {
-  color: var(--nl-text-input-placeholder-color);
+  color: var(--nl-text-input-placeholder-color, GrayText);
 
-  /* Firefox lowers the placeholder opacity by default, revert that effect to avoid color contrast issues. */
-  opacity: 100%;
+  /* Configure the `-webkit-text-fill-color`, which takes precedence over `color`,
+   * specifically for placeholder texsts in date and time inputs in WebKit browsers.
+   * These colors can only be configured via their CSS pseudo-element selectors.
+   *
+   * This is relevant for the following input elemements:
+   *
+   * - `<input type="date">`
+   * - `<input type="time">`
+   * - `<input type="time" step="0.001">` for seconds and milliseconds
+   * - `<input type="datetime-local">`
+   *
+   * In their shadow DOM the following pseudo-elements can be found:
+   *
+   * - `::-webkit-datetime-edit-millisecond-field`
+   * - `::-webkit-datetime-edit-second-field`
+   * - `::-webkit-datetime-edit-minute-field`
+   * - `::-webkit-datetime-edit-hour-field`
+   * - `::-webkit-datetime-edit-day-field`
+   * - `::-webkit-datetime-edit-month-field`
+   * - `::-webkit-datetime-edit-year-field`
+   */
+  -webkit-text-fill-color: var(--nl-text-input-placeholder-color, GrayText);
+
+  @include reset-placeholder;
+}
+@mixin nl-text-input__placeholder--forced-colors {
+  color: GrayText;
 }
 
 /* Do not use this state when the component is not interactive, for example when it is disabled or readonly. */
 @mixin nl-text-input--hover {
   --_nl-text-input-border-width: var(--nl-text-input-hover-border-width);
+
+  background-color: var(--nl-text-input-hover-background-color, Field);
+  color: var(--nl-text-input-hover-color, FieldText);
+}
+
+/* Do not use this state when the component is not interactive, for example when it is disabled or readonly. */
+@mixin nl-text-input--active {
+  --_nl-text-input-border-width: var(--nl-text-input-active-border-width);
+
+  background-color: var(--nl-text-input-active-background-color, Field);
+  color: var(--nl-text-input-active-color, FieldText);
 }
 
 /*
@@ -58,68 +195,82 @@
  * dashed ring would hide the dashes. The fallbacks keep the focus visible without tokens.
  */
 @mixin nl-text-input--focus-visible {
-  background-color: var(--nl-text-input-focus-background-color);
-  color: var(--nl-text-input-focus-color);
-  outline-color: var(--nl-text-input-focus-border-color);
-  outline-offset: 0;
-  outline-style: dashed;
-  outline-width: var(--nl-text-input-focus-border-width);
+  --_nl-text-input-border-color: var(--nl-text-input-focus-border-color);
+  --_nl-text-input-border-width: var(--nl-text-input-focus-border-width);
+
+  background-color: var(--nl-text-input-focus-background-color, Field);
+  color: var(--nl-text-input-focus-color, FieldText);
 }
 
 @mixin nl-text-input--invalid {
   --_nl-text-input-border-color: var(--nl-text-input-invalid-border-color);
   --_nl-text-input-border-width: var(--nl-text-input-invalid-border-width);
 
-  background-color: var(--nl-text-input-invalid-background-color);
-  color: var(--nl-text-input-invalid-color);
+  background-color: var(--nl-text-input-invalid-background-color, Field);
+  color: var(--nl-text-input-invalid-color, FieldText);
 }
 
 @mixin nl-text-input--read-only {
   --_nl-text-input-border-color: var(--nl-text-input-read-only-border-color);
 
-  background-color: var(--nl-text-input-read-only-background-color);
-  color: var(--nl-text-input-read-only-color);
+  background-color: var(--nl-text-input-read-only-background-color, Field);
+  color: var(--nl-text-input-read-only-color, FieldText);
 }
 
 /* Resets the border width, in case `--invalid` is also set. */
 @mixin nl-text-input--disabled {
-  --_nl-text-input-border-color: var(--nl-text-input-disabled-border-color);
+  --_nl-text-input-border-color: var(--nl-text-input-disabled-border-color, GrayText);
   --_nl-text-input-border-width: var(--nl-text-input-border-width);
 
-  background-color: var(--nl-text-input-disabled-background-color);
-  color: var(--nl-text-input-disabled-color);
+  background-color: var(--nl-text-input-disabled-background-color, Field);
+  color: var(--nl-text-input-disabled-color, FieldText);
   cursor: not-allowed;
 }
 
 /* Forcefully apply CSS system-color values using `!important`. */
 @mixin nl-text-input--forced-colors-disabled {
   border-color: GrayText !important;
-  color: GrayText !important;
+  color: FieldText !important;
 }
 
 /* Size token is the width of the whole field, plus the space for a password manager button. */
 @mixin nl-text-input--xs {
-  inline-size: calc(var(--nl-text-input-xs-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
+  inline-size: max(
+    calc(var(--nl-text-input-value-xs-inline-size) + var(--nl-text-input-autocomplete-button-inline-size, 44px)),
+    24px
+  );
 }
 
 @mixin nl-text-input--sm {
-  inline-size: calc(var(--nl-text-input-sm-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
+  inline-size: max(
+    calc(var(--nl-text-input-value-sm-inline-size) + var(--nl-text-input-autocomplete-button-inline-size, 44px)),
+    24px
+  );
 }
 
 @mixin nl-text-input--md {
-  inline-size: calc(var(--nl-text-input-md-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
+  inline-size: max(
+    calc(var(--nl-text-input-value-md-inline-size) + var(--nl-text-input-autocomplete-button-inline-size, 44px)),
+    24px
+  );
 }
 
 @mixin nl-text-input--lg {
-  inline-size: calc(var(--nl-text-input-lg-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
+  inline-size: max(
+    calc(var(--nl-text-input-value-lg-inline-size) + var(--nl-text-input-autocomplete-button-inline-size, 44px)),
+    24px
+  );
 }
 
 @mixin nl-text-input--xl {
-  inline-size: calc(var(--nl-text-input-xl-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
+  inline-size: max(
+    calc(var(--nl-text-input-value-xl-inline-size) + var(--nl-text-input-autocomplete-button-inline-size, 44px)),
+    24px
+  );
 }
 
 @mixin nl-text-input--stretch {
-  inline-size: 100%;
+  inline-size: max(100%, 24px);
 }
 
 /*

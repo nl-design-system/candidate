@@ -16,6 +16,7 @@ export interface CustomDocsStoryParameters {
   acceptanceCriteriaList?: AcceptanceCriterium[] | string[];
   testResult?: Partial<TestResult>;
   acceptanceCriteriaResult?: Partial<TestResult>;
+  visibleDesignTokens?: string[];
 }
 
 const resultKeys = ['cannotTell', 'fail', 'notApplicable', 'notTested', 'pass'] as const;
@@ -48,6 +49,9 @@ export const CustomDocsStory = (props: DocsStoryProps) => {
   // Acceptance criteria QA requirements
   const metaAcceptanceCriteriaData = getMetaAcceptanceCriteria(metaParameters as Record<string, unknown>);
 
+  // Design tokens
+  const designTokens = storyParameters['visibleDesignTokens'] ?? [];
+
   return (
     <div style={{ marginBlockEnd: '10em' }}>
       <DocsStory {...props} />
@@ -68,6 +72,19 @@ export const CustomDocsStory = (props: DocsStoryProps) => {
         headingLevel={4}
       />
       <TranscriptDocs {...props} />
+      {designTokens.length > 0 ? (
+        <>
+          <h4>Visible Design Tokens</h4>
+          <p>You should be able to see the visual effect of the following design tokens:</p>
+          <ul>
+            {designTokens.map((x) => (
+              <li key={x}>
+                <code>{x}</code>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </div>
   );
 };

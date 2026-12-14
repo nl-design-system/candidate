@@ -6,15 +6,53 @@
   @include mixin.nl-text-input;
 }
 
+.nl-text-input:where(:not(textarea)) {
+  @include mixin.nl-text-input--nowrap;
+}
+
+.nl-text-input:where(:not([hidden])) {
+  @include mixin.nl-text-input--visible;
+}
+
+.nl-text-input:where(:not(textarea, input)) {
+  @include mixin.nl-text-input--scroll;
+}
+
+.nl-text-input::-webkit-datetime-edit-day-field,
+.nl-text-input::-webkit-datetime-edit-hour-field,
+.nl-text-input::-webkit-datetime-edit-millisecond-field,
+.nl-text-input::-webkit-datetime-edit-minute-field,
+.nl-text-input::-webkit-datetime-edit-month-field,
+.nl-text-input::-webkit-datetime-edit-second-field,
+.nl-text-input::-webkit-datetime-edit-week-field,
+.nl-text-input::-webkit-datetime-edit-year-field,
 .nl-text-input::placeholder,
 .nl-text-input__placeholder {
   @include mixin.nl-text-input__placeholder;
 }
 
 /* No hover style on fields that can't be changed, or in Forced Colors mode, where it would shift the layout. */
-@media (forced-colors: none) {
-  .nl-text-input:where(:hover:not(:disabled, [readonly], .nl-text-input--disabled, .nl-text-input--read-only)) {
+
+/* Limit the `hover` styling to devices where the primary input supports hovering, to avoid "sticky hover" effect on touch devices. */
+
+/* Explicitly only match `:read-only` on form elements, to avoid matching any `span` and custom elements, which are always `:read-only` */
+@media (hover: hover) and (forced-colors: none) {
+  .nl-text-input:where(
+    :hover:not(:disabled, input:read-only, textarea:read-only, .nl-text-input--disabled, .nl-text-input--read-only)
+  ) {
     @include mixin.nl-text-input--hover;
+  }
+}
+
+.nl-text-input:where(
+  :active:not(:disabled, input:read-only, textarea:read-only, .nl-text-input--disabled, .nl-text-input--read-only)
+) {
+  @include mixin.nl-text-input--active;
+}
+
+@media screen and (forced-colors: active) {
+  .nl-text-input__placeholder {
+    @include mixin.nl-text-input__placeholder--forced-colors;
   }
 }
 
@@ -27,7 +65,7 @@
 }
 
 .nl-text-input--read-only,
-.nl-text-input:where([readonly]) {
+.nl-text-input:where(input:read-only, textarea:read-only) {
   @include mixin.nl-text-input--read-only;
 }
 
@@ -44,7 +82,8 @@
   @include mixin.nl-text-input--sm;
 }
 
-.nl-text-input--md {
+.nl-text-input--md,
+.nl-text-input:where(:not(input[size], textarea)) {
   @include mixin.nl-text-input--md;
 }
 

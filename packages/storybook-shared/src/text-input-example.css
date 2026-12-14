@@ -1,0 +1,15 @@
+.nl-text-input--example-code {
+  --nl-text-input-font-family: var(--basis-font-family-monospace, monospace);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nl-text-input--example-transition {
+    transition-duration: 500ms;
+    transition-property: border-color, border-width, box-shadow, color, background-color;
+    transition-timing-function: ease-in-out;
+  }
+
+  .nl-text-input--example-transition:focus-visible {
+    --nl-text-input-box-shadow: 0.2rem 0.2rem 0.75rem rgb(0 0 0 / 25%);
+  }
+}

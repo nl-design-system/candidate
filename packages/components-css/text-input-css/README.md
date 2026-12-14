@@ -114,22 +114,22 @@ component classes. The states and types are detected automatically:
 
 ## SCSS mixins
 
-| name                                       | description                                                                                                                     |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| `nl-text-input`                            | Styles for the text input                                                                                                       |
-| `nl-text-input__placeholder`               | Styles for the placeholder                                                                                                      |
-| `nl-text-input--hover`                     | Styles for the hover state                                                                                                      |
-| `nl-text-input--focus-visible`             | Styles for the focus-visible state                                                                                              |
-| `nl-text-input--invalid`                   | Styles for the invalid state                                                                                                    |
-| `nl-text-input--read-only`                 | Styles for the read-only state                                                                                                  |
-| `nl-text-input--disabled`                  | Styles for the disabled state                                                                                                   |
-| `nl-text-input--forced-colors`             | Styles for Forced Colors mode: shows the thicker state border as a real border, because Forced Colors mode removes `box-shadow` |
-| `nl-text-input--forced-colors-disabled`    | Styles for the disabled state in Forced Colors mode                                                                             |
-| `nl-text-input--xs` to `nl-text-input--xl` | Styles for the sizes `xs`, `sm`, `md`, `lg` and `xl`                                                                            |
-| `nl-text-input--stretch`                   | Styles for the full width of the container                                                                                      |
-| `nl-text-input--numeric`                   | Styles for numbers                                                                                                              |
-| `nl-text-input--unmistakable`              | Styles for values where every character counts                                                                                  |
-| `nl-text-input--url`                       | Styles for a URL or email address                                                                                               |
+| name                                         | description                                                                                                                     |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `nl-text-input`                              | Styles for the text input                                                                                                       |
+| `nl-text-input__placeholder`                 | Styles for the placeholder                                                                                                      |
+| `nl-text-input--hover`                       | Styles for the hover state                                                                                                      |
+| `nl-text-input--focus-visible`               | Styles for the focus-visible state                                                                                              |
+| `nl-text-input--invalid`                     | Styles for the invalid state                                                                                                    |
+| `nl-text-input--read-only`                   | Styles for the read-only state                                                                                                  |
+| `nl-text-input--disabled`                    | Styles for the disabled state                                                                                                   |
+| `nl-text-input--test-forced-colors`          | Styles for Forced Colors mode: shows the thicker state border as a real border, because Forced Colors mode removes `box-shadow` |
+| `nl-text-input--test-forced-colors-disabled` | Styles for the disabled state in Forced Colors mode                                                                             |
+| `nl-text-input--xs` to `nl-text-input--xl`   | Styles for the sizes `xs`, `sm`, `md`, `lg` and `xl`                                                                            |
+| `nl-text-input--stretch`                     | Styles for the full width of the container                                                                                      |
+| `nl-text-input--numeric`                     | Styles for numbers                                                                                                              |
+| `nl-text-input--unmistakable`                | Styles for values where every character counts                                                                                  |
+| `nl-text-input--url`                         | Styles for a URL or email address                                                                                               |
 
 ## Usage
 
