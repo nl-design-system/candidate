@@ -37,18 +37,24 @@ Dit zijn de acceptatiecriteria welke HTML-elementen en HTML-attributen het beste
 #### Must Have elementen
 
 - De Ordered List is opgemaakt met het `ol` HTML-element.
-- De Ordered List bevat één of meer `li` HTML-elementen.
-- De Ordered List Custom Marker is verborgen voor hulptechnologieën met het `aria-hidden="true"` HTML-attribuut.
+- De Ordered List bevat één of meer Ordered List Items.
+- De Ordered List Item is opgemaakt met het `li` HTML-element.
+- De Ordered List Custom Marker is opgemaakt met het `span` HTML-element.
+- De Ordered List Custom Marker bevat één Ordered List Custom Marker Content.
+- De Ordered List Custom Marker Content is opgemaakt met het `span` HTML-element.
+- De Ordered List Custom Marker Content bevat inhoud volgens de acceptatiecriteria van de Icon component.
+- De Ordered List Custom Marker Label is opgemaakt met het `span` HTML-element.
 
 #### Could Have elementen
 
 - De Ordered List Item mag een inhoud bevatten in de vorm van een `p` HTML-element.
 - De Ordered List Item mag een inhoud bevatten in de vorm van [phrasing content](https://html.spec.whatwg.org/multipage/dom.html#phrasing-content).
-- De Ordered List Item mag een geneste Ordered List bevatten in de vorm van een `ol` HTML-element.
-- De Ordered List Item mag een geneste Unordered List bevatten in de vorm van een `ul` HTML-element.
-- De Ordered List Item mag een Ordered List Custom Marker bevatten in de vorm van een `span` HTML-element.
-- De Ordered List Custom Marker mag een informatief label bevatten in de vorm van een `span` HTML-element met een tekstuele inhoud die visueel verborgen is maar beschikbaar blijft voor hulptechnologieën.
-- De inhoud van de Ordered List Custom Marker volgt de acceptatiecriteria van de Icon component in de vorm van een informatieve Icon met een beschrijvende alternatieve tekst.
+- De Ordered List Item mag een geneste Ordered List bevatten.
+- De Ordered List Item mag een geneste Unordered List bevatten.
+- De Ordered List Item mag een Ordered List Custom Marker bevatten.
+- De Ordered List Custom Marker mag een Ordered List Custom Marker Label bevatten.
+- De Ordered List Custom Marker Content mag een inhoud bevatten in de vorm van [phrasing content](https://html.spec.whatwg.org/multipage/dom.html#phrasing-content).
+- De Ordered List Custom Marker Label mag een inhoud bevatten in de vorm van [phrasing content](https://html.spec.whatwg.org/multipage/dom.html#phrasing-content).
 
 ### Welke HTML-attributen het beste zijn voor deze component
 
@@ -66,6 +72,8 @@ Dit zijn de acceptatiecriteria welke HTML-elementen en HTML-attributen het beste
 - De Ordered List accepteert het `type` HTML-attribuut met de waarde `A` om de lijst te nummeren met hoofdletters (`A`, `B`, `C`, ...).
 - De Ordered List accepteert het `type` HTML-attribuut met de waarde `i` om de lijst te nummeren met kleine Romeinse cijfers (`i`, `ii`, `iii`, ...).
 - De Ordered List accepteert het `type` HTML-attribuut met de waarde `I` om de lijst te nummeren met hoofdletters Romeinse cijfers (`I`, `II`, `III`, ...).
+- De Ordered List Custom Marker Content met Ordered List Custom Marker Label is verborgen voor hulptechnologieën met het `aria-hidden="true"` HTML-attribuut.
+- De Ordered List Custom Marker Content zonder Ordered List Custom Marker Label zorgt voor een informatieve tekstuele inhoud die visueel verborgen is maar beschikbaar blijft voor hulptechnologieën.
 
 ### Alternatieve HTML
 
