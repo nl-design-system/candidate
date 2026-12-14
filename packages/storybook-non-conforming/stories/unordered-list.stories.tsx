@@ -1,5 +1,6 @@
 import { merge } from 'lodash-es';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Fragment, isValidElement, type ReactNode } from 'react';
 import componentMarkdown from '../../docs/unordered-list-docs/docs/component.md?raw';
 import {
   IconCheck as ExampleIconCheck,
@@ -26,9 +27,17 @@ import {
   WCAG22_243_FOCUS_ORDER,
 } from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
 
+// Stories pass their items as a fragment in `args.children`. Unwrap it, so "Show code" shows the items
+// directly inside `<UnorderedList>` instead of inside `<React.Fragment key=".0">`.
+const unwrapFragment = (children: ReactNode) =>
+  isValidElement<{ children?: ReactNode }>(children) && children.type === Fragment ? children.props.children : children;
+
 const meta = {
   ...merge({
     ...reactMeta,
+    render: ({ children, ...args }: UnorderedListProps) => (
+      <UnorderedList {...args}>{unwrapFragment(children)}</UnorderedList>
+    ),
 
     args: {
       // Vul aan door developer
@@ -70,17 +79,21 @@ type Story = StoryObj<UnorderedListProps>;
 export const UnorderedListNoRole: Story = {
   name: 'Fout: Unordered List met `list-style-type: none` en zonder HTML-attribuut role="list"',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: () => (
-    <UnorderedList style={{ listStyleType: 'none' }} role={undefined}>
-      <UnorderedListItem>
-        Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
-      </UnorderedListItem>
-      <UnorderedListItem>
-        Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
-      </UnorderedListItem>
-      <UnorderedListItem>Uw kind komt zelf mee naar de afspraak voor het aanvragen en ophalen.</UnorderedListItem>
-    </UnorderedList>
-  ),
+  args: {
+    style: { listStyleType: 'none' },
+    role: undefined,
+    children: (
+      <>
+        <UnorderedListItem>
+          Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
+        </UnorderedListItem>
+        <UnorderedListItem>
+          Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
+        </UnorderedListItem>
+        <UnorderedListItem>Uw kind komt zelf mee naar de afspraak voor het aanvragen en ophalen.</UnorderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       fail: [
@@ -104,30 +117,33 @@ De React-component zet \`role="list"\` automatisch; deze fout ontstaat alleen bi
 export const UnorderedListCustomMarkerNoRole: Story = {
   name: 'Fout: Unordered List met Custom Marker zonder HTML-attribuut role="list"',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: () => (
-    <UnorderedList role={undefined}>
-      <UnorderedListItem
-        marker={
-          <Icon>
-            <ExampleIconPointFilled />
-          </Icon>
-        }
-        markerLabel="Leesteken. "
-      >
-        Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
-      </UnorderedListItem>
-      <UnorderedListItem
-        marker={
-          <Icon>
-            <ExampleIconPointFilled />
-          </Icon>
-        }
-        markerLabel="Leesteken. "
-      >
-        Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
-      </UnorderedListItem>
-    </UnorderedList>
-  ),
+  args: {
+    role: undefined,
+    children: (
+      <>
+        <UnorderedListItem
+          marker={
+            <Icon>
+              <ExampleIconPointFilled />
+            </Icon>
+          }
+          markerLabel="Leesteken. "
+        >
+          Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
+        </UnorderedListItem>
+        <UnorderedListItem
+          marker={
+            <Icon>
+              <ExampleIconPointFilled />
+            </Icon>
+          }
+          markerLabel="Leesteken. "
+        >
+          Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
+        </UnorderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       fail: [
@@ -153,18 +169,20 @@ De React-component zet \`role="list"\` automatisch; deze fout ontstaat alleen bi
 export const UnorderedListTabIndex: Story = {
   name: 'Fout: Unordered List met HTML-attribuut tabindex',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <UnorderedList {...args}>
-      <UnorderedListItem>
-        Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
-      </UnorderedListItem>
-      <UnorderedListItem>
-        Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
-      </UnorderedListItem>
-      <UnorderedListItem>Uw kind komt zelf mee naar de afspraak voor het aanvragen en ophalen.</UnorderedListItem>
-    </UnorderedList>
-  ),
-  args: { tabIndex: 0 },
+  args: {
+    tabIndex: 0,
+    children: (
+      <>
+        <UnorderedListItem>
+          Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
+        </UnorderedListItem>
+        <UnorderedListItem>
+          Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
+        </UnorderedListItem>
+        <UnorderedListItem>Uw kind komt zelf mee naar de afspraak voor het aanvragen en ophalen.</UnorderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       fail: [WCAG22_243_FOCUS_ORDER],
@@ -182,16 +200,18 @@ Het probleem ontstaat omdat een niet-interactief element via het HTML-attribuut 
 export const UnorderedListEmojiNoAlt: Story = {
   name: 'Fout: Unordered List met Unicode emoji Custom Marker zonder toegankelijk alternatief',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <UnorderedList {...args}>
-      <UnorderedListItem marker="👁️‍🗨️">
-        Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
-      </UnorderedListItem>
-      <UnorderedListItem marker="👁️‍🗨️">
-        Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
-      </UnorderedListItem>
-    </UnorderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <UnorderedListItem marker="👁️‍🗨️">
+          Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
+        </UnorderedListItem>
+        <UnorderedListItem marker="👁️‍🗨️">
+          Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
+        </UnorderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       fail: [WCAG22_111_NON_TEXT_CONTENT],
@@ -209,17 +229,20 @@ Het probleem ontstaat omdat de emoji als marker is gebruikt zonder toegankelijke
 export const UnorderedListEmojiAltInCssContent: Story = {
   name: 'Fout: Unordered List met Unicode emoji Custom Marker via CSS-eigenschap content',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <UnorderedList {...args} className="nl-unordered-list--example-emoji-marker">
-      <UnorderedListItem>
-        Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
-      </UnorderedListItem>
-      <UnorderedListItem>
-        Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
-      </UnorderedListItem>
-      <UnorderedListItem>Uw kind komt zelf mee naar de afspraak voor het aanvragen en ophalen.</UnorderedListItem>
-    </UnorderedList>
-  ),
+  args: {
+    className: 'nl-unordered-list--example-emoji-marker',
+    children: (
+      <>
+        <UnorderedListItem>
+          Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
+        </UnorderedListItem>
+        <UnorderedListItem>
+          Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
+        </UnorderedListItem>
+        <UnorderedListItem>Uw kind komt zelf mee naar de afspraak voor het aanvragen en ophalen.</UnorderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       fail: [WCAG22_111_NON_TEXT_CONTENT],
@@ -237,13 +260,16 @@ Het probleem ontstaat omdat de marker via de CSS-eigenschap \`content\` is toege
 export const UnorderedListListStyleImage: Story = {
   name: 'Fout: Unordered List met Custom Marker via CSS-eigenschap list-style-image en pseudo-element marker',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <UnorderedList {...args} className="nl-unordered-list--example-image-marker">
-      <UnorderedListItem>Minimaal 10 karakters lang.</UnorderedListItem>
-      <UnorderedListItem>Minimaal één cijfer.</UnorderedListItem>
-      <UnorderedListItem>Minimaal één speciaal karakter.</UnorderedListItem>
-    </UnorderedList>
-  ),
+  args: {
+    className: 'nl-unordered-list--example-image-marker',
+    children: (
+      <>
+        <UnorderedListItem>Minimaal 10 karakters lang.</UnorderedListItem>
+        <UnorderedListItem>Minimaal één cijfer.</UnorderedListItem>
+        <UnorderedListItem>Minimaal één speciaal karakter.</UnorderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       fail: [WCAG22_111_NON_TEXT_CONTENT],
@@ -261,17 +287,20 @@ Het probleem ontstaat omdat de marker via de CSS-eigenschap \`list-style-image\`
 export const UnorderedListCounterContent: Story = {
   name: 'Fout: Unordered List met Custom Marker via CSS-eigenschappen counter-reset en counter-increment in CSS-eigenschap content',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <UnorderedList {...args} className="nl-unordered-list--example-counter-marker">
-      <UnorderedListItem>
-        Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
-      </UnorderedListItem>
-      <UnorderedListItem>
-        Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
-      </UnorderedListItem>
-      <UnorderedListItem>Uw kind komt zelf mee naar de afspraak voor het aanvragen en ophalen.</UnorderedListItem>
-    </UnorderedList>
-  ),
+  args: {
+    className: 'nl-unordered-list--example-counter-marker',
+    children: (
+      <>
+        <UnorderedListItem>
+          Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een ID-kaart.
+        </UnorderedListItem>
+        <UnorderedListItem>
+          Kinderen jonger dan 18 jaar hebben toestemming nodig bij de aanvraag van een paspoort.
+        </UnorderedListItem>
+        <UnorderedListItem>Uw kind komt zelf mee naar de afspraak voor het aanvragen en ophalen.</UnorderedListItem>
+      </>
+    ),
+  },
   parameters: {
     docs: {
       description: {
@@ -286,37 +315,39 @@ Het probleem ontstaat omdat de tekst met de CSS-eigenschappen \`counter-reset\` 
 export const UnorderedListSVGNotAccessible: Story = {
   name: "Fout: Unordered List met SVG's als leestekens zonder toegankelijke implementatie",
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <UnorderedList {...args}>
-      <UnorderedListItem
-        marker={
-          <Icon>
-            <ExampleIconCheck />
-          </Icon>
-        }
-      >
-        Minimaal 10 karakters lang.
-      </UnorderedListItem>
-      <UnorderedListItem
-        marker={
-          <Icon>
-            <ExampleIconCheck />
-          </Icon>
-        }
-      >
-        Minimaal één cijfer.
-      </UnorderedListItem>
-      <UnorderedListItem
-        marker={
-          <Icon>
-            <ExampleIconX />
-          </Icon>
-        }
-      >
-        Minimaal één speciaal karakter.
-      </UnorderedListItem>
-    </UnorderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <UnorderedListItem
+          marker={
+            <Icon>
+              <ExampleIconCheck />
+            </Icon>
+          }
+        >
+          Minimaal 10 karakters lang.
+        </UnorderedListItem>
+        <UnorderedListItem
+          marker={
+            <Icon>
+              <ExampleIconCheck />
+            </Icon>
+          }
+        >
+          Minimaal één cijfer.
+        </UnorderedListItem>
+        <UnorderedListItem
+          marker={
+            <Icon>
+              <ExampleIconX />
+            </Icon>
+          }
+        >
+          Minimaal één speciaal karakter.
+        </UnorderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       fail: [WCAG22_111_NON_TEXT_CONTENT],
@@ -336,40 +367,42 @@ Dit kan via een zichtbare tekst, een visueel verstopte tekst of het WAI-ARIA-att
 export const UnorderedListInformativeIconBadAlt: Story = {
   name: 'Fout: Unordered List met Custom Marker met informatief icoon met ontoegankelijke tekst',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <UnorderedList {...args}>
-      <UnorderedListItem
-        marker={
-          <Icon>
-            <ExampleIconCheck />
-          </Icon>
-        }
-        markerLabel="Check Icoon."
-      >
-        Minimaal 10 karakters lang.
-      </UnorderedListItem>
-      <UnorderedListItem
-        marker={
-          <Icon>
-            <ExampleIconCheck />
-          </Icon>
-        }
-        markerLabel="Check Icoon."
-      >
-        Minimaal één cijfer.
-      </UnorderedListItem>
-      <UnorderedListItem
-        marker={
-          <Icon>
-            <ExampleIconX />
-          </Icon>
-        }
-        markerLabel="Kruis Icoon."
-      >
-        Minimaal één speciaal karakter.
-      </UnorderedListItem>
-    </UnorderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <UnorderedListItem
+          marker={
+            <Icon>
+              <ExampleIconCheck />
+            </Icon>
+          }
+          markerLabel="Check Icoon."
+        >
+          Minimaal 10 karakters lang.
+        </UnorderedListItem>
+        <UnorderedListItem
+          marker={
+            <Icon>
+              <ExampleIconCheck />
+            </Icon>
+          }
+          markerLabel="Check Icoon."
+        >
+          Minimaal één cijfer.
+        </UnorderedListItem>
+        <UnorderedListItem
+          marker={
+            <Icon>
+              <ExampleIconX />
+            </Icon>
+          }
+          markerLabel="Kruis Icoon."
+        >
+          Minimaal één speciaal karakter.
+        </UnorderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       fail: [WCAG22_111_NON_TEXT_CONTENT],
