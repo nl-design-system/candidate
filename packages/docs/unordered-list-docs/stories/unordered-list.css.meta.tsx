@@ -8,7 +8,7 @@ const meta = {
   argTypes: {
     nlUnorderedList: {
       name: 'nl-unordered-list',
-      description: 'De basis class van de component.',
+      description: 'De basis class van de component, op het HTML-element `ul`.',
       control: false,
       type: { name: 'other', value: 'string', required: true },
       table: {
@@ -29,7 +29,17 @@ const meta = {
     nlUnorderedListMarker: {
       name: 'nl-unordered-list__marker',
       description:
-        'De Custom Marker, op een HTML-element `span` als direct child van het item. Het item verbergt dan het standaard leesteken. Het icoon erin is verborgen voor hulpsoftware met het HTML-attribuut `aria-hidden="true"`.',
+        'De class voor de marker van het item, op een HTML-element `span` als direct child van het item. Het item verbergt dan het standaard leesteken.',
+      control: false,
+      table: {
+        category: CLASSES,
+        type: { summary: undefined },
+      },
+    },
+    nlUnorderedListMarkerContent: {
+      name: 'nl-unordered-list__marker-content',
+      description:
+        'De class voor de marker content, op een HTML-element `span` als direct child van de marker. Wanneer de marker geen label bevat, wordt de content verborgen voor hulpsoftware met het HTML-attribuut `aria-hidden="true"`.',
       control: false,
       table: {
         category: CLASSES,
@@ -39,7 +49,7 @@ const meta = {
     nlUnorderedListMarkerLabel: {
       name: 'nl-unordered-list__marker-label',
       description:
-        'De visueel verborgen tekst van de Custom Marker, op een HTML-element `span`. Gebruik deze wanneer de Custom Marker betekenis toevoegt.',
+        'De class voor de marker label met visueel verborgen tekst, op een HTML-element `span` als direct child van de marker.',
       control: false,
       table: {
         category: CLASSES,
