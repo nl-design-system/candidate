@@ -144,6 +144,36 @@ De volgende props worden expliciet ondersteund:
 | `ref`       | `Ref<HTMLOListElement>`              | -       | nee       | Ref naar het onderliggende `ol` HTML-element.                                               |
 | `restProps` | `OlHTMLAttributes<HTMLOListElement>` | -       | nee       | Overige standaard HTML-attributen en events worden doorgestuurd naar het `ol` HTML-element. |
 
+#### OrderedListMarker
+
+##### OrderedListMarker extends
+
+Extends `<HTMLSpanElement>` voor standaard HTML-attributen en events van een HTML `span` element.
+
+Alle standaard HTML-attributen en events worden doorgestuurd naar het onderliggende `span` HTML-element.
+
+##### OrderedListMarker properties
+
+De volgende props worden expliciet ondersteund:
+
+| Prop        | Type                              | Default | Verplicht | Omschrijving                                                                                  |
+| ----------- | --------------------------------- | ------- | --------- | --------------------------------------------------------------------------------------------- |
+| `children`  | `ReactNode`                       | -       | nee       | De inhoud van de component.                                                                   |
+| `label`     | `ReactNode`                       | -       | nee       | Toegankelijke naam voor de component.                                                         |
+| `className` | `string`                          | -       | nee       | Extra CSS classes naast `nl-ordered-list__marker`.                                            |
+| `ref`       | `Ref<HTMLSpanElement>`            | -       | nee       | Ref naar het onderliggende `span` HTML-element.                                               |
+| `restProps` | `HTMLAttributes<HTMLSpanElement>` | -       | nee       | Overige standaard HTML-attributen en events worden doorgestuurd naar het `span` HTML-element. |
+
+##### Geldige combinaties van React OrderedListMarker properties
+
+| Configuratie                                                     | Geldig | Opmerking                                                           |
+| ---------------------------------------------------------------- | :----: | ------------------------------------------------------------------- |
+| `<OrderedListMarker label="Stap 1"><Icon /></OrderedListMarker>` |   ✅   | Een Custom Marker moet een toegankelijke naam hebben.               |
+| `<OrderedListMarker><Icon /></OrderedListMarker>`                |   ❌   | `label` is verplicht wanneer een Custom Marker wordt gebruikt.      |
+| `<OrderedListMarker label="Stap 1"></OrderedListMarker>`         |   ❌   | `label` heeft alleen betekenis wanneer ook `children` is opgegeven. |
+
+TODO: in dit document zeggen we nog dat label verplicht is. In de code is label optioneel.
+
 #### OrderedListItem
 
 ##### OrderedListItem extends
