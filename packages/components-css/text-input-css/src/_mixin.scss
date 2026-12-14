@@ -1,11 +1,14 @@
 /*
  * States set the private border variables. Extra border width is an inset `box-shadow`, so the layout doesn't shift.
- *
- * `--nl-text-input-autocomplete-ui-size` is space for a password manager button. Not a design token: use `0px` to
- * turn it off.
  */
 @mixin nl-text-input {
-  --_nl-text-input-autocomplete-ui-size: var(--nl-text-input-autocomplete-ui-size, 44px);
+  /* `<input>` doesn't inherit `font-feature-settings` by default, so explicitly enable inheritance so
+   * OpenType features of the page also apply to the value.
+   *
+   * Configure `max-inline-size` to prevent overflow the container on a small screen,
+   * even when `inline-size` is configured.
+   */
+
   --_nl-text-input-border-color: var(--nl-text-input-border-color);
   --_nl-text-input-border-width: var(--nl-text-input-border-width);
 
@@ -20,16 +23,13 @@
   color: var(--nl-text-input-color);
   column-gap: var(--nl-text-input-column-gap);
   font-family: var(--nl-text-input-font-family);
-
-  /* `<input>` doesn't inherit `font-feature-settings`, so OpenType features of the page also apply to the value. */
   font-feature-settings: inherit;
   font-size: var(--nl-text-input-font-size);
   font-weight: var(--nl-text-input-font-weight);
   line-height: var(--nl-text-input-line-height);
-
-  /* Don't overflow the container on a small screen. */
   max-inline-size: 100%;
-  min-inline-size: var(--nl-text-input-min-inline-size);
+  min-block-size: var(--nl-text-input-min-block-size, 44px);
+  min-inline-size: var(--nl-text-input-min-inline-size, 44px);
   padding-block-end: var(--nl-text-input-padding-block-end);
   padding-block-start: var(--nl-text-input-padding-block-start);
   padding-inline-end: var(--nl-text-input-padding-inline-end);
@@ -58,12 +58,11 @@
  * dashed ring would hide the dashes. The fallbacks keep the focus visible without tokens.
  */
 @mixin nl-text-input--focus-visible {
+  --_nl-text-input-border-color: var(--nl-text-input-focus-border-color);
+  --_nl-text-input-border-width: var(--nl-text-input-focus-border-width);
+
   background-color: var(--nl-text-input-focus-background-color);
   color: var(--nl-text-input-focus-color);
-  outline-color: var(--nl-text-input-focus-border-color);
-  outline-offset: 0;
-  outline-style: dashed;
-  outline-width: var(--nl-text-input-focus-border-width);
 }
 
 @mixin nl-text-input--invalid {
@@ -99,23 +98,33 @@
 
 /* Size token is the width of the whole field, plus the space for a password manager button. */
 @mixin nl-text-input--xs {
-  inline-size: calc(var(--nl-text-input-xs-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
+  inline-size: calc(
+    var(--nl-text-input-value-xs-inline-size) + var(--nl-text-input-autocomplete-button-inline-size, 44px)
+  );
 }
 
 @mixin nl-text-input--sm {
-  inline-size: calc(var(--nl-text-input-sm-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
+  inline-size: calc(
+    var(--nl-text-input-value-sm-inline-size) + var(--nl-text-input-autocomplete-button-inline-size, 44px)
+  );
 }
 
 @mixin nl-text-input--md {
-  inline-size: calc(var(--nl-text-input-md-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
+  inline-size: calc(
+    var(--nl-text-input-value-md-inline-size) + var(--nl-text-input-autocomplete-button-inline-size, 44px)
+  );
 }
 
 @mixin nl-text-input--lg {
-  inline-size: calc(var(--nl-text-input-lg-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
+  inline-size: calc(
+    var(--nl-text-input-value-lg-inline-size) + var(--nl-text-input-autocomplete-button-inline-size, 44px)
+  );
 }
 
 @mixin nl-text-input--xl {
-  inline-size: calc(var(--nl-text-input-xl-inline-size) + var(--_nl-text-input-autocomplete-ui-size));
+  inline-size: calc(
+    var(--nl-text-input-value-xl-inline-size) + var(--nl-text-input-autocomplete-button-inline-size, 44px)
+  );
 }
 
 @mixin nl-text-input--stretch {

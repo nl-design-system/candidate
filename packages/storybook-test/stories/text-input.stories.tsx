@@ -18,6 +18,7 @@ import acceptanceCriteria from '../../docs/text-input-docs/docs/acceptance-crite
 import componentMarkdown from '../../docs/text-input-docs/docs/component.md?raw';
 import reactMeta from '../../docs/text-input-docs/stories/text-input.react.meta';
 import acceptanceCriteriaData from '../../docs/text-input-docs/stories/acceptance-criteria';
+import commonAcceptanceCriteriaData from '@nl-design-system-candidate/storybook-shared/src/common-acceptance-criteria';
 import { CustomDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 import tokens from '../../tokens/text-input-tokens/tokens.json';
 import { FormFieldDescription } from '../../components-react/form-field-description-react/src/form-field-description';
@@ -107,7 +108,7 @@ const meta = {
     },
     parameters: {
       acceptanceCriteria,
-      acceptanceCriteriaData,
+      acceptanceCriteriaData: [...acceptanceCriteriaData, ...commonAcceptanceCriteriaData],
       // TODO: When component is implemented, enable Chromatic
       chromatic: { disableSnapshot: true },
       docs: {
@@ -207,18 +208,39 @@ export const TextInputDefault: Story = {
   render: () => (
     <>
       <div>
-        <label htmlFor="64099010-9164-448b-a733-fcdfe551f2f2">Naam</label>
+        <label htmlFor="64099010-9164-448b-a733-fcdfe551f2f2">Onderwerp</label>
       </div>
       <div>
-        <TextInput id="64099010-9164-448b-a733-fcdfe551f2f2" autoComplete="name" />
+        <TextInput id="64099010-9164-448b-a733-fcdfe551f2f2" />
       </div>
     </>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['bd2aa3bb-1f09-4790-b540-5388244100c4'],
+    },
+    visibleDesignTokens: [
+      'nl.text-input.background-color',
+      'nl.text-input.border-color',
+      'nl.text-input.border-width',
+      'nl.text-input.border-radius',
+      'nl.text-input.border-width',
+      'nl.text-input.color',
+      'nl.text-input.font-family',
+      'nl.text-input.font-size',
+      'nl.text-input.font-weight',
+      'nl.text-input.line-height',
+      'nl.text-input.padding-inline-start',
+      'nl.text-input.padding-inline-end',
+      'nl.text-input.padding-block-end',
+      'nl.text-input.padding-block-start',
+      // TODO: 'nl.text-input.min-block-size',
+      // TODO: 'nl.text-input.min-inline-size',
+    ],
     docs: {
       description: {
         story:
-          'Een Text Input met een label. Een screenreader noemt de naam van het label, "Naam", als de Text Input de focus krijgt. Als je op het label klikt, krijgt de Text Input de focus. De browser kan je naam automatisch invullen.',
+          'Een Text Input met een label. Een screenreader noemt de naam van het label, "Onderwerp", als de Text Input de focus krijgt. Als je op het label klikt, krijgt de Text Input de focus. De browser kan je naam automatisch invullen. De breedte van de Text Input wordt bepaald door de browser.',
       },
     },
     status: { type: [] },
@@ -321,6 +343,70 @@ export const TextInputWithValue: Story = {
   },
 };
 
+export const TextInputWithLongValue: Story = {
+  name: 'Text Input met een lange waarde',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="5b023795-bcd3-4c8a-bf8f-357dd8e4a720">Voornaam</label>
+      </div>
+      <div>
+        <TextInput
+          id="5b023795-bcd3-4c8a-bf8f-357dd8e4a720"
+          autoComplete="given-name"
+          defaultValue="Willem-Alexander Claus George Ferdinand"
+        />
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Een Text Input met een ingevulde waarde die zo lang is dat niet de hele tekst zichtbaar is. Het is mogelijk de inhoud van de Text Input te scrollen, om de volledige waarde te lezen.',
+      },
+    },
+    status: { type: [] },
+    testResult: {
+      date: '2026-11-27',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
+  },
+};
+
 export const TextInputWithPlaceholder: Story = {
   name: 'Text Input met een placeholder',
   render: () => (
@@ -343,6 +429,7 @@ export const TextInputWithPlaceholder: Story = {
     </>
   ),
   parameters: {
+    visibleDesignTokens: ['nl.text-input.placeholder.color'],
     docs: {
       description: {
         story:
@@ -1304,6 +1391,7 @@ export const TextInputHover: Story = {
     </>
   ),
   parameters: {
+    visibleDesignTokens: ['nl.text-input.hover.border-width'],
     docs: {
       description: {
         story: 'Een Text Input zoals die eruitziet als je er met de muis overheen gaat: de rand is dikker.',
@@ -1367,6 +1455,12 @@ export const TextInputFocusVisible: Story = {
     </>
   ),
   parameters: {
+    visibleDesignTokens: [
+      'nl.text-input.focus.background-color',
+      'nl.text-input.focus.border-color',
+      'nl.text-input.focus.border-width',
+      'nl.text-input.focus.color',
+    ],
     docs: {
       description: {
         story:
@@ -1437,6 +1531,12 @@ export const TextInputInvalid: Story = {
     </>
   ),
   parameters: {
+    visibleDesignTokens: [
+      'nl.text-input.invalid.background-color',
+      'nl.text-input.invalid.border-color',
+      'nl.text-input.invalid.border-width',
+      'nl.text-input.invalid.color',
+    ],
     docs: {
       description: {
         story:
@@ -1497,6 +1597,11 @@ export const TextInputDisabled: Story = {
     </>
   ),
   parameters: {
+    visibleDesignTokens: [
+      'nl.text-input.disabled.background-color',
+      'nl.text-input.disabled.border-color',
+      'nl.text-input.disabled.color',
+    ],
     docs: {
       description: {
         story:
@@ -1557,6 +1662,11 @@ export const TextInputReadOnly: Story = {
     </>
   ),
   parameters: {
+    visibleDesignTokens: [
+      'nl.text-input.read-only.background-color',
+      'nl.text-input.read-only.border-color',
+      'nl.text-input.read-only.color',
+    ],
     docs: {
       description: {
         story:
@@ -1619,11 +1729,9 @@ export const TextInputRequired: Story = {
   parameters: {
     docs: {
       description: {
-        story: `
-      Een Text Input die ingevuld moet worden. Hulpsoftware meldt dat het veld verplicht is. Het label maakt dit ook zichtbaar duidelijk, want \`required\` heeft geen eigen styling.
+        story: `Een Text Input die ingevuld moet worden. Hulpsoftware meldt dat het veld verplicht is. Het label maakt dit ook zichtbaar duidelijk, want \`required\` heeft geen eigen styling.
 
-    De Text Input ziet er niet uit als invalid. De Text Input maakt standaard geen gebruik van CSS \`:invalid\` en \`:user-invalid\`.
-    `,
+De Text Input ziet er niet uit als invalid. De Text Input maakt standaard geen gebruik van CSS \`:invalid\` en \`:user-invalid\`.`,
       },
     },
     status: { type: [] },
@@ -2644,6 +2752,7 @@ export const TextInputValueSizeXs: Story = {
     </>
   ),
   parameters: {
+    visibleDesignTokens: ['nl.text-input.value.xs.inline-size'],
     docs: {
       description: {
         story:
@@ -2713,6 +2822,7 @@ export const TextInputValueSizeSm: Story = {
     </>
   ),
   parameters: {
+    visibleDesignTokens: ['nl.text-input.value.sm.inline-size'],
     docs: {
       description: {
         story:
@@ -2779,6 +2889,7 @@ export const TextInputValueSizeMd: Story = {
     </>
   ),
   parameters: {
+    visibleDesignTokens: ['nl.text-input.value.md.inline-size'],
     docs: {
       description: {
         story:
@@ -2845,6 +2956,7 @@ export const TextInputValueSizeLg: Story = {
     </>
   ),
   parameters: {
+    visibleDesignTokens: ['nl.text-input.value.lg.inline-size'],
     docs: {
       description: {
         story:
@@ -2911,6 +3023,7 @@ export const TextInputValueSizeXl: Story = {
     </>
   ),
   parameters: {
+    visibleDesignTokens: ['nl.text-input.value.xl.inline-size'],
     docs: {
       description: {
         story:

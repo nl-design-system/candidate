@@ -3,6 +3,7 @@ import { Controls, Description, Stories, Subtitle, Title, Primary } from '@story
 import { AcceptanceCriteria } from './AcceptanceCriteria';
 import { DesignTokens } from './DesignTokens';
 import { AcceptanceCriteriaOverviewChecklist } from './AcceptanceCriteriaChecklist';
+import { DesignTokensCoverage } from './DesignTokensCoverage';
 import { TranscriptDocs } from './TranscriptDocs';
 
 export const DocsPage = () => (
@@ -26,6 +27,7 @@ export const TestDocsPage = () => (
     <AcceptanceCriteria />
     <AcceptanceCriteriaOverviewChecklist />
     <TranscriptDocs />
+    <DesignTokensCoverage />
   </>
 );
 

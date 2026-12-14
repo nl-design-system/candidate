@@ -27,6 +27,7 @@
     "@nl-design-system-candidate/link-react": "workspace:*",
     "@nl-design-system-candidate/paragraph-react": "workspace:*",
     "@nl-design-system-candidate/storybook-shared": "workspace:*",
+    "@nl-design-system-candidate/text-input-tokens": "workspace:*",
     "@nl-design-system-unstable/voorbeeld-design-tokens": "7.4.1",
     "@storybook/addon-docs": "10.6.7",
     "@storybook/react-vite": "10.6.7",

@@ -342,6 +342,23 @@ const data: AcceptanceCriterium[] = [
     tags: ['developer'],
     title: 'CSS of components must not rely on a `reset.css`. Define properties such as `box-sizing` explicitly.',
   },
+  {
+    id: '158f5731-7e63-412c-b880-b9ba3f0ecf94',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'CSS selectors houden rekening met case-insensitive en case-sensitive attributen',
+  },
+  {
+    id: 'bd2aa3bb-1f09-4790-b540-5388244100c4',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'De minimale pointer target size van interactieve componenten is standaard hardcoded 44x44px, tenzij via CSS variables een andere keuze is gemaakt.',
+  },
 ];
 
 export default data;
