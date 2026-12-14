@@ -82,10 +82,25 @@ is overridden via CSS; the `role="list"` attribute restores them.
 
 ### With a custom marker
 
-Use a custom marker to replace the default bullet with an icon or other visual. Hide the icon from
-assistive technology with `aria-hidden="true"`. Provide the accessible label via a visually hidden
+Use a custom marker to replace the default bullet with an icon or other visual.
+
+```html
+<ul class="nl-unordered-list" role="list">
+  <li class="nl-unordered-list__item">
+    <span class="nl-unordered-list__marker">
+      <span class="nl-unordered-list__marker-content">
+        <!-- icon -->
+      </span>
+    </span>
+    Bring your old passport
+  </li>
+</ul>
+```
+
+When the icon does not provide an accessible label, provide the accessible label via a visually hidden
 `<span class="nl-unordered-list__marker-label">`. End the label with a non-breaking space (`&nbsp;`), so screen
-readers read the label and the item text as separate words.
+readers read the label and the item text as separate words. Hide the icon from assistive technology with
+`aria-hidden="true"`.
 
 ```html
 <ul class="nl-unordered-list" role="list">

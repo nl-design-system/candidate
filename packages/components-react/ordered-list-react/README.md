@@ -54,9 +54,36 @@ import { OrderedList, OrderedListItem } from '@nl-design-system-candidate/ordere
 
 ### With a custom marker
 
-Use the `marker` and `markerLabel` props on `OrderedListItem`. The marker is automatically hidden from
-assistive technology with `aria-hidden="true"`, and `markerLabel` is rendered as visually hidden accessible
-text.
+Use the `marker` prop on `OrderedListItem` to replace the default counter with an icon or other visual.
+
+```jsx
+import { Icon } from '@example/icon-react';
+import { IconNumber1, IconNumber2 } from '@example/icons';
+
+<OrderedList>
+  <OrderedListItem
+    marker={
+      <Icon label="Step 1.">
+        <IconNumber1 />
+      </Icon>
+    }
+  >
+    Gather documents
+  </OrderedListItem>
+  <OrderedListItem
+    marker={
+      <Icon label="Step 2.">
+        <IconNumber2 />
+      </Icon>
+    }
+  >
+    Make an appointment
+  </OrderedListItem>
+</OrderedList>;
+```
+
+When the icon does not provide an accessible label, provide the accessible label using the
+`markerLabel` prop on `OrderedListItem`.
 
 ```jsx
 import { Icon } from '@example/icon-react';
@@ -85,6 +112,9 @@ import { IconNumber1, IconNumber2 } from '@example/icons';
   </OrderedListItem>
 </OrderedList>;
 ```
+
+The marker is automatically hidden from assistive technology with `aria-hidden="true"` when
+`markerLabel` is set, and `markerLabel` is rendered as visually hidden accessible text.
 
 Pass only the icon to `marker`. `OrderedListItem` renders the marker element around it.
 

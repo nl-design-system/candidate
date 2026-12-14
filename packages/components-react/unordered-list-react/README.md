@@ -54,9 +54,36 @@ import { UnorderedList, UnorderedListItem } from '@nl-design-system-candidate/un
 
 ### With a custom marker
 
-Use the `marker` and `markerLabel` props on `UnorderedListItem`. The marker is automatically hidden from
-assistive technology with `aria-hidden="true"`, and `markerLabel` is rendered as visually hidden accessible
-text.
+Use the `marker` prop on `UnorderedListItem` to replace the default bullet with an icon or other visual.
+
+```jsx
+import { Icon } from '@example/icon-react';
+import { IconPointFilled } from '@example/icons';
+
+<UnorderedList>
+  <UnorderedListItem
+    marker={
+      <Icon label="Bullet">
+        <IconPointFilled />
+      </Icon>
+    }
+  >
+    Passport photo, no older than 6 months
+  </UnorderedListItem>
+  <UnorderedListItem
+    marker={
+      <Icon label="Bullet">
+        <IconPointFilled />
+      </Icon>
+    }
+  >
+    Your old passport
+  </UnorderedListItem>
+</UnorderedList>;
+```
+
+When the icon does not provide an accessible label, provide the accessible label using the
+`markerLabel` prop on `UnorderedListItem`.
 
 ```jsx
 import { Icon } from '@example/icon-react';
@@ -85,6 +112,9 @@ import { IconPointFilled } from '@example/icons';
   </UnorderedListItem>
 </UnorderedList>;
 ```
+
+The marker is automatically hidden from assistive technology with `aria-hidden="true"` when
+`markerLabel` is set, and `markerLabel` is rendered as visually hidden accessible text.
 
 Pass only the icon to `marker`. `UnorderedListItem` renders the marker element around it.
 

@@ -83,10 +83,25 @@ is overridden via CSS; the `role="list"` attribute restores them.
 
 ### With a custom marker
 
-Use a custom marker to replace the default counter with an icon or other visual. Hide the icon from
-assistive technology with `aria-hidden="true"`. Provide the accessible label via a visually hidden
+Use a custom marker to replace the default counter with an icon or other visual.
+
+```html
+<ol class="nl-ordered-list" role="list">
+  <li class="nl-ordered-list__item">
+    <span class="nl-ordered-list__marker">
+      <span class="nl-ordered-list__marker-content">
+        <!-- icon -->
+      </span>
+    </span>
+    Gather documents
+  </li>
+</ol>
+```
+
+When the icon does not provide an accessible label, provide the accessible label via a visually hidden
 `<span class="nl-ordered-list__marker-label">`. End the label with a non-breaking space (`&nbsp;`), so screen
-readers read the label and the item text as separate words.
+readers read the label and the item text as separate words. Hide the icon from assistive technology with
+`aria-hidden="true"`.
 
 ```html
 <ol class="nl-ordered-list" role="list">
