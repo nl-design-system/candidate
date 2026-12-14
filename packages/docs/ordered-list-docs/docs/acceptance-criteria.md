@@ -103,6 +103,7 @@ Voor de HTML component:
 - Element classes:
   - `nl-ordered-list__item`
   - `nl-ordered-list__marker` voor `::marker` als mixin en voor Custom Marker als class
+  - `nl-ordered-list__marker-content`
   - `nl-ordered-list__marker-label`
 
 - HTML classes:
@@ -114,12 +115,13 @@ Voor de HTML component:
 
 #### Geldige combinaties van CSS classes
 
-| Configuratie                    | Geldig | Opmerking                                                     |
-| ------------------------------- | :----: | ------------------------------------------------------------- |
-| `nl-ordered-list`               |   ✅   |                                                               |
-| `nl-ordered-list__item`         |   ✅   | Gebruik als child van `nl-ordered-list`.                      |
-| `nl-ordered-list__marker`       |   ✅   | Gebruik een Custom Marker binnen een `nl-ordered-list__item`. |
-| `nl-ordered-list__marker-label` |   ✅   | Gebruik als child van `nl-ordered-list__marker`.              |
+| Configuratie                      | Geldig | Opmerking                                                     |
+| --------------------------------- | :----: | ------------------------------------------------------------- |
+| `nl-ordered-list`                 |   ✅   |                                                               |
+| `nl-ordered-list__item`           |   ✅   | Gebruik als child van `nl-ordered-list`.                      |
+| `nl-ordered-list__marker`         |   ✅   | Gebruik een Custom Marker binnen een `nl-ordered-list__item`. |
+| `nl-ordered-list__marker-label`   |   ✅   | Gebruik als child van `nl-ordered-list__marker`.              |
+| `nl-ordered-list__marker-content` |   ✅   | Gebruik als child van `nl-ordered-list__marker`.              |
 
 ### React API
 
