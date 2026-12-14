@@ -53,7 +53,7 @@ If you use SCSS:
 | `.nl-unordered-list__item`           | The list item class. Use it on each `<li>` element.                                                                                        |
 | `.nl-unordered-list__marker`         | The custom marker container. Use it on a `<span>` as a direct child of `.nl-unordered-list__item`; the item then hides its default marker. |
 | `.nl-unordered-list__marker-content` | The visible content of the custom marker. Use it on a `<span>` as a direct child of `.nl-unordered-list__marker`.                          |
-| `.nl-unordered-list__marker-label`   | Visually hidden label inside a custom marker. Use it on a `<span>` element.                                                                |
+| `.nl-unordered-list__marker-label`   | Visually hidden label inside a custom marker. Use it on a `<span>` element as a direct child of `.nl-unordered-list__marker`.              |
 | `.nl-html--all`                      | HTML context class (from `html/unordered-list.css`). Styles every `<ul>` and its direct `<li>` children inside it.                         |
 | `.nl-html--unordered-list`           | HTML context class (from `html/unordered-list.css`). Styles every `<ul>` and its direct `<li>` children inside it.                         |
 
