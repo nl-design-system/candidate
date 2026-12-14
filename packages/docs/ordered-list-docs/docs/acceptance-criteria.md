@@ -13,14 +13,6 @@
 
 #### Item
 
-##### Level
-
-Enum
-
-- 1
-- 2
-- 3
-
 ##### Marker (design)
 
 Enum
