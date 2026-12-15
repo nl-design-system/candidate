@@ -10,7 +10,7 @@ const externalLinks = getExternalLinks('https://nldesignsystem.nl/unordered-list
 const meta = {
   ...unorderedListMeta,
   ...externalLinks,
-  title: 'In Progress/React Componenten/Unordered List',
+  title: 'React Componenten/Unordered List',
   id: 'unordered-list',
 } satisfies Meta<typeof UnorderedListComponent>;
 

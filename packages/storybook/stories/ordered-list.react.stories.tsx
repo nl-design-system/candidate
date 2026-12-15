@@ -10,7 +10,7 @@ const externalLinks = getExternalLinks('https://nldesignsystem.nl/ordered-list',
 const meta = {
   ...orderedListMeta,
   ...externalLinks,
-  title: 'In Progress/React Componenten/Ordered List',
+  title: 'React Componenten/Ordered List',
   id: 'ordered-list',
 } satisfies Meta<typeof OrderedListComponent>;
 

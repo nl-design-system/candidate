@@ -10,7 +10,7 @@ const externalLinks = getExternalLinks('https://nldesignsystem.nl/unordered-list
 
 const meta = {
   ...mergeCssMeta(unorderedListMeta, externalLinks),
-  title: 'In Progress/CSS Componenten/Unordered List',
+  title: 'CSS Componenten/Unordered List',
   id: 'css-unordered-list',
 } satisfies Meta<typeof UnorderedListComponent>;
 

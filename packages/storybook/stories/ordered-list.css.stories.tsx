@@ -10,7 +10,7 @@ const externalLinks = getExternalLinks('https://nldesignsystem.nl/ordered-list',
 
 const meta = {
   ...mergeCssMeta(orderedListMeta, externalLinks),
-  title: 'In Progress/CSS Componenten/Ordered List',
+  title: 'CSS Componenten/Ordered List',
   id: 'css-ordered-list',
 } satisfies Meta<typeof OrderedListComponent>;
 
