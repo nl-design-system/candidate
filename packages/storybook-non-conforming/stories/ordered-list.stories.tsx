@@ -395,7 +395,28 @@ export const OrderedListEmojiAltInCssContent: Story = {
       description: {
         story: `Bezoekers zien een emoji als marker. Screenreaders lezen tekst uit de CSS-eigenschap \`content\` niet allemaal op dezelfde manier voor: de ene screenreader leest de naam van de emoji voor, zoals "toets 1", de andere slaat de marker over. De boodschap van de marker is daardoor niet voor iedereen betrouwbaar beschikbaar, en de tekst kan niet worden vertaald of gekopieerd.
 
-Het probleem ontstaat omdat de marker via de CSS-eigenschap \`content\` is toegevoegd in plaats van als toegankelijke marker in de HTML. Gebruik een standaard lijstmarker, of stel een toegankelijke alternatieve tekst beschikbaar, zodat de boodschap voor iedereen duidelijk is.`,
+Het probleem ontstaat omdat de marker via de CSS-eigenschap \`content\` is toegevoegd in plaats van als toegankelijke marker in de HTML. Gebruik een standaard lijstmarker, of stel een toegankelijke alternatieve tekst beschikbaar, zodat de boodschap voor iedereen duidelijk is.
+
+| Combinatie         | ::before Unicode in content-property | ::before Unicode met alternatieve tekst in content-property | ::marker zonder alternatieve tekst | Counter-methode           |
+| ------------------ | ---------------- | --------------------------------------- | ---------------------------------- | ------------------------ |
+| NVDA - Chrome      | Ondersteund      | Niet ondersteund                        | Ondersteund                        | Gedeeltelijk ondersteund |
+| NVDA - Firefox     | Ondersteund      | Ondersteund                             | Ondersteund                        | Ondersteund              |
+| Jaws - Chrome      | Niet ondersteund | Ondersteund                             | Ondersteund                        | Ondersteund              |
+| Jaws - Firefox     | Niet ondersteund | Ondersteund                             | Ondersteund                        | Ondersteund              |
+| TalkBack - Firefox | Niet ondersteund | Ondersteund                             | Ondersteund                        | Gedeeltelijk ondersteund |
+| TalkBack - Chrome  | Niet ondersteund | Niet ondersteund                        | Niet ondersteund - mogelijke bug   | Niet ondersteund         |
+| VoiceOver - Safari | Ondersteund      | Niet ondersteund                        | Ondersteund                        | Niet ondersteund         |
+
+De test is uitgevoerd op 19 mei 2026 met:
+
+- NVDA 2026
+- Chrome 148
+- Firefox 151
+- Jaws 2026
+- TalkBack 16
+- Safari 26.5 with VoiceOver
+
+[Volgens de baseline van mei 2026](https://nldesignsystem.nl/baseline/2026-05/)`,
       },
     },
     testResult: {
