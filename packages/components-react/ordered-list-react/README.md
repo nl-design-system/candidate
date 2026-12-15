@@ -2,8 +2,6 @@
 
 # Ordered List React
 
-An ordered list where the sequence of items is meaningful.
-
 A list where the order of items matters.
 
 ## Installation
