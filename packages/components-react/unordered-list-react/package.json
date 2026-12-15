@@ -32,7 +32,6 @@
     "url": "git@github.com:nl-design-system/candidate.git",
     "directory": "packages/components-react/unordered-list-react"
   },
-  "private": true,
   "publishConfig": {
     "access": "public",
     "provenance": true
