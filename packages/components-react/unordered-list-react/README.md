@@ -2,8 +2,6 @@
 
 # Unordered List React
 
-An unordered list where the sequence of items is not meaningful.
-
 A list where the order of the items is not important.
 
 ## Installation
