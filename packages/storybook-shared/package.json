@@ -1,5 +1,6 @@
 {
   "name": "@nl-design-system-candidate/storybook-shared",
+  "version": "0.0.0",
   "license": "EUPL-1.2",
   "private": true,
   "devDependencies": {
