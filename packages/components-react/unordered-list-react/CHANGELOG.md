@@ -1,0 +1,12 @@
+# @nl-design-system-candidate/unordered-list-react
+
+## 1.0.0
+
+### Major Changes
+
+- 1514ffb: Initial release.
+
+### Patch Changes
+
+- Updated dependencies [1514ffb]
+  - @nl-design-system-candidate/unordered-list-css@1.0.0
