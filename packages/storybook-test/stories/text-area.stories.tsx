@@ -1335,6 +1335,7 @@ export const TextAreaDirAuto: Story = {
         WCAG22_253_LABEL_IN_NAME,
         WCAG22_257_DRAGGING_MOVEMENTS,
         WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_321_ON_FOCUS,
         WCAG22_322_ON_INPUT,
         WCAG22_332_LABELS_OR_INSTRUCTIONS,
@@ -1347,7 +1348,7 @@ export const TextAreaDirAuto: Story = {
         WCAG22_333_ERROR_SUGGESTION,
         WCAG22_337_REDUNDANT_ENTRY,
       ],
-      fail: [WCAG22_312_LANGUAGE_OF_PARTS],
+      fail: [],
     },
   },
 };
@@ -1475,6 +1476,7 @@ export const TextAreaPlaceholderTextZoom: Story = {
         WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_321_ON_FOCUS,
         WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
         WCAG22_412_NAME_ROLE_VALUE,
       ],
       notTested: [
@@ -1484,7 +1486,7 @@ export const TextAreaPlaceholderTextZoom: Story = {
         WCAG22_333_ERROR_SUGGESTION,
         WCAG22_337_REDUNDANT_ENTRY,
       ],
-      fail: [WCAG22_332_LABELS_OR_INSTRUCTIONS],
+      fail: [],
     },
   },
 };
@@ -1542,6 +1544,7 @@ De tekstafstand is vergroot volgens [WCAG Succescriterium 1.4.12 Tekstafstand](h
         WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_321_ON_FOCUS,
         WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
         WCAG22_412_NAME_ROLE_VALUE,
       ],
       notTested: [
@@ -1551,7 +1554,7 @@ De tekstafstand is vergroot volgens [WCAG Succescriterium 1.4.12 Tekstafstand](h
         WCAG22_333_ERROR_SUGGESTION,
         WCAG22_337_REDUNDANT_ENTRY,
       ],
-      fail: [WCAG22_332_LABELS_OR_INSTRUCTIONS],
+      fail: [],
     },
   },
 };
@@ -1843,7 +1846,9 @@ export const TextAreaHTMLClasses: Story = {
         WCAG22_258_TARGET_SIZE_MINIMUM,
         WCAG22_321_ON_FOCUS,
         WCAG22_322_ON_INPUT,
+        WCAG22_331_ERROR_IDENTIFICATION,
         WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_333_ERROR_SUGGESTION,
         WCAG22_412_NAME_ROLE_VALUE,
       ],
       notTested: [
@@ -1852,7 +1857,7 @@ export const TextAreaHTMLClasses: Story = {
         WCAG22_324_CONSISTENT_IDENTIFICATION,
         WCAG22_337_REDUNDANT_ENTRY,
       ],
-      fail: [WCAG22_331_ERROR_IDENTIFICATION, WCAG22_333_ERROR_SUGGESTION],
+      fail: [],
     },
   },
 };
