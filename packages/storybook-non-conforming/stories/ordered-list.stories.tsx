@@ -42,8 +42,6 @@ const meta = {
         type: 'dynamic',
       },
     },
-    // TODO: When component is implemented, enable Chromatic
-    chromatic: { disableSnapshot: true },
     externalLinks: [
       {
         name: 'Open op NL Design System',

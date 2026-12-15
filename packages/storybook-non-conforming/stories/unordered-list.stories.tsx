@@ -35,8 +35,6 @@ const meta = {
     },
     parameters: {
       acceptanceCriteriaList: [...acceptanceCriteria, ...commonAcceptanceCriteria],
-      // TODO: When component is implemented, enable Chromatic
-      chromatic: { disableSnapshot: true },
       docs: {
         components: {
           DocsStory: NonConformingDocsStory,
