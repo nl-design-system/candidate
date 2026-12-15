@@ -531,7 +531,7 @@ export const TextAreaDirAuto: Story = {
         <label htmlFor="e231f129-d9e8-4c93-96a8-92974e2ce68f">Bericht</label>
       </div>
       <div>
-        <TextArea id="e231f129-d9e8-4c93-96a8-92974e2ce68f" defaultValue="لدي سؤال حول طلبي." />
+        <TextArea id="e231f129-d9e8-4c93-96a8-92974e2ce68f" defaultValue="لدي سؤال حول طلبي." lang="ar" />
       </div>
     </>
   ),
@@ -591,8 +591,15 @@ export const TextAreaPlaceholderTextZoom: Story = {
       <div>
         <label htmlFor="97b9d996-51f2-4de9-9e49-844bb662e50e">Bericht</label>
       </div>
+      <div className="nl-form-field-description" id="97b9d996-51f2-4de9-9e49-844bb662e50e-description">
+        <p>Beschrijf wat er is gebeurd en vermeld eventueel de datum.</p>
+      </div>
       <div>
-        <TextArea id="97b9d996-51f2-4de9-9e49-844bb662e50e" placeholder="Op 3 maart is de container niet geleegd." />
+        <TextArea
+          aria-describedby="97b9d996-51f2-4de9-9e49-844bb662e50e-description"
+          id="97b9d996-51f2-4de9-9e49-844bb662e50e"
+          placeholder="Bijvoorbeeld: Op 3 maart is de container niet geleegd."
+        />
       </div>
     </>
   ),
@@ -617,8 +624,15 @@ export const TextAreaPlaceholderTextSpacing: Story = {
       <div>
         <label htmlFor="d276482d-7afa-475a-a40c-f2b22d5d6b11">Bericht</label>
       </div>
+      <div className="nl-form-field-description" id="d276482d-7afa-475a-a40c-f2b22d5d6b11-description">
+        <p>Beschrijf wat er is gebeurd en vermeld eventueel de datum.</p>
+      </div>
       <div>
-        <TextArea id="d276482d-7afa-475a-a40c-f2b22d5d6b11" placeholder="Op 3 maart is de container niet geleegd." />
+        <TextArea
+          aria-describedby="d276482d-7afa-475a-a40c-f2b22d5d6b11-description"
+          id="d276482d-7afa-475a-a40c-f2b22d5d6b11"
+          placeholder="Bijvoorbeeld: Op 3 maart is de container niet geleegd."
+        />
       </div>
     </>
   ),
@@ -757,8 +771,18 @@ export const TextAreaHTMLClasses: Story = {
       <div>
         <label htmlFor="a958a9f0-ef19-4424-a965-248a4d46b3a4">Toelichting</label>
       </div>
+      <div className="nl-form-field-error-message">
+        <p id="a958a9f0-ef19-4424-a965-248a4d46b3a4-error" className="nl-form-field-error-message__content">
+          Het veld Probleem is niet ingevuld. Dit is een verplicht veld.
+        </p>
+      </div>
       <div>
-        <textarea id="a958a9f0-ef19-4424-a965-248a4d46b3a4" aria-invalid="true" defaultValue="Kapot" />
+        <textarea
+          id="a958a9f0-ef19-4424-a965-248a4d46b3a4"
+          aria-describedby="a958a9f0-ef19-4424-a965-248a4d46b3a4-error"
+          aria-invalid="true"
+          defaultValue="Kapot"
+        />
       </div>
       <div>
         <label htmlFor="1246d405-a7ea-4d18-8385-90ee213cf55f">Opmerking</label>
