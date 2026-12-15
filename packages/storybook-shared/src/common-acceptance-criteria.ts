@@ -97,6 +97,25 @@ const data: AcceptanceCriterium[] = [
     title: 'De component gebruikt in forced colors mode de juiste systeemkleuren.',
   },
   {
+    id: '24816483-9b70-4879-bb41-dbcf2cdb2f69',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    // TODO: Dit is nog geen goede titel
+    title:
+      'Alle varianten die een eigen design hebben in forced colors mode, zijn vastgelegd in acceptatiecriteria van de component.',
+  },
+  {
+    id: '45f03083-f93f-4c0c-a915-3b8ec0b84c4a',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    // TODO: Dit is nog geen goede titel
+    title: 'Alle forced colors mode varianten worden getest met visuele regressietests.',
+  },
+  {
     // TODO: Uitzoeken: hoe gaan we om met acceptatiecriteria uit de Definition of Done?
     id: '333cbdb6-d00b-4355-a941-2562a0a4d421',
     context: ['component'],
@@ -358,6 +377,30 @@ const data: AcceptanceCriterium[] = [
     tags: ['developer'],
     title:
       'De minimale pointer target size van interactieve componenten is standaard hardcoded 44x44px, tenzij via CSS variables een andere keuze is gemaakt.',
+  },
+  {
+    id: '644d031a-d2c5-4450-8350-c02aad1b95d9',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'Elke design token wordt getest in visuele regressietests.',
+  },
+  {
+    id: '1bcd2cb3-be9d-45e6-95da-a44a86dc2aa2',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'De component zonder ingestelde design tokens wordt getest in visuele regressietests.',
+  },
+  {
+    id: '4b567514-c42f-4aca-bdcf-e36b1b36d836',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title: 'De vanilla HTML component wordt getest in visuele regressietests.',
   },
 ];
 

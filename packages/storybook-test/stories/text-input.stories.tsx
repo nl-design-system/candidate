@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unescaped-entities */
 import { merge } from 'lodash-es';
 import { useState } from 'react';
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
@@ -2352,6 +2353,16 @@ export const TextInputForcedColorsMode: Story = {
           disabled
         />
       </div>
+      <div>
+        <label htmlFor="668c1604-2237-4f3d-befd-148f930fe92e">Zoekterm</label>
+      </div>
+      <div>
+        <TextInput
+          id="668c1604-2237-4f3d-befd-148f930fe92e"
+          placeholder="Placeholder"
+          className="nl-text-input--forced-colors-test"
+        />
+      </div>
     </>
   ),
   parameters: {
@@ -2401,6 +2412,7 @@ export const TextInputForcedColorsMode: Story = {
     },
   },
 };
+
 export const TextInputFocusVisibleAndHover: Story = {
   name: 'Text Input met focus-visible en hover styling',
   render: () => (
@@ -2465,46 +2477,727 @@ export const TextInputFocusVisibleAndHover: Story = {
     },
   },
 };
-export const TextInputHTMLClasses: Story = {
-  name: 'Text Input zonder class names met nl-html--text-input',
+
+export const TextInputVanillaHtml: Story = {
+  name: 'Text Input in vanilla HTML',
   render: () => (
-    <div className="nl-html--text-input">
+    <div className="nl-html nl-html--text-input">
       <div>
-        <label htmlFor="9dd9ed6d-a8e4-4ea0-a483-9057a9de1b96">Naam</label>
+        <label htmlFor="5a39eaa1-d096-4fb0-a824-94ada6df7ef9">
+          <code>:not([type])</code>
+        </label>
       </div>
       <div>
-        <input id="9dd9ed6d-a8e4-4ea0-a483-9057a9de1b96" autoComplete="name" type="text" />
+        <input id="5a39eaa1-d096-4fb0-a824-94ada6df7ef9" />
       </div>
       <div>
-        <label htmlFor="a958a9f0-ef19-4424-a965-248a4d46b3a4">E-mailadres</label>
+        <label htmlFor="0e273b12-d4a7-4051-aaa3-4737f1f27720">
+          <code>[type="text" i]</code>
+        </label>
       </div>
       <div>
-        <input id="a958a9f0-ef19-4424-a965-248a4d46b3a4" aria-invalid="true" autoComplete="email" type="email" />
+        <input id="0e273b12-d4a7-4051-aaa3-4737f1f27720" type="text" />
       </div>
       <div>
-        <label htmlFor="1246d405-a7ea-4d18-8385-90ee213cf55f">Telefoonnummer</label>
+        <label htmlFor="cd6b2837-b604-4eb8-8a59-8fdc3907737e">
+          <code>[type="email" i]</code>
+        </label>
       </div>
       <div>
-        <input id="1246d405-a7ea-4d18-8385-90ee213cf55f" autoComplete="tel" disabled type="tel" />
+        <input id="cd6b2837-b604-4eb8-8a59-8fdc3907737e" type="email" />
       </div>
       <div>
-        <label htmlFor="a0e7a014-2176-463f-b611-821c9fddca87">Klantnummer</label>
+        <label htmlFor="16e952ce-1eeb-4ccb-aed9-34607143a439">
+          <code>[type="url" i]</code>
+        </label>
       </div>
       <div>
-        <input id="a0e7a014-2176-463f-b611-821c9fddca87" defaultValue="123456789" readOnly type="text" />
+        <input id="16e952ce-1eeb-4ccb-aed9-34607143a439" type="url" />
+      </div>
+      <div>
+        <label htmlFor="d493e133-2b33-449c-a9de-7ec62977c882">
+          <code>[type="tel" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="d493e133-2b33-449c-a9de-7ec62977c882" type="tel" />
+      </div>
+      <div>
+        <label htmlFor="2a7e3b18-b45c-43f8-8838-3e0a2f900399">
+          <code>[type="search" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="2a7e3b18-b45c-43f8-8838-3e0a2f900399" type="search" />
+      </div>
+      <div>
+        <label htmlFor="77c2ec46-0602-40a9-b55a-55cec85de17d">
+          <code>[type="password" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="77c2ec46-0602-40a9-b55a-55cec85de17d" type="password" />
+      </div>
+      <div>
+        <label htmlFor="9d4d7a1a-9771-4c19-9b28-0be3273a5900">
+          <code>[type="number" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="9d4d7a1a-9771-4c19-9b28-0be3273a5900" type="number" />
+      </div>
+      <div>
+        <label htmlFor="469e4cd0-cf34-485d-8864-d2e9499857a9">
+          <code>[type="date" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="469e4cd0-cf34-485d-8864-d2e9499857a9" type="date" />
+      </div>
+      <div>
+        <label htmlFor="b0ffde2e-ed10-4bec-ac53-b31f169b6c22">
+          <code>[type="month" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="b0ffde2e-ed10-4bec-ac53-b31f169b6c22" type="month" />
+      </div>
+      <div>
+        <label htmlFor="41f647f6-ef89-467b-bc53-6d80c7fdaeaf">
+          <code>[type="week" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="41f647f6-ef89-467b-bc53-6d80c7fdaeaf" type="week" />
+      </div>
+      <div>
+        <label htmlFor="72935fe0-57f2-4ad3-bde0-eec97d2c902d">
+          <code>[type="time" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="72935fe0-57f2-4ad3-bde0-eec97d2c902d" type="time" />
+      </div>
+      <div>
+        <label htmlFor="88abf0a6-1cb6-49b3-8926-26975f6014cd">
+          <code>[type="datetime-local" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="88abf0a6-1cb6-49b3-8926-26975f6014cd" type="datetime-local" />
       </div>
     </div>
   ),
   parameters: {
+    acceptanceCriteriaResult: ['4b567514-c42f-4aca-bdcf-e36b1b36d836'],
+    visibleDesignTokens: [
+      'nl.text-input.background-color',
+      'nl.text-input.border-color',
+      'nl.text-input.border-width',
+      'nl.text-input.border-radius',
+      'nl.text-input.border-width',
+      'nl.text-input.color',
+      'nl.text-input.font-family',
+      'nl.text-input.font-size',
+      'nl.text-input.font-weight',
+      'nl.text-input.line-height',
+      'nl.text-input.padding-inline-start',
+      'nl.text-input.padding-inline-end',
+      'nl.text-input.padding-block-end',
+      'nl.text-input.padding-block-start',
+      'nl.text-input.focus.background-color',
+      'nl.text-input.focus.border-color',
+      'nl.text-input.focus.border-width',
+      'nl.text-input.focus.color',
+      'nl.text-input.hover.border-width',
+    ],
     docs: {
       description: {
         story:
-          'Invoervelden zonder eigen class names krijgen de styling van de Text Input. De states worden automatisch herkend: het e-mailadres is invalid, het telefoonnummer is disabled en het klantnummer is read-only.',
+          'Alle relevante varianten van het `input` HTML-element krijgen de styling van de Text Input. Wanneer je met een aanwijzer over de Text Input beweegt, dan zie je de hover state. Wanneer je met het toetsenbord de focus verplaatst naar de Text Input, of wanneer je op het bijbehorende label klikt, dan zie je de focus-visible state. De breedte van de Text Input wordt bepaald door de browser, en die kan verschillen per type.',
       },
     },
     status: { type: [] },
     testResult: {
-      date: '2026-12-03',
+      date: '2026-12-03', // TODO: Opnieuw testen
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
+  },
+};
+
+export const TextInputVanillaHtmlPlaceholder: Story = {
+  name: 'Text Input in vanilla HTML: placeholder',
+  render: () => (
+    <div className="nl-html nl-html--text-input">
+      <div>
+        <label htmlFor="c4209f84-332c-4169-aa34-dd25e3e808d0">
+          <code>::placeholder</code>
+        </label>
+      </div>
+      <div>
+        <input id="c4209f84-332c-4169-aa34-dd25e3e808d0" placeholder="Placeholder" />
+      </div>
+    </div>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: ['4b567514-c42f-4aca-bdcf-e36b1b36d836'],
+    visibleDesignTokens: ['nl.text-input.placeholder.color'],
+    docs: {
+      description: {
+        story: 'Alle placeholder-tekst van `input` HTML-elementen krijgt de styling van de Text Input Placeholder.',
+      },
+    },
+    status: { type: [] },
+    testResult: {
+      date: '2026-12-03', // TODO: Opnieuw testen
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
+  },
+};
+
+export const TextInputVanillaHtmlDisabled: Story = {
+  name: 'Text Input in vanilla HTML: disabled state',
+  render: () => (
+    <div className="nl-html nl-html--text-input">
+      <div>
+        <label htmlFor="a958a9f0-ef19-4424-a965-248a4d46b3a4">
+          <code>:disabled</code> met <code>disabled</code> attribuut op het HTML-element <code>input</code>
+        </label>
+      </div>
+      <div>
+        <input id="a958a9f0-ef19-4424-a965-248a4d46b3a4" disabled />
+      </div>
+      <fieldset disabled>
+        <div>
+          <label htmlFor="a34428d1-34e6-40a6-b207-4b0ed160a97f">
+            <code>:disabled</code> met <code>disabled</code> attribuut op het HTML-element <code>fieldset</code>
+          </label>
+        </div>
+        <div>
+          <input id="a34428d1-34e6-40a6-b207-4b0ed160a97f" />
+        </div>
+      </fieldset>
+    </div>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: ['4b567514-c42f-4aca-bdcf-e36b1b36d836'],
+    visibleDesignTokens: [
+      'nl.text-input.disabled.background-color',
+      'nl.text-input.disabled.border-color',
+      'nl.text-input.disabled.color',
+    ],
+    docs: {
+      description: {
+        story:
+          'Alle Text Input componenten in dit voorbeeld zijn disabled. Alle relevante `input` HTML-elementen krijgen de Disabled styling van de Text Input. De CSS selector is gemaakt met `:disabled` in plaats van `[disabled]`, zodat de Disabled state ook werkt wanneer de `input` indirect disabled is, door een `disabled` HTML-attribut op een `fieldset` HTML-element. Disabled componenten hebben geen hover-effect.',
+      },
+    },
+    status: { type: [] },
+    testResult: {
+      date: '2026-12-03', // TODO: Opnieuw testen
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
+  },
+};
+
+export const TextInputVanillaHtmlReadOnly: Story = {
+  name: 'Text Input in vanilla HTML: readonly',
+  render: () => (
+    <div className="nl-html nl-html--text-input">
+      <div>
+        <label htmlFor="a958a9f0-ef19-4424-a965-248a4d46b3a4">
+          <code>:read-only</code> met <code>readonly</code> attribuut
+        </label>
+      </div>
+      <div>
+        <input id="a958a9f0-ef19-4424-a965-248a4d46b3a4" readOnly defaultValue="1234567890" />
+      </div>
+    </div>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: ['4b567514-c42f-4aca-bdcf-e36b1b36d836'],
+    visibleDesignTokens: [
+      'nl.text-input.read-only.background-color',
+      'nl.text-input.read-only.border-color',
+      'nl.text-input.read-only.color',
+    ],
+    docs: {
+      description: {
+        story:
+          'Alle relevante `input` HTML-elementen krijgen de styling van de Text Input. De states worden automatisch herkend: het e-mailadres is invalid, het telefoonnummer is disabled en het klantnummer is read-only.',
+      },
+    },
+    status: { type: [] },
+    testResult: {
+      date: '2026-12-03', // TODO: Opnieuw testen
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
+  },
+};
+
+export const TextInputVanillaHtmlInvalid: Story = {
+  name: 'Text Input in vanilla HTML: invalid',
+  render: () => (
+    <div className="nl-html nl-html--text-input">
+      <div>
+        <label htmlFor="a958a9f0-ef19-4424-a965-248a4d46b3a4">
+          <code>[aria-invalid="true"]</code>
+        </label>
+      </div>
+      <div>
+        <input id="a958a9f0-ef19-4424-a965-248a4d46b3a4" aria-invalid="true" />
+      </div>
+      <div>
+        <label htmlFor="a958a9f0-ef19-4424-a965-248a4d46b3a4">
+          <code>:user-invalid</code>
+        </label>{' '}
+        (verplaats focus naar de Text Input en dan naar buiten de Text Input, en dan moet het invalid eruit zien)
+      </div>
+    </div>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: ['4b567514-c42f-4aca-bdcf-e36b1b36d836'],
+    visibleDesignTokens: [
+      'nl.text-input.invalid.background-color',
+      'nl.text-input.invalid.border-color',
+      'nl.text-input.invalid.border-width',
+      'nl.text-input.invalid.color',
+    ],
+    docs: {
+      description: {
+        story:
+          'Alle relevante `input` HTML-elementen krijgen de styling van de Text Input. De states worden automatisch herkend: het e-mailadres is invalid, het telefoonnummer is disabled en het klantnummer is read-only.',
+      },
+    },
+    status: { type: [] },
+    testResult: {
+      date: '2026-12-03', // TODO: Opnieuw testen
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
+  },
+};
+
+export const TextInputVanillaHtmlURL: Story = {
+  name: 'Text Input in vanilla HTML: URL weergave',
+  render: () => (
+    <div className="nl-html nl-html--text-input">
+      <div>
+        <label htmlFor="54a9e56e-fb98-42ae-a6d5-1fcd4ebab7dd">
+          <code>[type="email" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="54a9e56e-fb98-42ae-a6d5-1fcd4ebab7dd" type="email" value="info@example.fi" />
+      </div>
+      <div>
+        <label htmlFor="54a9e56e-fb98-42ae-a6d5-1fcd4ebab7dd">
+          <code>[type="url" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="54a9e56e-fb98-42ae-a6d5-1fcd4ebab7dd" type="url" value="https://example.fi/" />
+      </div>
+      <div>
+        <label htmlFor="53d2842c-106a-4920-8bf7-93c08f44b95b">
+          <code>[inputmode="email" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="53d2842c-106a-4920-8bf7-93c08f44b95b" inputMode="email" value="info@example.fi" />
+      </div>
+      <div>
+        <label htmlFor="53d2842c-106a-4920-8bf7-93c08f44b95b">
+          <code>[inputmode="url" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="53d2842c-106a-4920-8bf7-93c08f44b95b" inputMode="url" value="https://example.fi/" />
+      </div>
+    </div>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: ['4b567514-c42f-4aca-bdcf-e36b1b36d836'],
+    docs: {
+      description: {
+        story:
+          'Alle relevante `input` HTML-elementen krijgen de styling van de Text Input. De states worden automatisch herkend: het e-mailadres is invalid, het telefoonnummer is disabled en het klantnummer is read-only.',
+      },
+    },
+    status: { type: [] },
+    testResult: {
+      date: '2026-12-03', // TODO: Opnieuw testen
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
+  },
+};
+
+export const TextInputVanillaHtmlNumeric: Story = {
+  name: 'Text Input in vanilla HTML: numerieke weergave',
+  render: () => (
+    <div className="nl-html nl-html--text-input">
+      <div>
+        <label htmlFor="24ca9e62-a73a-4260-b269-85e5b57e2e4e">
+          <code>[type="number" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="24ca9e62-a73a-4260-b269-85e5b57e2e4e" type="number" defaultValue="1234567890" />
+      </div>
+      <div>
+        <label htmlFor="b23da4c6-a0dd-424f-b7b7-51b15aaa0ce2">
+          <code>[type="tel" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="b23da4c6-a0dd-424f-b7b7-51b15aaa0ce2" type="tel" defaultValue="1234567890" />
+      </div>
+      <div>
+        <label htmlFor="1246d405-a7ea-4d18-8385-90ee213cf55f">
+          <code>[pattern="\\d*"]</code>
+        </label>
+      </div>
+      <div>
+        <input id="1246d405-a7ea-4d18-8385-90ee213cf55f" pattern="\d*" defaultValue="1234567890" />
+      </div>
+      <div>
+        <label htmlFor="1d99898e-18d1-4dc9-9540-cf23cf71ed45">
+          <code>[pattern="[0-9]*"]</code>
+        </label>
+      </div>
+      <div>
+        <input id="1d99898e-18d1-4dc9-9540-cf23cf71ed45" pattern="[0-9]*" defaultValue="1234567890" />
+      </div>
+      <div>
+        <label htmlFor="e02d4337-f114-4636-849a-8d1c610784cc">
+          <code>[inputmode="numeric" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="e02d4337-f114-4636-849a-8d1c610784cc" inputMode="numeric" defaultValue="1234567890" />
+      </div>
+      <div>
+        <label htmlFor="687e8935-3bc5-4b25-a925-b64f6698df8e">
+          <code>[inputmode="decimal" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="687e8935-3bc5-4b25-a925-b64f6698df8e" inputMode="decimal" defaultValue="1234567890" />
+      </div>
+      <div>
+        <label htmlFor="21488d44-81b2-4b67-b090-e66c0c3a42b6">
+          <code>[inputmode="tel" i]</code>
+        </label>
+      </div>
+      <div>
+        <input id="21488d44-81b2-4b67-b090-e66c0c3a42b6" inputMode="tel" defaultValue="1234567890" />
+      </div>
+    </div>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: ['4b567514-c42f-4aca-bdcf-e36b1b36d836'],
+    docs: {
+      description: {
+        story:
+          'De vanilla HTML `input` elementen die bedoeld zijn voor numerieke input, zijn ingesteld zodat de cijfers beter leesbaar en controleerbaar zijn, wanneer het lettertype dit ondersteunt. Je kunt het volgende controleren: alle cijfers zijn even breed, dus de 1 is niet smaller dan de 0.',
+      },
+    },
+    status: { type: [] },
+    testResult: {
+      date: '2026-12-03', // TODO: Opnieuw testen
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
+  },
+};
+
+export const TextInputHTMLClassesNoEffect: Story = {
+  name: 'Text Input zonder class names met nl-html--text-input: geen effect',
+  render: () => (
+    <div className="nl-html nl-html--text-input">
+      <div>
+        <label htmlFor="69fe50d5-f68b-4537-aeab-b8622e4369a5">
+          <code>[type="checkbox" i]</code>
+        </label>{' '}
+        (geen effect)
+      </div>
+      <div>
+        <input id="69fe50d5-f68b-4537-aeab-b8622e4369a5" type="checkbox" />
+      </div>
+      <div>
+        <label htmlFor="d96c0d2c-22c9-48dd-971f-65e06b446b24">
+          <code>[type="radio" i]</code>
+        </label>{' '}
+        (geen effect)
+      </div>
+      <div>
+        <input id="d96c0d2c-22c9-48dd-971f-65e06b446b24" type="radio" />
+      </div>
+      <div>
+        <label htmlFor="d96c0d2c-22c9-48dd-971f-65e06b446b24">
+          <code>[type="file" i]</code>
+        </label>{' '}
+        (geen effect)
+      </div>
+      <div>
+        <input id="d96c0d2c-22c9-48dd-971f-65e06b446b24" type="file" />
+      </div>
+      <div>
+        <label htmlFor="c4209f84-332c-4169-aa34-dd25e3e808d0">
+          <code>::placeholder</code>
+        </label>
+      </div>
+      <p>Niet disabled:</p>
+      <div>
+        <label htmlFor="c1af99e3-4030-4ba7-a0cd-2f46e86b37c9">
+          <code>[aria-disabled="true"]</code> zou geen effect moeten hebben
+        </label>
+      </div>
+      <div>
+        <input id="c1af99e3-4030-4ba7-a0cd-2f46e86b37c9" aria-disabled="true" />
+      </div>
+    </div>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: ['4b567514-c42f-4aca-bdcf-e36b1b36d836'],
+    docs: {
+      description: {
+        story:
+          'Alle relevante `input` HTML-elementen krijgen de styling van de Text Input. De states worden automatisch herkend: het e-mailadres is invalid, het telefoonnummer is disabled en het klantnummer is read-only.',
+      },
+    },
+    status: { type: [] },
+    testResult: {
+      date: '2026-12-03', // TODO: Opnieuw testen
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_132_MEANINGFUL_SEQUENCE,
