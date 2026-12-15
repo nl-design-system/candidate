@@ -50,7 +50,7 @@ type OrderedListItemMarkerProps =
   | { marker?: never; markerLabel?: never }
   | { marker: ReactNode; markerLabel?: ReactNode };
 
-export type OrderedListItemProps = LiHTMLAttributes<HTMLLIElement> & {} & OrderedListItemMarkerProps;
+export type OrderedListItemProps = LiHTMLAttributes<HTMLLIElement> & OrderedListItemMarkerProps;
 
 export const OrderedListItem = forwardRef<HTMLLIElement, OrderedListItemProps>((props, forwardedRef) => {
   const { children, className, marker, markerLabel, ...restProps } = props;
