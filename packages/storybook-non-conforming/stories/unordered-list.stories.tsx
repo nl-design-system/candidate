@@ -7,6 +7,7 @@ import {
   IconX as ExampleIconX,
 } from '@tabler/icons-react';
 import '../../components-css/icon-css/src/icon.scss';
+import '../../components-css/paragraph-css/src/paragraph.scss';
 import '../../components-css/unordered-list-css/src/unordered-list.scss';
 import '../../storybook-shared/src/unordered-list-test.css';
 import packageJSON from '../../components-react/unordered-list-react/package.json';
@@ -16,6 +17,7 @@ import {
   type UnorderedListProps,
 } from '../../components-react/unordered-list-react/src/unordered-list';
 import { Icon } from '../../components-react/icon-react/src/icon';
+import { Paragraph } from '../../components-react/paragraph-react/src/paragraph';
 import reactMeta from '../../docs/unordered-list-docs/stories/unordered-list.react.meta';
 import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
 import acceptanceCriteria from '../../docs/unordered-list-docs/docs/acceptance-criteria';
@@ -381,6 +383,93 @@ export const UnorderedListInformativeIconBadAlt: Story = {
 Het probleem ontstaat omdat de alternatieve tekst van de marker de naam van de icoon bevat (bijvoorbeeld "Check Icoon."), in plaats van de boodschap van de icoon (bijvoorbeeld "Voltooid.").
 
 Gebruik een standaard lijstmarker, of stel een toegankelijke alternatieve tekst in die de boodschap van de marker overbrengt, zodat de boodschap voor iedereen duidelijk is.`,
+      },
+    },
+  },
+};
+
+export const UnorderedListParagraphBullets: Story = {
+  name: 'Fout: Paragraph met bullet-teken in plaats van een Unordered List',
+  globals: { lang: 'nl', dir: 'ltr' },
+  render: () => (
+    <>
+      <Paragraph>• Boter.</Paragraph>
+      <Paragraph>• Kaas.</Paragraph>
+      <Paragraph>• Eieren.</Paragraph>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: `Alinea's die beginnen met een "bullet point" teken.
+
+Lijstitems moeten in een Unordered List gezet worden, niet in een normale alinea.`,
+      },
+    },
+    testResult: {
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
+    },
+  },
+};
+
+const bullets = [
+  '*',
+  '-',
+  '•',
+  '∙',
+  '⊙',
+  '⊚',
+  '⊛',
+  '◉',
+  '○',
+  '◌',
+  '◍',
+  '◎',
+  '●',
+  '◘',
+  '◦',
+  '。',
+  '☉',
+  '⦾',
+  '⦿',
+  '⁃',
+  '⁌',
+  '⁍',
+  '◆',
+  '◇',
+  '◈',
+  '★',
+  '☆',
+  '❖',
+  '⋄',
+  '❥',
+  '❧',
+  '☙',
+  '✤',
+  '✱',
+  '✲',
+  '✦',
+  '✧',
+];
+
+export const UnorderedListAllTheBullets: Story = {
+  name: 'Fout: Paragraph met verschillende bullet-tekens in plaats van een Unordered List',
+  globals: { lang: 'nl', dir: 'ltr' },
+  render: () => (
+    <>
+      {bullets.map((bullet, index) => (
+        <Paragraph key={bullet}>
+          {bullet} Item {index + 1}
+        </Paragraph>
+      ))}
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: `Alinea's die beginnen met een getypt bullet-teken, zodat ze op een Unordered List lijken. Dit voorbeeld toont veel tekens die hiervoor gebruikt worden.
+
+Visueel lijkt het een lijst, maar screenreadergebruikers horen niet dat het een lijst is, en niet hoeveel items er zijn. Gebruik een Unordered List.`,
       },
     },
   },

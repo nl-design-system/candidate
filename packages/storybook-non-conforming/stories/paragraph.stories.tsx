@@ -77,66 +77,6 @@ Je moet hoofdletters alleen gebruiken voor woorden die het nodig hebben, zoals v
   },
 };
 
-// TODO: Visibily document all known bullet point characters.
-const bullets = [
-  '*',
-  '-',
-  '•',
-  '∙',
-  '⊙',
-  '⊚',
-  '⊛',
-  '◉',
-  '○',
-  '◌',
-  '◍',
-  '◎',
-  '●',
-  '◘',
-  '◦',
-  '。',
-  '☉',
-  '⦾',
-  '⦿',
-  '⁃',
-  '⁌',
-  '⁍',
-  '◆',
-  '◇',
-  '◈',
-  '★',
-  '☆',
-  '❖',
-  '⋄',
-  '❥',
-  '❧',
-  '☙',
-  '✤',
-  '✱',
-  '✲',
-  '✦',
-  '✧',
-];
-
-export const ParagraphListItem: Story = {
-  name: 'Fout: Paragraph die een list item is',
-  args: {
-    children: `${bullets[2]} Boter, kaas en eieren.`,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: `Een "bullet point" alinea alinea.
-
-  Lijstitems moeten in een lijst gezet worden, niet in een normale alinea.`,
-      },
-    },
-    testResult: {
-      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
-    },
-  },
-};
-
 export const ParagraphHeading: Story = {
   name: 'Fout: Paragraph die een Heading is',
   args: {
