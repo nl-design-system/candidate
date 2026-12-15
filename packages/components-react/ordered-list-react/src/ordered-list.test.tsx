@@ -213,6 +213,15 @@ describe('Ordered List Item', () => {
       expect(ref.current).toBe(element);
       expect(element?.localName).toBe('li');
     });
+
+    it('gives a type error when `markerLabel` is provided without `marker`', () => {
+      expect(() => {
+        // This TypeScript assertion is the actual test, no runtime error is
+        // expected.
+        // @ts-expect-error - `markerLabel` is provided without `marker`
+        render(<OrderedListItem markerLabel="Stap 1." />);
+      }).not.toThrow();
+    });
   });
 });
 
