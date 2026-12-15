@@ -1,5 +1,13 @@
 # @nl-design-system-candidate/ordered-list-react
 
+## 1.0.1
+
+### Patch Changes
+
+- e3eea39: Republish this package to setup the OIDC connection
+- Updated dependencies [e3eea39]
+  - @nl-design-system-candidate/ordered-list-css@1.0.1
+
 ## 1.0.0
 
 ### Major Changes

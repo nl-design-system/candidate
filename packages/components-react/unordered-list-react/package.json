@@ -1,6 +1,6 @@
 {
   "name": "@nl-design-system-candidate/unordered-list-react",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "React implementatie voor de Unordered List component",
   "license": "EUPL-1.2",
   "homepage": "https://github.com/nl-design-system/candidate/tree/main/packages/components-react/unordered-list-react#readme",
