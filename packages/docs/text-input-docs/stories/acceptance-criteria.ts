@@ -225,6 +225,15 @@ const data: AcceptanceCriterium[] = [
     title:
       'Het is mogelijk de Text Input een toegankelijke naam en de juiste rol te geven en het `value`-attribuut is aanwezig en instelbaar.',
   },
+  // Nieuw
+  {
+    id: '2fa23865-2a0a-4bdf-973b-fb44cc8bcb45',
+    context: ['component'],
+    sc: '2.1.1',
+    status: '',
+    tags: ['developer'],
+    title: 'Je kunt de Text Input scrollen om de volledige inhoud te lezen.',
+  },
 ];
 
 export default data;

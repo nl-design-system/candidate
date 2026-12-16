@@ -6,13 +6,22 @@
   @include mixin.nl-text-input;
 }
 
+.nl-text-input:where(:not(textarea)) {
+  @include mixin.nl-text-input--nowrap;
+}
+
+.nl-text-input:where(:not(textarea, input)) {
+  @include mixin.nl-text-input--scroll;
+}
+
 .nl-text-input::placeholder,
 .nl-text-input__placeholder {
   @include mixin.nl-text-input__placeholder;
 }
 
 /* No hover style on fields that can't be changed, or in Forced Colors mode, where it would shift the layout. */
-@media (forced-colors: none) {
+/* Limit the `hover` styling to devices where the primary input supports hovering, to avoid "sticky hover" effect on touch devices. */
+@media (hover: hover) and (forced-colors: none) {
   .nl-text-input:where(:hover:not(:disabled, [readonly], .nl-text-input--disabled, .nl-text-input--read-only)) {
     @include mixin.nl-text-input--hover;
   }
@@ -44,7 +53,8 @@
   @include mixin.nl-text-input--sm;
 }
 
-.nl-text-input--md {
+.nl-text-input--md,
+.nl-text-input:where(:not(input:not([size])):not(textarea)) {
   @include mixin.nl-text-input--md;
 }
 

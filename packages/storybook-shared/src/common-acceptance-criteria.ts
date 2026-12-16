@@ -145,6 +145,8 @@ const data: AcceptanceCriterium[] = [
     // TODO: Dit is nog geen goede titel
     title:
       'De component klopt visueel wanneer alternatieve HTML-elementen worden gebruikt, zoals `div`, `span` en custom elements.',
+    description:
+      'Stel `display` expliciet in. Bijvoorbeeld: wanneer je semantische HTML-elementen gebruikt zoals `input` en `button`, dan gaat dit automatisch goed. Maar voor Custom Elements (bijvoorbeeld in Web Components via de CSS selector `:host`), of wanneer je met een `div` of `span` rendert gaat dit niet goed. Test daarom ook met `span` in visuele regressietests.',
   },
   {
     id: 'b459074a-2b78-4f0a-9c7f-dad68f1afafa',
@@ -401,6 +403,24 @@ const data: AcceptanceCriterium[] = [
     status: '',
     tags: ['developer'],
     title: 'De vanilla HTML component wordt getest in visuele regressietests.',
+  },
+  {
+    id: 'b090f39b-2477-4f3b-af97-09a3e73007a7',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Elke CSS selector wordt getest in visuele regressietests. Voor CSS selectors waarvoor dit niet mogelijk is, zoals `:hover`, voor animaties of bepaalde `@media` queries, is een handmatige test opgenomen in het testplan.',
+  },
+  {
+    id: 'b090f39b-2477-4f3b-af97-09a3e73007a7',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Voor alle CSS implementaties zijn visuele regressietests. Voor bepaalde implementaties is dat alleen mogelijk door simulatie via een `test`-class name, zoals `.example-component--test-hover` en `.example-component--test-forced-colors`.',
   },
 ];
 

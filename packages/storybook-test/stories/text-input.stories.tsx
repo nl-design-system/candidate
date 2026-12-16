@@ -81,6 +81,9 @@ import {
   WCAG22_413_STATUS_MESSAGES,
 } from '@nl-design-system-candidate/storybook-shared/src/WcagTests';
 
+const loremIpsum =
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.';
+
 /**
  * Simulates a user stylesheet for WCAG 1.4.12 Text Spacing, like the bookmarklets used to test it.
  * A user stylesheet sets the text spacing on every element, because `input` elements don't inherit
@@ -218,7 +221,23 @@ export const TextInputDefault: Story = {
   ),
   parameters: {
     acceptanceCriteriaResult: {
-      pass: ['bd2aa3bb-1f09-4790-b540-5388244100c4'],
+      pass: [
+        'c9f4644e-ca78-4286-bae8-23a423a94ea1',
+        '1ca589c8-ea22-4581-8eb8-599a1017cc7c',
+        '765b0ae9-34b9-4ecc-bdb6-db81751e53bc',
+        'b7bb9cc0-83dc-452a-9d79-ad60070f10be',
+        '39ceeffa-b838-4d0d-968c-15724abb797c',
+        'c9549067-ada3-43b0-b22d-5443faa26f8d',
+        '41f37384-d644-4071-a2e3-e79880eb67c3',
+        'b643bbf7-b54a-458c-af1b-e69d2f5963f7',
+        '45744e54-bfca-4b67-804b-613a87b1b5d2',
+        '45d12c8a-4d88-46bf-ac7f-5ac461026123',
+        '078978cd-5d08-4084-a5cd-28368328f68a',
+
+        // common
+        'bd2aa3bb-1f09-4790-b540-5388244100c4',
+      ],
+      notApplicable: ['4edefbc9-af2b-4274-a929-99a33493141e', '832f5ad7-760b-471e-9c97-05c279c9d793'],
     },
     visibleDesignTokens: [
       'nl.text-input.background-color',
@@ -298,6 +317,9 @@ export const TextInputWithValue: Story = {
     </>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['4edefbc9-af2b-4274-a929-99a33493141e'],
+    },
     docs: {
       description: {
         story: 'Een Text Input met een ingevulde waarde. Hulpsoftware leest de rol, de naam en de waarde voor.',
@@ -430,6 +452,9 @@ export const TextInputWithPlaceholder: Story = {
     </>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['23e369bd-7689-497a-956f-2c101bdf6498'],
+    },
     visibleDesignTokens: ['nl.text-input.placeholder.color'],
     docs: {
       description: {
@@ -491,6 +516,9 @@ export const TextInputAutocomplete: Story = {
     </>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['fed55325-988c-4827-800e-fbd5f04026b6'],
+    },
     docs: {
       description: {
         story:
@@ -917,11 +945,14 @@ export const TextInputTypeSearch: Story = {
         <label htmlFor="e03d4729-c52c-44ea-88cf-96fb723d252e">Zoeken</label>
       </div>
       <div>
-        <TextInput id="e03d4729-c52c-44ea-88cf-96fb723d252e" type="search" />
+        <TextInput id="e03d4729-c52c-44ea-88cf-96fb723d252e" type="search" placeholder="Zoeken" />
       </div>
     </>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['251665bb-8225-4f6c-b7c4-e2d861fb356c'],
+    },
     docs: {
       description: {
         story: 'Een Text Input voor een zoekterm.',
@@ -1532,6 +1563,9 @@ export const TextInputInvalid: Story = {
     </>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['cfd5fd90-1f39-4fba-9541-dd749a9a315a'],
+    },
     visibleDesignTokens: [
       'nl.text-input.invalid.background-color',
       'nl.text-input.invalid.border-color',
@@ -1663,6 +1697,9 @@ export const TextInputReadOnly: Story = {
     </>
   ),
   parameters: {
+    acceptanceCriteria: {
+      pass: 'cfd5fd90-1f39-4fba-9541-dd749a9a315a',
+    },
     visibleDesignTokens: [
       'nl.text-input.read-only.background-color',
       'nl.text-input.read-only.border-color',
@@ -1712,6 +1749,29 @@ export const TextInputReadOnly: Story = {
         WCAG22_337_REDUNDANT_ENTRY,
       ],
     },
+  },
+};
+
+export const TextInputReadOnlyLongContent: Story = {
+  name: 'Text Input read-only',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="76b992e3-dee1-468d-ab31-e81b616bc01b">Naam</label>
+      </div>
+      <div>
+        <TextInput id="76b992e3-dee1-468d-ab31-e81b616bc01b" autoComplete="name" defaultValue={loremIpsum} readOnly />
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Een Text Input waarvan je de waarde kunt lezen en kopiëren, maar niet aanpassen. De Text Input is wel bereikbaar met het toetsenbord. Bij focus krijgt de Text Input een focusring, maar niet de dikkere rand van een invoerveld waarin je kunt typen. Je kunt met het toetsenbord scrollen om de volledige inhoud te lezen.',
+      },
+    },
+    status: { type: [] },
   },
 };
 
@@ -2278,6 +2338,9 @@ export const TextInputSmallViewport: Story = {
     </>
   ),
   parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['90c30b05-f4b9-48fd-850a-fbedd8821990'],
+    },
     docs: {
       description: {
         story:
@@ -2673,7 +2736,9 @@ export const TextInputVanillaHtmlPlaceholder: Story = {
     </div>
   ),
   parameters: {
-    acceptanceCriteriaResult: ['4b567514-c42f-4aca-bdcf-e36b1b36d836'],
+    acceptanceCriteriaResult: {
+      pass: ['4b567514-c42f-4aca-bdcf-e36b1b36d836', '23e369bd-7689-497a-956f-2c101bdf6498'],
+    },
     visibleDesignTokens: ['nl.text-input.placeholder.color'],
     docs: {
       description: {
@@ -3826,5 +3891,240 @@ export const TextInputValueSizeStretch: Story = {
         WCAG22_337_REDUNDANT_ENTRY,
       ],
     },
+  },
+};
+
+export const TextInputButton: Story = {
+  name: 'Text Input als button',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="98fa7bb4-f931-4f0a-931c-eb21e1491153">Datum</label>
+      </div>
+      <div>
+        <button className="nl-text-input" id="98fa7bb4-f931-4f0a-931c-eb21e1491153" type="button">
+          <span className="nl-text-input__placeholder">Kies een datum</span>
+        </button>
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Een `button` element die eruit ziet als een Text Input.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputButtonValue: Story = {
+  name: 'Text Input als button met value',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="98fa7bb4-f931-4f0a-931c-eb21e1491153">Datum</label>
+      </div>
+      <div>
+        <button className="nl-text-input" id="98fa7bb4-f931-4f0a-931c-eb21e1491153" type="button">
+          <span className="nl-text-input__value">1 januari 2000</span>
+        </button>
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Een `button` element die eruit ziet als een Text Input.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputButtonValueLongContent: Story = {
+  name: 'Text Input als button met lange value',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="98fa7bb4-f931-4f0a-931c-eb21e1491153">Datum</label>
+      </div>
+      <div>
+        <button className="nl-text-input" id="98fa7bb4-f931-4f0a-931c-eb21e1491153" type="button">
+          <span className="nl-text-input__value">{loremIpsum}</span>
+        </button>
+      </div>
+    </>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['2fa23865-2a0a-4bdf-973b-fb44cc8bcb45'],
+    },
+    docs: {
+      description: {
+        story: 'Een `button` element die eruit ziet als een Text Input.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputSpan: Story = {
+  name: 'Text Input als span',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="d17b0e1a-eeaa-4c97-8e9a-b3a69dccd2ed">Datum</label>
+      </div>
+      <div>
+        <span className="nl-text-input" id="d17b0e1a-eeaa-4c97-8e9a-b3a69dccd2ed" role="button" tabIndex={0}>
+          <span className="nl-text-input__placeholder">Kies een datum</span>
+        </span>
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Een `button` element die eruit ziet als een Text Input.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputSpanValue: Story = {
+  name: 'Text Input als span met value',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="2bf5d5cd-b5dc-4202-907a-997b5a833f31">Datum</label>
+      </div>
+      <div>
+        <span className="nl-text-input" id="2bf5d5cd-b5dc-4202-907a-997b5a833f31" role="button" tabIndex={0}>
+          <span className="nl-text-input__value">1 januari 2000</span>
+        </span>
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Een `button` element die eruit ziet als een Text Input.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputSpanValueLongContent: Story = {
+  name: 'Text Input als span met lange value',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="2bf5d5cd-b5dc-4202-907a-997b5a833f31">Datum</label>
+      </div>
+      <div>
+        <span className="nl-text-input" id="2bf5d5cd-b5dc-4202-907a-997b5a833f31" role="button" tabIndex={0}>
+          <span className="nl-text-input__value">{loremIpsum}</span>
+        </span>
+      </div>
+    </>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['2fa23865-2a0a-4bdf-973b-fb44cc8bcb45'],
+    },
+    docs: {
+      description: {
+        story: 'Een `button` element die eruit ziet als een Text Input.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputTextarea: Story = {
+  name: 'Text Input als textarea',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="76f2ddcc-b126-49ca-b5c3-5cf74fdd76da">Datum</label>
+      </div>
+      <div>
+        <textarea className="nl-text-input" id="76f2ddcc-b126-49ca-b5c3-5cf74fdd76da"></textarea>
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: `Een \`textarea\` element die eruit ziet als een Text Input. Dit is een ongebruikelijke situatie, maar de CSS van Text Input wordt soms hergebruikt voor Text Area om minder CSS in te laden.
+
+Handmatig testen:
+
+- Het moet mogelijk zijn om te scrollen om de volledige tekst te zien.`,
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputTextareaValue: Story = {
+  name: 'Text Input als textarea met value',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="c7c183b2-b018-4520-a408-82a5a65bf9dc">Bericht</label>
+      </div>
+      <div>
+        <textarea
+          className="nl-text-input"
+          id="c7c183b2-b018-4520-a408-82a5a65bf9dc"
+          defaultValue="Ik meld me af."
+        ></textarea>
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Een `button` element die eruit ziet als een Text Input.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputTextareaValueLongContent: Story = {
+  name: 'Text Input als span met lange value',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="cd24d0e2-21ca-48cf-88dc-a6d79543e89f">Bericht</label>
+      </div>
+      <div>
+        <textarea
+          className="nl-text-input"
+          id="cd24d0e2-21ca-48cf-88dc-a6d79543e89f"
+          defaultValue={loremIpsum}
+        ></textarea>
+      </div>
+    </>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['2fa23865-2a0a-4bdf-973b-fb44cc8bcb45'],
+    },
+    docs: {
+      description: {
+        story: `Een \`textarea\` element die eruit ziet als een Text Input.
+
+Handmatig testen:
+
+- Het moet mogelijk zijn om te scrollen om de volledige tekst te zien.`,
+      },
+    },
+    status: { type: [] },
   },
 };

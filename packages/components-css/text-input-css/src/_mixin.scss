@@ -1,3 +1,29 @@
+@mixin reset-placeholder {
+  /* Firefox lowers the `::placeholder` opacity by default, revert that effect to avoid color contrast issues. */
+  opacity: 100%;
+}
+
+/**
+ * Explicitly inherit certain typography settings, for HTML-elements that would ignore
+ * the typography defined in a parent element.
+ *
+ * HTML-elements with native rendering don't inherit these properties as regular elements such as `div` and `span` do.
+ *
+ * Examples of such elements are:
+ *
+ * - `button`
+ * - `input`
+ * - `select`
+ * - `textarea`
+ */
+@mixin inherit-typography {
+  font-feature-settings: inherit;
+  text-rendering: inherit;
+  -moz-text-size-adjust: inherit;
+  -webkit-text-size-adjust: inherit;
+  text-size-adjust: inherit;
+}
+
 /*
  * States set the private border variables. Extra border width is an inset `box-shadow`, so the layout doesn't shift.
  */
@@ -12,7 +38,10 @@
   --_nl-text-input-border-color: var(--nl-text-input-border-color);
   --_nl-text-input-border-width: var(--nl-text-input-border-width);
 
+  @include inherit-typography;
+
   background-color: var(--nl-text-input-background-color);
+  block-size: initial; /* harden */
   border-color: var(--_nl-text-input-border-color);
   border-radius: var(--nl-text-input-border-radius);
   border-style: solid;
@@ -22,8 +51,8 @@
   box-sizing: border-box;
   color: var(--nl-text-input-color);
   column-gap: var(--nl-text-input-column-gap);
+  display: inline-flex;
   font-family: var(--nl-text-input-font-family);
-  font-feature-settings: inherit;
   font-size: var(--nl-text-input-font-size);
   font-weight: var(--nl-text-input-font-weight);
   line-height: var(--nl-text-input-line-height);
@@ -36,6 +65,15 @@
   padding-inline-start: var(--nl-text-input-padding-inline-start);
 }
 
+@mixin nl-text-input--scroll {
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+@mixin nl-text-input--nowrap {
+  white-space: nowrap;
+}
+
 /* Forced Colors mode removes `box-shadow`: use a real border, so the invalid state doesn't rely on color only. */
 @mixin nl-text-input--forced-colors {
   border-width: var(--_nl-text-input-border-width);
@@ -44,8 +82,7 @@
 @mixin nl-text-input__placeholder {
   color: var(--nl-text-input-placeholder-color);
 
-  /* Firefox lowers the placeholder opacity by default, revert that effect to avoid color contrast issues. */
-  opacity: 100%;
+  @include reset-placeholder;
 }
 
 /* Do not use this state when the component is not interactive, for example when it is disabled or readonly. */
