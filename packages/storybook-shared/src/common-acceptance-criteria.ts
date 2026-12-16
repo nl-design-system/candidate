@@ -422,6 +422,15 @@ const data: AcceptanceCriterium[] = [
     title:
       'Voor alle CSS implementaties zijn visuele regressietests. Voor bepaalde implementaties is dat alleen mogelijk door simulatie via een `test`-class name, zoals `.example-component--test-hover` en `.example-component--test-forced-colors`.',
   },
+  {
+    id: '7eadb29f-370c-422f-9023-b1fc84c6d4ea',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Componenten die een variant zijn op een HTML-element, zoals `button` en `input`, worden ontworpen om een goede drop-in replacement te zijn voor het vanilla HTML-element.',
+  },
 ];
 
 export default data;

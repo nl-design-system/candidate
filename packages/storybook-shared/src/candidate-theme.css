@@ -49,7 +49,6 @@ These component tokens can be removed once this pull request https://github.com/
   --nl-text-input-border-radius: var(--basis-form-control-border-radius);
   --nl-text-input-border-width: var(--basis-form-control-border-width);
   --nl-text-input-color: var(--basis-form-control-color);
-  --nl-text-input-column-gap: var(--basis-space-text-xs);
   --nl-text-input-font-family: var(--basis-form-control-font-family);
   --nl-text-input-font-size: var(--basis-form-control-font-size);
   --nl-text-input-font-weight: var(--basis-form-control-font-weight);

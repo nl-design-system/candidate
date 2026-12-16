@@ -234,6 +234,15 @@ const data: AcceptanceCriterium[] = [
     tags: ['developer'],
     title: 'Je kunt de Text Input scrollen om de volledige inhoud te lezen.',
   },
+  {
+    id: 'c6f49611-8335-4931-80c1-5feb0f6c3bba',
+    context: ['component'],
+    sc: '2.1.1',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Je kunt de Text Input in forced colors mode altijd herkennen door een border met tenminste een `border-width: 1px`.',
+  },
 ];
 
 export default data;

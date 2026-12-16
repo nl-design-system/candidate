@@ -40,6 +40,7 @@
 
   @include inherit-typography;
 
+  appearance: none;
   background-color: var(--nl-text-input-background-color);
   block-size: initial; /* harden */
   border-color: var(--_nl-text-input-border-color);
@@ -51,7 +52,7 @@
   box-sizing: border-box;
   color: var(--nl-text-input-color);
   column-gap: var(--nl-text-input-column-gap);
-  display: inline-flex;
+  display: inline-block;
   font-family: var(--nl-text-input-font-family);
   font-size: var(--nl-text-input-font-size);
   font-weight: var(--nl-text-input-font-weight);
@@ -63,6 +64,7 @@
   padding-block-start: var(--nl-text-input-padding-block-start);
   padding-inline-end: var(--nl-text-input-padding-inline-end);
   padding-inline-start: var(--nl-text-input-padding-inline-start);
+  touch-action: manipulation;
 }
 
 @mixin nl-text-input--scroll {
@@ -76,13 +78,24 @@
 
 /* Forced Colors mode removes `box-shadow`: use a real border, so the invalid state doesn't rely on color only. */
 @mixin nl-text-input--forced-colors {
-  border-width: var(--_nl-text-input-border-width);
+  /* In forced-colors mode, there must always be a border, or else the Text Input will
+   * not be visually apparent. Therefor require at least a 1px border-width.
+   *
+   * Using `max()` is tricky: when `--_nl-text-input-border-width` is unitless `0` instead of `0px`,
+   * the calculation will fail and `border-width` will not fall back to `1px`.
+   * This means users must be careful not to configure a border-width with a unitless value,
+   * because that could break the design of the border in forced-colors mode.
+   */
+  border-width: max(var(--_nl-text-input-border-width), 1px);
 }
 
 @mixin nl-text-input__placeholder {
   color: var(--nl-text-input-placeholder-color);
 
   @include reset-placeholder;
+}
+@mixin nl-text-input__placeholder--forced-colors {
+  color: GrayText;
 }
 
 /* Do not use this state when the component is not interactive, for example when it is disabled or readonly. */

@@ -7,7 +7,7 @@ import '../../components-css/button-css/src/button.scss';
 import '../../components-css/form-field-description-css/src/form-field-description.scss';
 import '../../components-css/form-field-error-message-css/src/form-field-error-message.scss';
 import '../../components-css/paragraph-css/src/paragraph.scss';
-import '../../components-css/text-input-css/src/text-input.scss';
+// import '../../components-css/text-input-css/src/text-input.scss';
 import '../../components-css/text-input-css/src/html/text-input.scss';
 import '../../components-css/text-input-css/src/test.scss';
 import { Button } from '../../components-react/button-react/src/button';
@@ -4044,6 +4044,59 @@ export const TextInputSpanValueLongContent: Story = {
   },
 };
 
+export const TextInputSpanPlaceholder: Story = {
+  name: 'Text Input als span met placeholder',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="5eb7b2fe-c239-43f1-b413-572fc2e52f9c">Datum</label>
+      </div>
+      <div>
+        <span className="nl-text-input" id="5eb7b2fe-c239-43f1-b413-572fc2e52f9c" role="button" tabIndex={0}>
+          <span className="nl-text-input__placeholder">1 januari 2000</span>
+        </span>
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: `Handmatig controleren: in forced-colors mode moet de Placeholder de systeemkleur hebben van \`GrayText\`.`,
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputSpanDisabled: Story = {
+  name: 'Text Input als span: disabled',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="f5aff0af-fd9a-47ff-9c6c-d857ce2e04d0">Datum</label>
+      </div>
+      <div>
+        <span
+          className="nl-text-input nl-text-input--disabled"
+          id="f5aff0af-fd9a-47ff-9c6c-d857ce2e04d0"
+          role="button"
+          tabIndex={0}
+        >
+          <span className="nl-text-input__value">1 januari 2000</span>
+        </span>
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: `Handmatig controleren: in forced-colors mode moet de border en de tekst van de Text Input de systeemkleur hebben van \`GrayText\`.`,
+      },
+    },
+    status: { type: [] },
+  },
+};
+
 export const TextInputTextarea: Story = {
   name: 'Text Input als textarea',
   render: () => (
@@ -4097,7 +4150,7 @@ export const TextInputTextareaValue: Story = {
 };
 
 export const TextInputTextareaValueLongContent: Story = {
-  name: 'Text Input als span met lange value',
+  name: 'Text Input als textarea met lange value',
   render: () => (
     <>
       <div>
@@ -4123,6 +4176,175 @@ export const TextInputTextareaValueLongContent: Story = {
 Handmatig testen:
 
 - Het moet mogelijk zijn om te scrollen om de volledige tekst te zien.`,
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputTextRendering: Story = {
+  name: 'Text Input: gebruik de text-rendering van de pagina',
+  render: () => (
+    <>
+      <div
+        style={{
+          '--nl-text-input-font-family': '"Times New Roman"',
+          textRendering: 'optimizeSpeed',
+        }}
+      >
+        <div>
+          <label htmlFor="19ec69ef-db3e-4f5a-923e-e5843714d0b5">
+            Voorbeeldtekst voor <code>text-rendering: optimizeSpeed</code>
+          </label>
+        </div>
+        <div>
+          <TextInput id="19ec69ef-db3e-4f5a-923e-e5843714d0b5" defaultValue="LYoWAT - ff fi fl ffl" />
+        </div>
+      </div>
+      <div
+        style={{
+          '--nl-text-input-font-family': '"Times New Roman"',
+          textRendering: 'optimizeLegibility',
+        }}
+      >
+        <div>
+          <label htmlFor="30a7275d-a67d-4acf-b4ee-55178c818db8">
+            Voorbeeldtekst voor <code>text-rendering: optimizeLegibility</code>
+          </label>
+        </div>
+        <div>
+          <TextInput id="30a7275d-a67d-4acf-b4ee-55178c818db8" defaultValue="LYoWAT - ff fi fl ffl" />
+        </div>
+      </div>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: `Twee Text Input componenten met een label. De weergave van de tekst in de Text Input verschilt tussen de voorbeelden, in browsers die dit ondersteunen.
+
+Handmatig testen: bekijk dit voorbeeld in browsers die verschillende \`text-rendering\` ondersteunt voor het lettertype Times New Roman, zoals Safari. De Text Input met \`optimizeLegibility\` moet er dan beter uit zien dan het voorbeeld met \`optimizeSpeed\`. In andere browsers kunnen beide varianten er identiek uit zien.
+
+Lees meer over [text-rendering bij MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-rendering).`,
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputInline: Story = {
+  name: 'Text Input in een inline layout',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="309a47fd-c28f-481e-a93e-336edd9aea36">{'De snelheid is '}</label>
+        <TextInput
+          id="309a47fd-c28f-481e-a93e-336edd9aea36"
+          defaultValue="24"
+          aria-describedby="c23ee2fa-6243-416f-aa47-88421bf15fb9"
+          inputMode="numeric"
+          valueSize="xs"
+        />
+        <span id="c23ee2fa-6243-416f-aa47-88421bf15fb9"> (kilometer per huur)</span>
+      </div>
+    </>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['7eadb29f-370c-422f-9023-b1fc84c6d4ea'],
+    },
+    docs: {
+      description: {
+        story: `De Text Input kan op dezelfde regel staan als andere tekst. Net als een \`input\` HTML-element is de Text Input standaard \`display: inline-block\`.`,
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputNoAutocompleteButton: Story = {
+  name: 'Text Input zonder ruimte voor een Autocomplete Button',
+  render: () => (
+    <>
+      <div>
+        <label htmlFor="309a47fd-c28f-481e-a93e-336edd9aea36">{'De snelheid is '}</label>
+        <TextInput
+          id="309a47fd-c28f-481e-a93e-336edd9aea36"
+          defaultValue="24"
+          aria-describedby="c23ee2fa-6243-416f-aa47-88421bf15fb9"
+          inputMode="numeric"
+          size="2"
+          autoComplete="off"
+          style={{
+            '--nl-text-input-autocomplete-button-inline-size': '0px',
+          }}
+        />
+        <span id="c23ee2fa-6243-416f-aa47-88421bf15fb9"> (kilometer per huur)</span>
+      </div>
+    </>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['7eadb29f-370c-422f-9023-b1fc84c6d4ea'],
+    },
+    docs: {
+      description: {
+        story: `In dit voorbeeld heeft de Text Input \`size="2"\`. De Text Input is precies zo groot dat de tekst past. Er is geen signifcante ongebruikte witruimte.
+
+De Text Input heeft standaard 44px lege ruimte gereserveerd voor een Autocomplete Button van de browser. Met een CSS variable is het mogelijk de ruimte weg te halen, door de afmeting in te stellen op \`0px\`.
+
+In dit voorbeeld is ook \`autocomplete="off"\` gebruikt, om te garanderen dat er geen Autocomplete Button over de tekst heen staat, waardoor de informatie ontoegankelijk zou worden.`,
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputInverse: Story = {
+  name: 'Text Input met inverse design zonder border',
+  render: () => (
+    <div
+      style={{
+        '--nl-text-input-background-color': 'var(--basis-color-default-inverse-bg-default)',
+        '--nl-text-input-color': 'var(--basis-color-default-inverse-color-default)',
+        '--nl-text-input-border-width': '0px',
+        '--nl-text-input-border-color': 'var(--basis-color-default-inverse-bg-default)',
+        '--nl-text-input-placeholder-color': 'var(--basis-color-default-inverse-color-subtle)',
+        '--nl-text-input-hover-border-width': '0px',
+        '--nl-text-input-focus-background-color': 'var(--basis-color-default-inverse-bg-default)',
+        '--nl-text-input-focus-border-color': 'var(--basis-color-default-inverse-bg-default)',
+        '--nl-text-input-focus-border-width': '0px',
+        '--nl-text-input-focus-color': 'var(--basis-color-default-inverse-color-default)',
+        '--nl-text-input-invalid-background-color': 'var(--basis-color-negative-inverse-bg-default)',
+        '--nl-text-input-invalid-border-color': 'var(--basis-color-negative-inverse-bg-default)',
+        '--nl-text-input-invalid-border-width': '0px',
+        '--nl-text-input-invalid-color': 'var(--basis-color-negative-text-default)',
+        '--nl-text-input-read-only-background-color': 'var(--basis-color-disabled-inverse-bg-default)',
+        '--nl-text-input-read-only-border-color': 'var(--basis-color-disabled-inverse-bg-default)',
+        '--nl-text-input-read-only-color': 'var(--basis-color-disabled-inverse-text-default)',
+        '--nl-text-input-disabled-background-color': 'var(--basis-color-disabled-inverse-bg-default)',
+        '--nl-text-input-disabled-border-color': 'var(--basis-color-disabled-inverse-bg-default)',
+        '--nl-text-input-disabled-color': 'var(--basis-color-disabled-inverse-text-default)',
+      }}
+    >
+      <div>
+        <label htmlFor="dbb8facf-5f9d-4493-86b2-c97c857c5798">Onderwerp</label>
+      </div>
+      <div>
+        <TextInput id="dbb8facf-5f9d-4493-86b2-c97c857c5798" defaultValue="Text Input" />
+      </div>
+    </div>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['7eadb29f-370c-422f-9023-b1fc84c6d4ea'],
+    },
+    docs: {
+      description: {
+        story: `De Text Input kan op dezelfde regel staan als andere tekst. Net als een \`input\` HTML-element is de Text Input standaard \`display: inline-block\` of een vergelijkbare \`inline-*\` waarde.
+
+Handmatige test: bekijk dit voorbeeld in forced-colors mode. De Text Input moet nog duidelijk te herkennen zijn door een border.
+        `,
       },
     },
     status: { type: [] },

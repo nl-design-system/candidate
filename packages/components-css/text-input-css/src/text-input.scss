@@ -27,6 +27,12 @@
   }
 }
 
+@media screen and (forced-colors: active) {
+  .nl-text-input__placeholder {
+    @include mixin.nl-text-input__placeholder--forced-colors;
+  }
+}
+
 .nl-text-input:where(:focus-visible) {
   @include mixin.nl-text-input--focus-visible;
 }
@@ -54,7 +60,7 @@
 }
 
 .nl-text-input--md,
-.nl-text-input:where(:not(input:not([size])):not(textarea)) {
+.nl-text-input:where(:not(input[size]):not(textarea)) {
   @include mixin.nl-text-input--md;
 }
 
