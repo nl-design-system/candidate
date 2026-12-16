@@ -2,6 +2,7 @@ import type { Meta } from '@storybook/react-vite';
 import packageJSON from '../../components-css/note-css/package.json';
 import { Note as NoteComponent } from '@nl-design-system-candidate/note-react';
 import noteMeta from '@nl-design-system-candidate/note-docs/stories/note.css.meta';
+import * as Stories from '@nl-design-system-candidate/note-docs/stories/note.stories';
 import '../../components-css/note-css/src/test.scss';
 import { mergeCssMeta } from '../src/helpers/merge-css-meta';
 import { getExternalLinks } from '../src/helpers/external-links';
@@ -21,10 +22,12 @@ const meta = {
       },
     },
   }),
-  title: 'CSS Componenten/Note',
+  title: 'In Progress/CSS Componenten/Note',
   id: 'css-note',
 } satisfies Meta<typeof NoteComponent>;
 
 export default meta;
 
-// export const Note = Stories.Note;
+export const Note = Stories.Note;
+export const NoteIconColumn = Stories.NoteIconColumn;
+export const NoteBorderInlineStart = Stories.NoteBorderInlineStart;

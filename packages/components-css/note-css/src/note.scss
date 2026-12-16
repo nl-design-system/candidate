@@ -1,5 +1,68 @@
-@use "mixin";
+@use "./mixin";
 
 .nl-note {
   @include mixin.nl-note;
+}
+
+.nl-note--info {
+  @include mixin.nl-note--info;
+}
+
+.nl-note--error {
+  @include mixin.nl-note--error;
+}
+
+.nl-note--success {
+  @include mixin.nl-note--success;
+}
+
+.nl-note--warning {
+  @include mixin.nl-note--warning;
+}
+
+.nl-note--accent-1 {
+  @include mixin.nl-note--accent-1;
+}
+
+.nl-note--accent-2 {
+  @include mixin.nl-note--accent-2;
+}
+
+.nl-note--accent-3 {
+  @include mixin.nl-note--accent-3;
+}
+
+.nl-note__icon {
+  @include mixin.nl-note__icon;
+}
+
+.nl-note__content {
+  @include mixin.nl-note__content;
+}
+
+.nl-note__message {
+  @include mixin.nl-note__message;
+}
+
+.nl-note__header {
+  @include mixin.nl-note__header;
+}
+
+/* Extra specificity so the Note wins from `.nl-heading--level-*`, regardless of the CSS load order */
+.nl-note .nl-note__heading {
+  @include mixin.nl-note__heading;
+}
+
+.nl-note__body {
+  @include mixin.nl-note__body;
+}
+
+@media screen and (forced-colors: active) {
+  .nl-note {
+    @include mixin.nl-note--forced-colors;
+  }
+
+  .nl-note__icon {
+    @include mixin.nl-note__icon--forced-colors;
+  }
 }

@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe('Note (css import)', () => {
   it('injects a <style> block into the document', () => {
-    render(<Note>{text}</Note>);
+    render(<Note purpose="info">{text}</Note>);
     const style = document.querySelector('style');
 
     expect(style).toBeInTheDocument();
