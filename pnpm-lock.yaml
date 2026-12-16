@@ -1097,6 +1097,9 @@ importers:
 
   packages/components-react/note-react:
     dependencies:
+      '@nl-design-system-candidate/heading-react':
+        specifier: workspace:*
+        version: link:../heading-react
       '@nl-design-system-candidate/note-css':
         specifier: workspace:*
         version: link:../../components-css/note-css
@@ -1660,12 +1663,18 @@ importers:
 
   packages/docs/note-docs:
     devDependencies:
+      '@nl-design-system-candidate/icon-react':
+        specifier: workspace:*
+        version: link:../../components-react/icon-react
       '@nl-design-system-candidate/note-react':
         specifier: workspace:*
         version: link:../../components-react/note-react
       '@storybook/react-vite':
         specifier: 10.6.7
         version: 10.6.7(@types/react-dom@18.3.7(@types/react@19.2.7))(@types/react@19.2.7)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(rollup@4.62.2)(storybook@10.6.7(@types/react@19.2.7)(prettier@3.6.2)(react@19.2.3))(supports-color@10.2.2)(typescript@5.9.3)(vite@7.3.6(@types/node@26.6.11)(sass@1.94.1)(yaml@2.9.0))
+      '@tabler/icons-react':
+        specifier: 3.35.0
+        version: 3.35.0(react@19.2.3)
       '@types/react':
         specifier: 19.2.7
         version: 19.2.7

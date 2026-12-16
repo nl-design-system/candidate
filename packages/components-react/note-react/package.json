@@ -65,6 +65,7 @@
     "react": "^18 || ^19"
   },
   "dependencies": {
+    "@nl-design-system-candidate/heading-react": "workspace:*",
     "@nl-design-system-candidate/note-css": "workspace:*",
     "clsx": "2.1.1"
   }
