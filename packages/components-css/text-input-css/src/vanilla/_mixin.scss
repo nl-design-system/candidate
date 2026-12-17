@@ -9,6 +9,11 @@ $nl-text-input-types: ':not([type]), [type="text" i], [type="email" i], [type="u
     @include mixin.nl-text-input;
   }
 
+  input:where([type="time" i], [type="datetime-local" i])::-webkit-datetime-edit-minute-field,
+  input:where([type="time" i], [type="datetime-local" i])::-webkit-datetime-edit-hour-field,
+  input:where([type="date" i], [type="datetime-local" i])::-webkit-datetime-edit-day-field,
+  input:where([type="date" i], [type="datetime-local" i])::-webkit-datetime-edit-month-field,
+  input:where([type="date" i], [type="datetime-local" i])::-webkit-datetime-edit-year-field,
   input:where(#{$nl-text-input-types})::placeholder {
     @include mixin.nl-text-input__placeholder;
   }

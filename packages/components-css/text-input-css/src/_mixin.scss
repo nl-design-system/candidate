@@ -109,6 +109,25 @@
 }
 
 @mixin nl-text-input__placeholder {
+  /* Configure the `-webkit-text-fill-color`, which takes precedence over `color`,
+   * specifically for placeholder texsts in date and time inputs in WebKit browsers.
+   * These colors can only be configured via their CSS pseudo-element selectors.
+   *
+   * This is relevant for the following input elemements:
+   *
+   * - `<input type="date">`
+   * - `<input type="time">`
+   * - `<input type="datetime-local">`
+   *
+   * In their shadow DOM the following pseudo-elements can be found:
+   *
+   * - `::-webkit-datetime-edit-minute-field`
+   * - `::-webkit-datetime-edit-hour-field`
+   * - `::-webkit-datetime-edit-day-field`
+   * - `::-webkit-datetime-edit-month-field`
+   * - `::-webkit-datetime-edit-year-field`
+   */
+  -webkit-text-fill-color: var(--nl-text-input-placeholder-color);
   color: var(--nl-text-input-placeholder-color);
 
   @include reset-placeholder;

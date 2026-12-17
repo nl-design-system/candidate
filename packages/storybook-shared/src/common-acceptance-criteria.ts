@@ -467,6 +467,15 @@ const data: AcceptanceCriterium[] = [
     title:
       'Gebruik geen vaste of minimale afmetingen die niet passen bij 400% zoom. Houdt ook rekening met witruimte om de component heen die gebruikelijk is. Dus geen `min-inline-size: 400px` of `inline-size: 400px`.',
   },
+  {
+    id: '9509f6f4-5718-41d2-b43a-98d5f2451bd2',
+    context: ['usage'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Houdt voldoende ruimte rondom een focusable component, zodat de focus ring zichtbaar is, of gebruik een inset-focus-ring als alternatief.',
+  },
 ];
 
 export default data;

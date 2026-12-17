@@ -14,6 +14,9 @@
   @include mixin.nl-text-input--scroll;
 }
 
+.nl-text-input::-webkit-datetime-edit-day-field,
+.nl-text-input::-webkit-datetime-edit-month-field,
+.nl-text-input::-webkit-datetime-edit-year-field,
 .nl-text-input::placeholder,
 .nl-text-input__placeholder {
   @include mixin.nl-text-input__placeholder;
