@@ -593,13 +593,14 @@ export const AlertWithHeader: Story = {
   name: 'Alert met header',
   args: {
     children: 'Probeer het over een uur opnieuw.',
-    header: <strong>Er is een storing</strong>,
+    heading: 'Er is een storing',
+    headingLevel: 2,
     purpose: 'error',
   },
   parameters: {
     docs: {
       description: {
-        story: 'De header is optioneel. Deze Alert heeft eigen inhoud in de header, zonder Heading component.',
+        story: 'De header is optioneel. Deze Alert heeft eigen inhoud in de header.',
       },
     },
     status: { type: [] },
