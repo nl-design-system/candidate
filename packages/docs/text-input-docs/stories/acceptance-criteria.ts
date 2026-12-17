@@ -243,6 +243,15 @@ const data: AcceptanceCriterium[] = [
     title:
       'Je kunt de Text Input in forced colors mode altijd herkennen door een border met tenminste een `border-width: 1px`.',
   },
+  {
+    id: 'd2bb4453-a531-4133-a4e1-858f464a7109',
+    context: ['component'],
+    sc: '2.1.1',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Je kunt de Text Input een box-shadow geven, zonder verlies van bestaande functionaliteit die ook gebruik maakt van `box-shadow`.',
+  },
 ];
 
 export default data;

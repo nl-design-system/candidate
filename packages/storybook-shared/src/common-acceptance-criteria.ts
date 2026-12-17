@@ -364,6 +364,24 @@ const data: AcceptanceCriterium[] = [
     title: 'CSS of components must not rely on a `reset.css`. Define properties such as `box-sizing` explicitly.',
   },
   {
+    id: '9795e029-e479-43a5-9302-c62f4d4984fb',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'CSS van component gebruikt CSS logical properties, dus `inset-inline-start` in plaats van `left`, enzovoorts. Er zijn enkele uitzonderingen, die kunnen bij nieuwe ontwikkelingen gedocumenteerd worden.',
+  },
+  {
+    id: '9795e029-e479-43a5-9302-c62f4d4984fb',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'CSS van component gebruikt CSS logical values, dus `text-align: start` in plaats van `text-align: left`. Er zijn enkele uitzonderingen, die kunnen bij nieuwe ontwikkelingen gedocumenteerd worden.',
+  },
+  {
     id: '158f5731-7e63-412c-b880-b9ba3f0ecf94',
     context: ['component'],
     sc: '',
@@ -430,6 +448,24 @@ const data: AcceptanceCriterium[] = [
     tags: ['developer'],
     title:
       'Componenten die een variant zijn op een HTML-element, zoals `button` en `input`, worden ontworpen om een goede drop-in replacement te zijn voor het vanilla HTML-element.',
+  },
+  {
+    id: '22c373be-655e-4496-9f15-a3f682b64887',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'De Design Tokens van componenten bevatten platform-onafhankelijke waarden, geen CSS-specifieke keywords zoals bijvoorbeeld `none` of `fit-content`.',
+  },
+  {
+    id: '97e41aeb-de58-4d5e-adf2-dfc09c0cc168',
+    context: ['component'],
+    sc: '',
+    status: '',
+    tags: ['developer'],
+    title:
+      'Gebruik geen vaste of minimale afmetingen die niet passen bij 400% zoom. Houdt ook rekening met witruimte om de component heen die gebruikelijk is. Dus geen `min-inline-size: 400px` of `inline-size: 400px`.',
   },
 ];
 

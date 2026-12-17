@@ -15,13 +15,22 @@
  * - `input`
  * - `select`
  * - `textarea`
+ *
+ * Enabling `inherit` behavior for `letter-spacing` and `word-spacing` helps to make
+ * the text spacing configurable for WCAG SC 1.4.12, even when the `<input>` element
+ * is inside the Shadow DOM.
+ *
+ * The `* { letter-spacing: 0.12em; word-spacing: 0.16em; }` user stylesheet that is typically
+ * used for testing, would otherwise only affect Text Input in light DOM.
  */
 @mixin inherit-typography {
   font-feature-settings: inherit;
+  letter-spacing: inherit;
   text-rendering: inherit;
   -moz-text-size-adjust: inherit;
   -webkit-text-size-adjust: inherit;
   text-size-adjust: inherit;
+  word-spacing: inherit;
 }
 
 /*
@@ -33,6 +42,14 @@
    *
    * Configure `max-inline-size` to prevent overflow the container on a small screen,
    * even when `inline-size` is configured.
+   *
+   * The `inset` `box-shadow` we draw to visually achieve a thicker border
+   * without causing layout shifts, must be the first `box-shadow` in the declaration.
+   * Box shadows are drawn back-to-front, so the box shadow for the border will sit on top
+   * of any other box shadows.
+   *
+   * Configure `appearance: none` on the `<input>` element to avoid issues on mobile devices,
+   * on Android and iOS.
    */
 
   --_nl-text-input-border-color: var(--nl-text-input-border-color);
@@ -47,8 +64,10 @@
   border-radius: var(--nl-text-input-border-radius);
   border-style: solid;
   border-width: var(--nl-text-input-border-width);
-  box-shadow: inset 0 0 0 calc(var(--_nl-text-input-border-width) - var(--nl-text-input-border-width))
-    var(--_nl-text-input-border-color);
+  box-shadow:
+    inset 0 0 0 calc(var(--_nl-text-input-border-width) - var(--nl-text-input-border-width))
+      var(--_nl-text-input-border-color),
+    var(--nl-text-input-box-shadow);
   box-sizing: border-box;
   color: var(--nl-text-input-color);
   column-gap: var(--nl-text-input-column-gap);

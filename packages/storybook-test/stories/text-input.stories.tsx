@@ -4350,3 +4350,67 @@ Handmatige test: bekijk dit voorbeeld in forced-colors mode. De Text Input moet 
     status: { type: [] },
   },
 };
+
+export const TextInputBoxShadow: Story = {
+  name: 'Text Input met box-shadow als uitbreiding',
+  render: () => (
+    <div
+      style={{
+        '--nl-text-input-hover-border-width': '3px',
+        '--nl-text-input-box-shadow':
+          '0 3px 5px rgba(9,49,142,.04),0 0 18px rgba(9,49,142,.04),0 6px 10px rgba(9,49,142,.04),0 -4px 4px rgba(9,49,142,.04)',
+      }}
+    >
+      <div>
+        <label htmlFor="64099010-9164-448b-a733-fcdfe551f2f2">Onderwerp</label>
+      </div>
+      <div>
+        <TextInput id="64099010-9164-448b-a733-fcdfe551f2f2" />
+      </div>
+    </div>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['d2bb4453-a531-4133-a4e1-858f464a7109'],
+    },
+    visibleDesignTokens: ['nl.text-input.box-shadow'],
+    docs: {
+      description: {
+        story: 'Een Text Input met een box shadow en een dikkere border bij hover.',
+      },
+    },
+    status: { type: [] },
+  },
+};
+
+export const TextInputBoxInsetShadow: Story = {
+  name: 'Text Input met inset box-shadow als uitbreiding',
+  render: () => (
+    <div
+      style={{
+        '--nl-text-input-hover-border-width': '3px',
+        '--nl-text-input-box-shadow':
+          '0 2px 4px rgba(9,49,142,.08) inset,0 0 10px rgba(9,49,142,.04) inset,0 4px 5px rgba(9,49,142,.04) inset,0 -4px 4px rgba(9,49,142,.04) inset',
+      }}
+    >
+      <div>
+        <label htmlFor="64099010-9164-448b-a733-fcdfe551f2f2">Onderwerp</label>
+      </div>
+      <div>
+        <TextInput id="64099010-9164-448b-a733-fcdfe551f2f2" />
+      </div>
+    </div>
+  ),
+  parameters: {
+    acceptanceCriteriaResult: {
+      pass: ['d2bb4453-a531-4133-a4e1-858f464a7109'],
+    },
+    visibleDesignTokens: ['nl.text-input.box-shadow'],
+    docs: {
+      description: {
+        story: 'Een Text Input met een inset box shadow en een dikkere border bij hover.',
+      },
+    },
+    status: { type: [] },
+  },
+};
