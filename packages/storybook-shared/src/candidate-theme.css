@@ -4,5 +4,6 @@ Components that do not yet exist will not be added to the candidate-theme token 
 These component tokens can be removed once this pull request https://github.com/nl-design-system/themes/pull/1248 is merged.
 */
 
+/* stylelint-disable-next-line block-no-empty */
 .candidate-theme {
 }
