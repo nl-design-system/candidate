@@ -14,6 +14,7 @@ import reactMeta from '../../docs/note-docs/stories/note.react.meta';
 import tokens from '../../tokens/note-tokens/tokens.json';
 import '../../components-css/note-css/src/note.scss';
 import '../../components-css/note-css/src/test.scss';
+import '@nl-design-system-candidate/storybook-shared/src/note-test.scss';
 import '../../components-css/code-css/src/code.scss';
 import '../../components-css/icon-css/src/icon.scss';
 import '../../components-css/paragraph-css/src/paragraph.scss';
@@ -818,7 +819,7 @@ export const NoteAltTextIcon: Story = {
   args: {
     children: 'De aanvraagperiode voor deze subsidie is gesloten.',
     icon: (
-      <Icon role="img" aria-label="Niet mogelijk">
+      <Icon role="img" aria-label="Let op">
         <IconAlertCircle />
       </Icon>
     ),
@@ -828,7 +829,7 @@ export const NoteAltTextIcon: Story = {
     docs: {
       description: {
         story:
-          'Het icoon heeft een toegankelijke naam met `role="img"` en `aria-label="Niet mogelijk"`. Een screenreader leest "Niet mogelijk" voor de tekst van de Note. Het icoon staat buiten `nl-note__message`.',
+          'Het icoon heeft een toegankelijke naam met `role="img"` en `aria-label="Let op"`. Een screenreader leest "Let op" voor de tekst van de Note. Het icoon staat buiten `nl-note__message`.',
       },
     },
     status: { type: [] },
