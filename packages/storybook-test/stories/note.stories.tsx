@@ -881,6 +881,7 @@ export const NotePurposeAccent3: Story = {
   },
 };
 
+// Toevoegen: notitie over dat deze rol momenteel niet goed ondersteund wordt, maar het wel nice to have is deze toe te voegen
 export const NoteRole: Story = {
   name: 'Note met role note',
   args: {
