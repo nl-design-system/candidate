@@ -683,7 +683,7 @@ export const TextInputWithPlaceholder: Story = {
     },
     status: { type: [] },
     testResult: {
-      date: '2026-11-27',
+      date: '2026-12-18',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_132_MEANINGFUL_SEQUENCE,
@@ -2100,6 +2100,43 @@ export const TextInputReadOnlyLongContent: Story = {
           'Een Text Input waarvan je de waarde kunt lezen en kopiëren, maar niet aanpassen. De Text Input is wel bereikbaar met het toetsenbord. Bij focus krijgt de Text Input een focusring, maar niet de dikkere rand van een invoerveld waarin je kunt typen. Je kunt met het toetsenbord scrollen om de volledige inhoud te lezen.',
       },
     },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
     status: { type: [] },
   },
 };
@@ -2469,8 +2506,17 @@ export const TextInputPlaceholderTextZoom: Story = {
       <div>
         <label htmlFor="97b9d996-51f2-4de9-9e49-844bb662e50e">Postcode</label>
       </div>
+      <FormFieldDescription id="8ac33242-f7e2-4b3d-9151-f279443dc5b6-description">
+        Een postcode bestaat uit 4 cijfers en 2 letters, bijvoorbeeld 1234 AB.
+      </FormFieldDescription>
       <div>
-        <TextInput id="97b9d996-51f2-4de9-9e49-844bb662e50e" gte="postal-code" placeholder="1234 AB" valueSize="xs" />
+        <TextInput
+          id="97b9d996-51f2-4de9-9e49-844bb662e50e"
+          autoComplete="postal-code"
+          aria-describedby="8ac33242-f7e2-4b3d-9151-f279443dc5b6-description"
+          placeholder="1234 AB"
+          valueSize="xs"
+        />
       </div>
     </>
   ),
@@ -2487,7 +2533,7 @@ export const TextInputPlaceholderTextZoom: Story = {
     },
     status: { type: [] },
     testResult: {
-      date: '2026-12-03',
+      date: '2026-12-18',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_132_MEANINGFUL_SEQUENCE,
@@ -2534,11 +2580,15 @@ export const TextInputPlaceholderTextSpacing: Story = {
       <div>
         <label htmlFor="d276482d-7afa-475a-a40c-f2b22d5d6b11">Postcode</label>
       </div>
+      <FormFieldDescription id="450aa612-f07e-4d4f-ad93-b5de70110d80-description">
+        Een postcode bestaat uit 4 cijfers en 2 letters, bijvoorbeeld 1234 AB.
+      </FormFieldDescription>
       <div>
         <TextInput
           id="d276482d-7afa-475a-a40c-f2b22d5d6b11"
           autoComplete="postal-code"
           placeholder="1234 AB"
+          aria-describedby="450aa612-f07e-4d4f-ad93-b5de70110d80-description"
           valueSize="sm"
         />
       </div>
@@ -2567,7 +2617,7 @@ De tekstafstand is vergroot volgens [WCAG Succescriterium 1.4.12 Tekstafstand](h
     },
     status: { type: [] },
     testResult: {
-      date: '2026-12-03',
+      date: '2026-12-18',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_132_MEANINGFUL_SEQUENCE,
@@ -2902,7 +2952,7 @@ export const TextInputVanillaHtml: Story = {
   render: () => (
     <div className="nl-html nl-html--text-input">
       <div>
-        <label htmlFor="5a39eaa1-d096-4fb0-a824-94ada6df7ef9">
+        <label lang="en" htmlFor="5a39eaa1-d096-4fb0-a824-94ada6df7ef9">
           <code>:not([type])</code>
         </label>
       </div>
@@ -2910,7 +2960,7 @@ export const TextInputVanillaHtml: Story = {
         <input id="5a39eaa1-d096-4fb0-a824-94ada6df7ef9" />
       </div>
       <div>
-        <label htmlFor="0e273b12-d4a7-4051-aaa3-4737f1f27720">
+        <label lang="en" htmlFor="0e273b12-d4a7-4051-aaa3-4737f1f27720">
           <code>[type="text" i]</code>
         </label>
       </div>
@@ -2918,7 +2968,7 @@ export const TextInputVanillaHtml: Story = {
         <input id="0e273b12-d4a7-4051-aaa3-4737f1f27720" type="Text" />
       </div>
       <div>
-        <label htmlFor="cd6b2837-b604-4eb8-8a59-8fdc3907737e">
+        <label lang="en" htmlFor="cd6b2837-b604-4eb8-8a59-8fdc3907737e">
           <code>[type="email" i]</code>
         </label>
       </div>
@@ -2926,7 +2976,7 @@ export const TextInputVanillaHtml: Story = {
         <input id="cd6b2837-b604-4eb8-8a59-8fdc3907737e" type="Email" />
       </div>
       <div>
-        <label htmlFor="16e952ce-1eeb-4ccb-aed9-34607143a439">
+        <label lang="en" htmlFor="16e952ce-1eeb-4ccb-aed9-34607143a439">
           <code>[type="url" i]</code>
         </label>
       </div>
@@ -2934,7 +2984,7 @@ export const TextInputVanillaHtml: Story = {
         <input id="16e952ce-1eeb-4ccb-aed9-34607143a439" type="Url" />
       </div>
       <div>
-        <label htmlFor="d493e133-2b33-449c-a9de-7ec62977c882">
+        <label lang="en" htmlFor="d493e133-2b33-449c-a9de-7ec62977c882">
           <code>[type="tel" i]</code>
         </label>
       </div>
@@ -2942,7 +2992,7 @@ export const TextInputVanillaHtml: Story = {
         <input id="d493e133-2b33-449c-a9de-7ec62977c882" type="Tel" />
       </div>
       <div>
-        <label htmlFor="2a7e3b18-b45c-43f8-8838-3e0a2f900399">
+        <label lang="en" htmlFor="2a7e3b18-b45c-43f8-8838-3e0a2f900399">
           <code>[type="search" i]</code>
         </label>
       </div>
@@ -2950,7 +3000,7 @@ export const TextInputVanillaHtml: Story = {
         <input id="2a7e3b18-b45c-43f8-8838-3e0a2f900399" type="Search" />
       </div>
       <div>
-        <label htmlFor="77c2ec46-0602-40a9-b55a-55cec85de17d">
+        <label lang="en" htmlFor="77c2ec46-0602-40a9-b55a-55cec85de17d">
           <code>[type="password" i]</code>
         </label>
       </div>
@@ -2958,7 +3008,7 @@ export const TextInputVanillaHtml: Story = {
         <input id="77c2ec46-0602-40a9-b55a-55cec85de17d" type="Password" />
       </div>
       <div>
-        <label htmlFor="9d4d7a1a-9771-4c19-9b28-0be3273a5900">
+        <label lang="en" htmlFor="9d4d7a1a-9771-4c19-9b28-0be3273a5900">
           <code>[type="number" i]</code>
         </label>
       </div>
@@ -2966,7 +3016,7 @@ export const TextInputVanillaHtml: Story = {
         <input id="9d4d7a1a-9771-4c19-9b28-0be3273a5900" type="Number" />
       </div>
       <div>
-        <label htmlFor="ff00eaf6-a1b3-48c3-a5df-589b0cc0e13b">
+        <label lang="en" htmlFor="ff00eaf6-a1b3-48c3-a5df-589b0cc0e13b">
           <code>[type="date" i]</code>
         </label>
       </div>
@@ -2974,7 +3024,7 @@ export const TextInputVanillaHtml: Story = {
         <input id="ff00eaf6-a1b3-48c3-a5df-589b0cc0e13b" type="Date" />
       </div>
       <div>
-        <label htmlFor="b0ffde2e-ed10-4bec-ac53-b31f169b6c22">
+        <label lang="en" htmlFor="b0ffde2e-ed10-4bec-ac53-b31f169b6c22">
           <code>[type="month" i]</code>
         </label>
       </div>
@@ -2982,7 +3032,7 @@ export const TextInputVanillaHtml: Story = {
         <input id="b0ffde2e-ed10-4bec-ac53-b31f169b6c22" type="Month" />
       </div>
       <div>
-        <label htmlFor="41f647f6-ef89-467b-bc53-6d80c7fdaeaf">
+        <label lang="en" htmlFor="41f647f6-ef89-467b-bc53-6d80c7fdaeaf">
           <code>[type="week" i]</code>
         </label>
       </div>
@@ -2990,7 +3040,7 @@ export const TextInputVanillaHtml: Story = {
         <input id="41f647f6-ef89-467b-bc53-6d80c7fdaeaf" type="Week" />
       </div>
       <div>
-        <label htmlFor="72935fe0-57f2-4ad3-bde0-eec97d2c902d">
+        <label lang="en" htmlFor="72935fe0-57f2-4ad3-bde0-eec97d2c902d">
           <code>[type="time" i]</code>
         </label>
       </div>
@@ -2998,7 +3048,7 @@ export const TextInputVanillaHtml: Story = {
         <input id="72935fe0-57f2-4ad3-bde0-eec97d2c902d" type="Time" step="0.001" />
       </div>
       <div>
-        <label htmlFor="23b59e89-b9d0-431f-9b87-bf133fc7a913">
+        <label lang="en" htmlFor="23b59e89-b9d0-431f-9b87-bf133fc7a913">
           <code>[type="datetime-local" i]</code>
         </label>
       </div>
@@ -3061,12 +3111,14 @@ export const TextInputVanillaHtml: Story = {
       description: {
         story: `Alle relevante varianten van het \`input\` HTML-element krijgen de styling van de Text Input. Wanneer je met een aanwijzer over de Text Input beweegt, dan zie je de hover state. Wanneer je met het toetsenbord de focus verplaatst naar de Text Input, of wanneer je op het bijbehorende label klikt, dan zie je de focus-visible state. De breedte van de Text Input wordt bepaald door de browser, en die kan verschillen per type.
 
+De varianten date, time en datetime-local falen op WCAG succescriterium 1.4.3 Contrast (minimum), omdat bij focus de tekst onvoldoende leesbaar is. Daarom raden we het gebruik van deze varianten af.
+
 De waarde van elke \`type\` attribute is met een hoofdletter geschreven, om case-insensitivity te testen. Bijvoorbeeld: \`type="Email"\`.`,
       },
     },
     status: { type: [] },
     testResult: {
-      date: '2026-12-03', // TODO: Opnieuw testen
+      date: '2026-12-18',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_132_MEANINGFUL_SEQUENCE,
@@ -3074,7 +3126,6 @@ De waarde van elke \`type\` attribute is met een hoofdletter geschreven, om case
         WCAG22_135_IDENTIFY_INPUT_PURPOSE,
         WCAG22_141_USE_OF_COLOR,
         WCAG22_142_AUDIO_CONTROL,
-        WCAG22_143_CONTRAST_MINIMUM,
         WCAG22_144_RESIZE_TEXT,
         WCAG22_1410_REFLOW,
         WCAG22_1411_NON_TEXT_CONTRAST,
@@ -3088,6 +3139,7 @@ De waarde van elke \`type\` attribute is met een hoofdletter geschreven, om case
         WCAG22_247_FOCUS_VISIBLE,
         WCAG22_253_LABEL_IN_NAME,
         WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_321_ON_FOCUS,
         WCAG22_322_ON_INPUT,
         WCAG22_332_LABELS_OR_INSTRUCTIONS,
@@ -3095,12 +3147,12 @@ De waarde van elke \`type\` attribute is met een hoofdletter geschreven, om case
       ],
       notTested: [
         WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
-        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_324_CONSISTENT_IDENTIFICATION,
         WCAG22_331_ERROR_IDENTIFICATION,
         WCAG22_333_ERROR_SUGGESTION,
         WCAG22_337_REDUNDANT_ENTRY,
       ],
+      fail: [WCAG22_143_CONTRAST_MINIMUM],
     },
   },
 };
@@ -3123,7 +3175,7 @@ export const TextInputVanillaHtmlPlaceholder: Story = {
   render: () => (
     <div className="nl-html nl-html--text-input">
       <div>
-        <label htmlFor="c4209f84-332c-4169-aa34-dd25e3e808d0">
+        <label lang="en" htmlFor="c4209f84-332c-4169-aa34-dd25e3e808d0">
           <code>::placeholder</code>
         </label>
       </div>
@@ -3183,7 +3235,7 @@ Handmatig testen: controleer dat de kleur van placeholders voor datums en tijden
     },
     status: { type: [] },
     testResult: {
-      date: '2026-12-03', // TODO: Opnieuw testen
+      date: '2026-12-18',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_132_MEANINGFUL_SEQUENCE,
@@ -3205,6 +3257,7 @@ Handmatig testen: controleer dat de kleur van placeholders voor datums en tijden
         WCAG22_247_FOCUS_VISIBLE,
         WCAG22_253_LABEL_IN_NAME,
         WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_321_ON_FOCUS,
         WCAG22_322_ON_INPUT,
         WCAG22_332_LABELS_OR_INSTRUCTIONS,
@@ -3212,7 +3265,6 @@ Handmatig testen: controleer dat de kleur van placeholders voor datums en tijden
       ],
       notTested: [
         WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
-        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_324_CONSISTENT_IDENTIFICATION,
         WCAG22_331_ERROR_IDENTIFICATION,
         WCAG22_333_ERROR_SUGGESTION,
@@ -3263,7 +3315,7 @@ export const TextInputVanillaHtmlDisabled: Story = {
     },
     status: { type: [] },
     testResult: {
-      date: '2026-12-03', // TODO: Opnieuw testen
+      date: '2026-12-18',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_132_MEANINGFUL_SEQUENCE,
@@ -3392,7 +3444,7 @@ export const TextInputVanillaHtmlInvalid: Story = {
   render: () => (
     <div className="nl-html nl-html--text-input">
       <div>
-        <label htmlFor="a958a9f0-ef19-4424-a965-248a4d46b3a4">
+        <label lang="en" htmlFor="a958a9f0-ef19-4424-a965-248a4d46b3a4">
           <code>[aria-invalid="true"]</code>
         </label>
       </div>
@@ -3400,7 +3452,7 @@ export const TextInputVanillaHtmlInvalid: Story = {
         <input id="a958a9f0-ef19-4424-a965-248a4d46b3a4" aria-invalid="true" />
       </div>
       <div>
-        <label htmlFor="a958a9f0-ef19-4424-a965-248a4d46b3a4">
+        <label lang="en" htmlFor="a958a9f0-ef19-4424-a965-248a4d46b3a4">
           <code>:user-invalid</code>
         </label>{' '}
         (verplaats focus naar de Text Input en dan naar buiten de Text Input, en dan moet het invalid eruit zien)
@@ -3425,7 +3477,7 @@ export const TextInputVanillaHtmlInvalid: Story = {
     },
     status: { type: [] },
     testResult: {
-      date: '2026-12-03', // TODO: Opnieuw testen
+      date: '2026-12-18',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_132_MEANINGFUL_SEQUENCE,
@@ -3447,6 +3499,7 @@ export const TextInputVanillaHtmlInvalid: Story = {
         WCAG22_247_FOCUS_VISIBLE,
         WCAG22_253_LABEL_IN_NAME,
         WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_321_ON_FOCUS,
         WCAG22_322_ON_INPUT,
         WCAG22_332_LABELS_OR_INSTRUCTIONS,
@@ -3454,7 +3507,6 @@ export const TextInputVanillaHtmlInvalid: Story = {
       ],
       notTested: [
         WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
-        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_324_CONSISTENT_IDENTIFICATION,
         WCAG22_331_ERROR_IDENTIFICATION,
         WCAG22_333_ERROR_SUGGESTION,
@@ -3469,7 +3521,7 @@ export const TextInputVanillaHtmlURL: Story = {
   render: () => (
     <div className="nl-html nl-html--text-input">
       <div>
-        <label htmlFor="25ff238e-3b29-4a5d-b8a6-cc21d9fe0e62">
+        <label lang="en" htmlFor="25ff238e-3b29-4a5d-b8a6-cc21d9fe0e62">
           <code>[type="email" i]</code>
         </label>
       </div>
@@ -3477,7 +3529,7 @@ export const TextInputVanillaHtmlURL: Story = {
         <input id="25ff238e-3b29-4a5d-b8a6-cc21d9fe0e62" type="email" value="info@example.fi" />
       </div>
       <div>
-        <label htmlFor="54a9e56e-fb98-42ae-a6d5-1fcd4ebab7dd">
+        <label lang="en" htmlFor="54a9e56e-fb98-42ae-a6d5-1fcd4ebab7dd">
           <code>[type="url" i]</code>
         </label>
       </div>
@@ -3485,7 +3537,7 @@ export const TextInputVanillaHtmlURL: Story = {
         <input id="54a9e56e-fb98-42ae-a6d5-1fcd4ebab7dd" type="url" value="https://example.fi/" />
       </div>
       <div>
-        <label htmlFor="4c70c2c9-8fad-4060-9889-3d0a145bbd27">
+        <label lang="en" htmlFor="4c70c2c9-8fad-4060-9889-3d0a145bbd27">
           <code>[inputmode="email" i]</code>
         </label>
       </div>
@@ -3493,7 +3545,7 @@ export const TextInputVanillaHtmlURL: Story = {
         <input id="4c70c2c9-8fad-4060-9889-3d0a145bbd27" inputMode="email" value="info@example.fi" />
       </div>
       <div>
-        <label htmlFor="f29328b3-fdb7-4653-a7f5-6082d6b4dcd1">
+        <label lang="en" htmlFor="f29328b3-fdb7-4653-a7f5-6082d6b4dcd1">
           <code>[inputmode="url" i]</code>
         </label>
       </div>
@@ -3514,7 +3566,7 @@ export const TextInputVanillaHtmlURL: Story = {
     },
     status: { type: [] },
     testResult: {
-      date: '2026-12-03', // TODO: Opnieuw testen
+      date: '2026-12-18',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_132_MEANINGFUL_SEQUENCE,
@@ -3536,6 +3588,7 @@ export const TextInputVanillaHtmlURL: Story = {
         WCAG22_247_FOCUS_VISIBLE,
         WCAG22_253_LABEL_IN_NAME,
         WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_321_ON_FOCUS,
         WCAG22_322_ON_INPUT,
         WCAG22_332_LABELS_OR_INSTRUCTIONS,
@@ -3543,7 +3596,6 @@ export const TextInputVanillaHtmlURL: Story = {
       ],
       notTested: [
         WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
-        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_324_CONSISTENT_IDENTIFICATION,
         WCAG22_331_ERROR_IDENTIFICATION,
         WCAG22_333_ERROR_SUGGESTION,
@@ -3558,7 +3610,7 @@ export const TextInputVanillaHtmlNumeric: Story = {
   render: () => (
     <div className="nl-html nl-html--text-input">
       <div>
-        <label htmlFor="24ca9e62-a73a-4260-b269-85e5b57e2e4e">
+        <label lang="en" htmlFor="24ca9e62-a73a-4260-b269-85e5b57e2e4e">
           <code>[type="number" i]</code>
         </label>
       </div>
@@ -3566,7 +3618,7 @@ export const TextInputVanillaHtmlNumeric: Story = {
         <input id="24ca9e62-a73a-4260-b269-85e5b57e2e4e" type="number" defaultValue="1234567890" />
       </div>
       <div>
-        <label htmlFor="b23da4c6-a0dd-424f-b7b7-51b15aaa0ce2">
+        <label lang="en" htmlFor="b23da4c6-a0dd-424f-b7b7-51b15aaa0ce2">
           <code>[type="tel" i]</code>
         </label>
       </div>
@@ -3574,7 +3626,7 @@ export const TextInputVanillaHtmlNumeric: Story = {
         <input id="b23da4c6-a0dd-424f-b7b7-51b15aaa0ce2" type="tel" defaultValue="1234567890" />
       </div>
       <div>
-        <label htmlFor="1246d405-a7ea-4d18-8385-90ee213cf55f">
+        <label lang="en" htmlFor="1246d405-a7ea-4d18-8385-90ee213cf55f">
           <code>[pattern="\\d*"]</code>
         </label>
       </div>
@@ -3582,7 +3634,7 @@ export const TextInputVanillaHtmlNumeric: Story = {
         <input id="1246d405-a7ea-4d18-8385-90ee213cf55f" pattern="\d*" defaultValue="1234567890" />
       </div>
       <div>
-        <label htmlFor="1d99898e-18d1-4dc9-9540-cf23cf71ed45">
+        <label lang="en" htmlFor="1d99898e-18d1-4dc9-9540-cf23cf71ed45">
           <code>[pattern="[0-9]*"]</code>
         </label>
       </div>
@@ -3590,7 +3642,7 @@ export const TextInputVanillaHtmlNumeric: Story = {
         <input id="1d99898e-18d1-4dc9-9540-cf23cf71ed45" pattern="[0-9]*" defaultValue="1234567890" />
       </div>
       <div>
-        <label htmlFor="e02d4337-f114-4636-849a-8d1c610784cc">
+        <label lang="en" htmlFor="e02d4337-f114-4636-849a-8d1c610784cc">
           <code>[inputmode="numeric" i]</code>
         </label>
       </div>
@@ -3598,7 +3650,7 @@ export const TextInputVanillaHtmlNumeric: Story = {
         <input id="e02d4337-f114-4636-849a-8d1c610784cc" inputMode="numeric" defaultValue="1234567890" />
       </div>
       <div>
-        <label htmlFor="687e8935-3bc5-4b25-a925-b64f6698df8e">
+        <label lang="en" htmlFor="687e8935-3bc5-4b25-a925-b64f6698df8e">
           <code>[inputmode="decimal" i]</code>
         </label>
       </div>
@@ -3606,12 +3658,12 @@ export const TextInputVanillaHtmlNumeric: Story = {
         <input id="687e8935-3bc5-4b25-a925-b64f6698df8e" inputMode="decimal" defaultValue="1234567890" />
       </div>
       <div>
-        <label htmlFor="21488d44-81b2-4b67-b090-e66c0c3a42b6">
+        <label lang="en" htmlFor="21488d44-81b2-4b67-b090-e66c0c3a42b6">
           <code>[inputmode="tel" i]</code>
         </label>
       </div>
       <div>
-        <input id="21488d44-81b2-4b67-b090-e66c0c3a42b6" inputMode="tel" defaultValue="1234567890" />
+        <input lang="en" id="21488d44-81b2-4b67-b090-e66c0c3a42b6" inputMode="tel" defaultValue="1234567890" />
       </div>
     </div>
   ),
@@ -3627,7 +3679,7 @@ export const TextInputVanillaHtmlNumeric: Story = {
     },
     status: { type: [] },
     testResult: {
-      date: '2026-12-03', // TODO: Opnieuw testen
+      date: '2026-12-18',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_132_MEANINGFUL_SEQUENCE,
@@ -3649,6 +3701,7 @@ export const TextInputVanillaHtmlNumeric: Story = {
         WCAG22_247_FOCUS_VISIBLE,
         WCAG22_253_LABEL_IN_NAME,
         WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_321_ON_FOCUS,
         WCAG22_322_ON_INPUT,
         WCAG22_332_LABELS_OR_INSTRUCTIONS,
@@ -3656,7 +3709,6 @@ export const TextInputVanillaHtmlNumeric: Story = {
       ],
       notTested: [
         WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
-        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_324_CONSISTENT_IDENTIFICATION,
         WCAG22_331_ERROR_IDENTIFICATION,
         WCAG22_333_ERROR_SUGGESTION,
@@ -3671,7 +3723,7 @@ export const TextInputHTMLClassesNoEffect: Story = {
   render: () => (
     <div className="nl-html nl-html--text-input">
       <div>
-        <label htmlFor="69fe50d5-f68b-4537-aeab-b8622e4369a5">
+        <label lang="en" htmlFor="69fe50d5-f68b-4537-aeab-b8622e4369a5">
           <code>[type="checkbox" i]</code>
         </label>{' '}
         (geen effect)
@@ -3680,7 +3732,7 @@ export const TextInputHTMLClassesNoEffect: Story = {
         <input id="69fe50d5-f68b-4537-aeab-b8622e4369a5" type="checkbox" />
       </div>
       <div>
-        <label htmlFor="149d1951-7593-48f0-a2a2-e2bc74995420">
+        <label lang="en" htmlFor="149d1951-7593-48f0-a2a2-e2bc74995420">
           <code>[type="radio" i]</code>
         </label>{' '}
         (geen effect)
@@ -3689,7 +3741,7 @@ export const TextInputHTMLClassesNoEffect: Story = {
         <input id="149d1951-7593-48f0-a2a2-e2bc74995420" type="radio" />
       </div>
       <div>
-        <label htmlFor="84ecc107-fa66-4cad-ac2a-2f9d3cd79b19">
+        <label lang="en" htmlFor="84ecc107-fa66-4cad-ac2a-2f9d3cd79b19">
           <code>[type="file" i]</code>
         </label>{' '}
         (geen effect)
@@ -3698,7 +3750,7 @@ export const TextInputHTMLClassesNoEffect: Story = {
         <input id="84ecc107-fa66-4cad-ac2a-2f9d3cd79b19" type="file" />
       </div>
       <div>
-        <label htmlFor="f4d6fb27-0d3e-4c28-a213-67d2f403dc88">
+        <label lang="en" htmlFor="f4d6fb27-0d3e-4c28-a213-67d2f403dc88">
           <code>[type="color" i]</code>
         </label>{' '}
         (geen effect)
@@ -3707,15 +3759,16 @@ export const TextInputHTMLClassesNoEffect: Story = {
         <input id="f4d6fb27-0d3e-4c28-a213-67d2f403dc88" type="color" />
       </div>
       <div>
-        <label htmlFor="c4209f84-332c-4169-aa34-dd25e3e808d0">
+        <label lang="en" htmlFor="c4209f84-332c-4169-aa34-dd25e3e808d0">
           <code>::placeholder</code>
         </label>
       </div>
       <p>Niet disabled:</p>
       <div>
-        <label htmlFor="c1af99e3-4030-4ba7-a0cd-2f46e86b37c9">
-          <code>[aria-disabled="true"]</code> zou geen effect moeten hebben
+        <label lang="en" htmlFor="c1af99e3-4030-4ba7-a0cd-2f46e86b37c9">
+          <code>[aria-disabled="true"]</code>
         </label>
+        (zou geen effect moeten hebben)
       </div>
       <div>
         <input id="c1af99e3-4030-4ba7-a0cd-2f46e86b37c9" aria-disabled="true" />
@@ -3734,7 +3787,7 @@ export const TextInputHTMLClassesNoEffect: Story = {
     },
     status: { type: [] },
     testResult: {
-      date: '2026-12-03', // TODO: Opnieuw testen
+      date: '2026-12-18',
       pass: [
         WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_132_MEANINGFUL_SEQUENCE,
@@ -3756,6 +3809,7 @@ export const TextInputHTMLClassesNoEffect: Story = {
         WCAG22_247_FOCUS_VISIBLE,
         WCAG22_253_LABEL_IN_NAME,
         WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_321_ON_FOCUS,
         WCAG22_322_ON_INPUT,
         WCAG22_332_LABELS_OR_INSTRUCTIONS,
@@ -3763,7 +3817,6 @@ export const TextInputHTMLClassesNoEffect: Story = {
       ],
       notTested: [
         WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
-        WCAG22_312_LANGUAGE_OF_PARTS,
         WCAG22_324_CONSISTENT_IDENTIFICATION,
         WCAG22_331_ERROR_IDENTIFICATION,
         WCAG22_333_ERROR_SUGGESTION,
@@ -4417,6 +4470,43 @@ export const TextInputButton: Story = {
         story: 'Een `button` element die eruit ziet als een Text Input.',
       },
     },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
     status: { type: [] },
   },
 };
@@ -4441,10 +4531,48 @@ export const TextInputButtonValue: Story = {
         story: 'Een `button` element die eruit ziet als een Text Input.',
       },
     },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
     status: { type: [] },
   },
 };
 
+// TODO: user-select: text toevoegen
 export const TextInputButtonValueLongContent: Story = {
   name: 'Text Input als button met lange value',
   render: () => (
@@ -4496,6 +4624,43 @@ export const TextInputSpan: Story = {
         story: 'Een `button` element die eruit ziet als een Text Input.',
       },
     },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
     status: { type: [] },
   },
 };
@@ -4523,6 +4688,43 @@ export const TextInputSpanValue: Story = {
       description: {
         story: 'Een `button` element die eruit ziet als een Text Input.',
       },
+    },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
     },
     status: { type: [] },
   },
@@ -4556,6 +4758,43 @@ export const TextInputSpanValueLongContent: Story = {
       description: {
         story: 'Een `button` element die eruit ziet als een Text Input.',
       },
+    },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
     },
     status: { type: [] },
   },
@@ -4617,6 +4856,43 @@ export const TextInputSpanPlaceholder: Story = {
         story: `Handmatig controleren: in forced-colors mode moet de Placeholder de systeemkleur hebben van \`GrayText\`.`,
       },
     },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
     status: { type: [] },
   },
 };
@@ -4629,12 +4905,7 @@ export const TextInputSpanDisabled: Story = {
         <label htmlFor="f5aff0af-fd9a-47ff-9c6c-d857ce2e04d0">Datum</label>
       </div>
       <div>
-        <span
-          className="nl-text-input nl-text-input--disabled"
-          id="f5aff0af-fd9a-47ff-9c6c-d857ce2e04d0"
-          role="button"
-          tabIndex={0}
-        >
+        <span className="nl-text-input nl-text-input--disabled" id="f5aff0af-fd9a-47ff-9c6c-d857ce2e04d0" role="button">
           <span className="nl-text-input__value">1 januari 2000</span>
         </span>
       </div>
@@ -4648,6 +4919,43 @@ export const TextInputSpanDisabled: Story = {
       description: {
         story: `Handmatig controleren: in forced-colors mode moet de border en de tekst van de Text Input de systeemkleur hebben van \`GrayText\`.`,
       },
+    },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
     },
     status: { type: [] },
   },
@@ -4675,6 +4983,43 @@ Handmatig testen:
 - Het moet mogelijk zijn om te scrollen om de volledige tekst te zien.`,
       },
     },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
     status: { type: [] },
   },
 };
@@ -4700,6 +5045,43 @@ export const TextInputTextareaValue: Story = {
       description: {
         story: 'Een `button` element die eruit ziet als een Text Input.',
       },
+    },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
     },
     status: { type: [] },
   },
@@ -4733,6 +5115,43 @@ Handmatig testen:
 
 - Het moet mogelijk zijn om te scrollen om de volledige tekst te zien.`,
       },
+    },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
     },
     status: { type: [] },
   },
@@ -4817,6 +5236,43 @@ Handmatig testen: bekijk dit voorbeeld in browsers die verschillende \`text-rend
 Lees meer over [text-rendering bij MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-rendering).`,
       },
     },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
     status: { type: [] },
   },
 };
@@ -4846,6 +5302,43 @@ export const TextInputInline: Story = {
       description: {
         story: `De Text Input kan op dezelfde regel staan als andere tekst. Net als een \`input\` HTML-element is de Text Input standaard \`display: inline-block\`.`,
       },
+    },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
     },
     status: { type: [] },
   },
@@ -4885,6 +5378,43 @@ De Text Input heeft standaard 44px lege ruimte gereserveerd voor een Autocomplet
 In dit voorbeeld is ook \`autocomplete="off"\` gebruikt, om te garanderen dat er geen Autocomplete Button over de tekst heen staat, waardoor de informatie ontoegankelijk zou worden.`,
       },
     },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
+    },
     status: { type: [] },
   },
 };
@@ -4913,6 +5443,43 @@ export const TextInputInverse: Story = {
 Handmatige test: bekijk dit voorbeeld in forced-colors mode. De Text Input moet nog duidelijk te herkennen zijn door een border.
         `,
       },
+    },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
     },
     status: { type: [] },
   },
@@ -4947,6 +5514,43 @@ export const TextInputBoxShadow: Story = {
 
 Handmatig controleren: bij hover moet de border dikker worden.`,
       },
+    },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
     },
     status: { type: [] },
   },
@@ -6505,6 +7109,43 @@ Niet-essentiële animaties kunnen het best alleen gebruikt worden in de volgende
 
 Wanneer er in dit voorbeeld geen animatie zichtbaar is bij hover en focus, controleer dan of je besturinggsysteem is ingesteld op "Reduce motion".`,
       },
+    },
+    testResult: {
+      date: '2026-12-18',
+      pass: [
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
+        WCAG22_132_MEANINGFUL_SEQUENCE,
+        WCAG22_134_ORIENTATION,
+        WCAG22_135_IDENTIFY_INPUT_PURPOSE,
+        WCAG22_141_USE_OF_COLOR,
+        WCAG22_142_AUDIO_CONTROL,
+        WCAG22_143_CONTRAST_MINIMUM,
+        WCAG22_144_RESIZE_TEXT,
+        WCAG22_1410_REFLOW,
+        WCAG22_1411_NON_TEXT_CONTRAST,
+        WCAG22_1412_TEXT_SPACING,
+        WCAG22_211_KEYBOARD,
+        WCAG22_212_NO_KEYBOARD_TRAP,
+        WCAG22_222_PAUSE_STOP_HIDE,
+        WCAG22_231_THREE_FLASHES_OR_BELOW_THRESHOLD,
+        WCAG22_243_FOCUS_ORDER,
+        WCAG22_246_HEADINGS_AND_LABELS,
+        WCAG22_247_FOCUS_VISIBLE,
+        WCAG22_253_LABEL_IN_NAME,
+        WCAG22_258_TARGET_SIZE_MINIMUM,
+        WCAG22_321_ON_FOCUS,
+        WCAG22_322_ON_INPUT,
+        WCAG22_332_LABELS_OR_INSTRUCTIONS,
+        WCAG22_412_NAME_ROLE_VALUE,
+      ],
+      notTested: [
+        WCAG22_2411_FOCUS_NOT_OBSCURED_MINIMUM,
+        WCAG22_312_LANGUAGE_OF_PARTS,
+        WCAG22_324_CONSISTENT_IDENTIFICATION,
+        WCAG22_331_ERROR_IDENTIFICATION,
+        WCAG22_333_ERROR_SUGGESTION,
+        WCAG22_337_REDUNDANT_ENTRY,
+      ],
     },
     status: { type: [] },
   },
