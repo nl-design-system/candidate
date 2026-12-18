@@ -529,6 +529,7 @@ export const NoteForcedColorsMode: Story = {
     headingLevel: 2,
     icon: errorIcon,
     purpose: 'error',
+    className: 'nl-note--test-forced-colors',
   },
   parameters: {
     docs: {
