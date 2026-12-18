@@ -30,8 +30,10 @@
     "provenance": true
   },
   "devDependencies": {
+    "@nl-design-system-candidate/icon-react": "workspace:*",
     "@nl-design-system-candidate/note-react": "workspace:*",
     "@storybook/react-vite": "10.6.7",
+    "@tabler/icons-react": "3.35.0",
     "@types/react": "19.2.7",
     "react": "19.2.3"
   }

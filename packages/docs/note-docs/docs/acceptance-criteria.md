@@ -15,7 +15,7 @@
 
 Enum
 
-- Default (default)
+- Info (default)
 - Error
 - Success
 - Warning
@@ -52,21 +52,6 @@ Heading (default)
 Slot
 
 Paragraph (default)
-
-#### Show Footer
-
-Boolean. Alleen nodig wanneer het niet mogelijk is automatisch te herkennen dat de Footer slot leeg is.
-
-- True
-- False (default)
-
-#### Footer
-
-Slot
-
-- Action Group
-- Button
-- Link
 
 #### Element - enum
 

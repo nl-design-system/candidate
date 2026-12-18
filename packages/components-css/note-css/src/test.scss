@@ -1,5 +1,20 @@
 @use "./mixin";
 
-/*
- * Used for stories in Storybook
- */
+.nl-note--test-forced-colors {
+  @include mixin.nl-note--forced-colors;
+
+  --nl-note-background-color: transparent;
+  --nl-note-content-background-color: transparent;
+  --nl-note-warning-background-color: transparent;
+  --nl-note-error-background-color: transparent;
+  --nl-note-info-background-color: transparent;
+  --nl-note-success-background-color: transparent;
+  --nl-note-color: CanvasText;
+  --nl-note-warning-icon-color: currentColor;
+  --nl-note-error-icon-color: currentColor;
+  --nl-note-info-icon-color: currentColor;
+  --nl-note-success-icon-color: currentColor;
+  --nl-note-accent-1-icon-color: currentColor;
+  --nl-note-accent-2-icon-color: currentColor;
+  --nl-note-accent-3-icon-color: currentColor;
+}

@@ -1,3 +1,160 @@
 @mixin nl-note {
-  /* TODO: Add styling */
+  border-radius: var(--nl-note-border-radius);
+  border-style: solid;
+  border-width: var(--nl-note-border-width);
+
+  /* Must come after `border-width`, otherwise the shorthand overrides it */
+  /* stylelint-disable-next-line order/properties-alphabetical-order */
+  border-inline-start-width: var(--nl-note-border-inline-start-width);
+  box-sizing: border-box;
+  column-gap: var(--nl-note-column-gap);
+  display: flex;
+  margin-block-end: var(--nl-note-margin-block-end);
+  margin-block-start: var(--nl-note-margin-block-start);
+  padding-block-end: var(--nl-note-padding-block-end);
+  padding-block-start: var(--nl-note-padding-block-start);
+  padding-inline-end: var(--nl-note-padding-inline-end);
+  padding-inline-start: var(--nl-note-padding-inline-start);
+}
+
+@mixin nl-note--forced-colors {
+  border-color: CanvasText;
+
+  /* Without background colors, the border is the only visible boundary of the Note */
+  border-width: max(var(--nl-note-border-width), 1px);
+
+  /* Must come after `border-width`, otherwise the shorthand overrides it */
+  /* stylelint-disable-next-line order/properties-alphabetical-order */
+  border-inline-start-width: max(var(--nl-note-border-inline-start-width), 1px);
+}
+
+@mixin nl-note__icon {
+  --nl-icon-block-size: var(--nl-note-icon-size);
+  --nl-icon-color: var(--_nl-note-icon-color);
+  --nl-icon-inline-size: var(--nl-note-icon-size);
+
+  /* Background color per purpose, for a design where the icon has its own colored column */
+  background-color: var(--_nl-note-icon-background-color);
+
+  /* Follow the rounded corners of the note, so the icon background does not stick out */
+  border-end-start-radius: max(0px, calc(var(--nl-note-border-radius) - var(--nl-note-border-width)));
+  border-start-start-radius: max(0px, calc(var(--nl-note-border-radius) - var(--nl-note-border-width)));
+  color: var(--_nl-note-icon-color);
+  flex-shrink: 0;
+  margin-block: 0;
+  padding-block-end: var(--nl-note-icon-padding-block-end);
+  padding-block-start: var(--nl-note-icon-padding-block-start);
+  padding-inline-end: var(--nl-note-icon-padding-inline-end);
+  padding-inline-start: var(--nl-note-icon-padding-inline-start);
+}
+
+@mixin nl-note__icon--forced-colors {
+  --nl-icon-color: currentColor;
+
+  color: currentColor;
+}
+
+@mixin nl-note__content {
+  background-color: var(--nl-note-content-background-color);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  margin-block: 0;
+  min-inline-size: 0;
+  padding-block-end: var(--nl-note-content-padding-block-end);
+  padding-block-start: var(--nl-note-content-padding-block-start);
+  padding-inline-end: var(--nl-note-content-padding-inline-end);
+  padding-inline-start: var(--nl-note-content-padding-inline-start);
+  row-gap: var(--nl-note-content-row-gap);
+}
+
+@mixin nl-note__message {
+  display: flex;
+  flex-direction: column;
+  margin-block: 0;
+  row-gap: var(--nl-note-message-row-gap);
+}
+
+@mixin nl-note__header {
+  margin-block: 0;
+  padding-block-end: var(--nl-note-header-padding-block-end);
+  padding-block-start: var(--nl-note-header-padding-block-start);
+}
+
+@mixin nl-note__heading {
+  /* Spacing comes from the header tokens, color from the purpose */
+  color: inherit;
+  font-size: var(--nl-note-heading-font-size);
+  font-weight: var(--nl-note-heading-font-weight);
+  line-height: var(--nl-note-heading-line-height);
+  margin-block: 0;
+}
+
+@mixin nl-note__body {
+  margin-block: 0;
+  padding-block-end: var(--nl-note-body-padding-block-end);
+  padding-block-start: var(--nl-note-body-padding-block-start);
+}
+
+@mixin nl-note--info {
+  --_nl-note-icon-background-color: var(--nl-note-info-icon-background-color);
+  --_nl-note-icon-color: var(--nl-note-info-icon-color);
+
+  background-color: var(--nl-note-info-background-color);
+  border-color: var(--nl-note-info-border-color);
+  color: var(--nl-note-info-color);
+}
+
+@mixin nl-note--error {
+  --_nl-note-icon-background-color: var(--nl-note-error-icon-background-color);
+  --_nl-note-icon-color: var(--nl-note-error-icon-color);
+
+  background-color: var(--nl-note-error-background-color);
+  border-color: var(--nl-note-error-border-color);
+  color: var(--nl-note-error-color);
+}
+
+@mixin nl-note--success {
+  --_nl-note-icon-background-color: var(--nl-note-success-icon-background-color);
+  --_nl-note-icon-color: var(--nl-note-success-icon-color);
+
+  background-color: var(--nl-note-success-background-color);
+  border-color: var(--nl-note-success-border-color);
+  color: var(--nl-note-success-color);
+}
+
+@mixin nl-note--warning {
+  --_nl-note-icon-background-color: var(--nl-note-warning-icon-background-color);
+  --_nl-note-icon-color: var(--nl-note-warning-icon-color);
+
+  background-color: var(--nl-note-warning-background-color);
+  border-color: var(--nl-note-warning-border-color);
+  color: var(--nl-note-warning-color);
+}
+
+@mixin nl-note--accent-1 {
+  --_nl-note-icon-background-color: var(--nl-note-accent-1-icon-background-color);
+  --_nl-note-icon-color: var(--nl-note-accent-1-icon-color);
+
+  background-color: var(--nl-note-accent-1-background-color);
+  border-color: var(--nl-note-accent-1-border-color);
+  color: var(--nl-note-accent-1-color);
+}
+
+@mixin nl-note--accent-2 {
+  --_nl-note-icon-background-color: var(--nl-note-accent-2-icon-background-color);
+  --_nl-note-icon-color: var(--nl-note-accent-2-icon-color);
+
+  background-color: var(--nl-note-accent-2-background-color);
+  border-color: var(--nl-note-accent-2-border-color);
+  color: var(--nl-note-accent-2-color);
+}
+
+@mixin nl-note--accent-3 {
+  --_nl-note-icon-background-color: var(--nl-note-accent-3-icon-background-color);
+  --_nl-note-icon-color: var(--nl-note-accent-3-icon-color);
+
+  background-color: var(--nl-note-accent-3-background-color);
+  border-color: var(--nl-note-accent-3-border-color);
+  color: var(--nl-note-accent-3-color);
 }
