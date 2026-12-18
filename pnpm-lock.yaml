@@ -1920,8 +1920,8 @@ importers:
         specifier: workspace:*
         version: link:../components-react/unordered-list-react
       '@nl-design-system-unstable/voorbeeld-design-tokens':
-        specifier: 16.0.0
-        version: 16.0.0
+        specifier: 17.0.0
+        version: 17.0.0
       '@rijkshuisstijl-community/storybook-tooling':
         specifier: 1.1.1
         version: 1.1.1(supports-color@10.2.2)
@@ -1986,8 +1986,8 @@ importers:
         specifier: workspace:*
         version: link:../storybook-shared
       '@nl-design-system-unstable/voorbeeld-design-tokens':
-        specifier: 16.0.0
-        version: 16.0.0
+        specifier: 17.0.0
+        version: 17.0.0
       '@storybook/addon-a11y':
         specifier: 10.6.7
         version: 10.6.7(storybook@10.6.7(@types/react@19.2.7)(prettier@3.6.2)(react@19.2.3))
@@ -2112,8 +2112,8 @@ importers:
         specifier: workspace:*
         version: link:../storybook-shared
       '@nl-design-system-unstable/voorbeeld-design-tokens':
-        specifier: 16.0.0
-        version: 16.0.0
+        specifier: 17.0.0
+        version: 17.0.0
       '@storybook/addon-docs':
         specifier: 10.6.7
         version: 10.6.7(@types/react-dom@18.3.7(@types/react@19.2.7))(@types/react@19.2.7)(storybook@10.6.7(@types/react@19.2.7)(prettier@3.6.2)(react@19.2.3))
@@ -3393,8 +3393,8 @@ packages:
   '@nl-design-system-unstable/tokens-lib@0.3.0':
     resolution: {integrity: sha512-eZ4lSNXsKja6szIX3LxD+xB8OmPiQudqDeQ06aUgcR10cGJjXbQS0XRkEr8K1MR39y+8I65kS+49s3Q+VCA8DA==}
 
-  '@nl-design-system-unstable/voorbeeld-design-tokens@16.0.0':
-    resolution: {integrity: sha512-FfU9SXab5hf42KZrvwbAIU6kg2Nd9H2ieu+FMWv65J3v9OvAgVx5g4Pv/tGCsyKJ/+ORbwCNHiYzKo4tZcc/XQ==}
+  '@nl-design-system-unstable/voorbeeld-design-tokens@17.0.0':
+    resolution: {integrity: sha512-VFHnPZaFQCr5AvabF96DI+Gz3XXWA5wOYI7I1HCCIXt/qek6eFj7v82GpsIzgt4ErWdbrkyXBUGQDjg//F4eJQ==}
 
   '@nl-design-system/eslint-config@2.4.0':
     resolution: {integrity: sha512-IkPKcKDrHfRSXXIkKSZPW3/oldyTgGIU+icLKmIVM/1eGa8zE3cx4Lrb8N8bGCFDcnIN11PpiXGC3uqagByF4A==}
@@ -9135,7 +9135,7 @@ snapshots:
       - react-dom
       - storybook
 
-  '@nl-design-system-unstable/voorbeeld-design-tokens@16.0.0': {}
+  '@nl-design-system-unstable/voorbeeld-design-tokens@17.0.0': {}
 
   '@nl-design-system/eslint-config@2.4.0(eslint@9.39.1(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)':
     dependencies:
