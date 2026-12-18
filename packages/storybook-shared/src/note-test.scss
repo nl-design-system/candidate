@@ -1,0 +1,71 @@
+/*
+ * Used for stories in Storybook
+ */
+
+/*
+ * Style variation: the Icon has its own column, next to content on the document background.
+ * Same CSS as the default Note, only other design tokens.
+ * Combine with a `nl-note--test-icon-column-<purpose>` class for the colors of the column.
+ */
+.nl-note--test-icon-column {
+  --nl-note-border-radius: 0;
+  --nl-note-border-inline-start-width: var(--basis-border-width-md);
+  --nl-note-border-width: var(--basis-border-width-md);
+  --nl-note-column-gap: 0;
+  --nl-note-content-background-color: var(--basis-color-default-bg-document);
+  --nl-note-content-padding-block-end: var(--basis-space-block-md);
+  --nl-note-content-padding-block-start: var(--basis-space-block-md);
+  --nl-note-content-padding-inline-end: var(--basis-space-inline-md);
+  --nl-note-content-padding-inline-start: var(--basis-space-inline-md);
+  --nl-note-icon-padding-block-end: var(--basis-space-block-md);
+  --nl-note-icon-padding-block-start: var(--basis-space-block-md);
+  --nl-note-icon-padding-inline-end: var(--basis-space-inline-md);
+  --nl-note-icon-padding-inline-start: var(--basis-space-inline-md);
+  --nl-note-padding-block-end: 0;
+  --nl-note-padding-block-start: 0;
+  --nl-note-padding-inline-end: 0;
+  --nl-note-padding-inline-start: 0;
+}
+
+/* The column takes the border color of the purpose, the icon the background color of the content */
+.nl-note--test-icon-column-info {
+  --nl-note-info-icon-background-color: var(--nl-note-info-border-color);
+  --nl-note-info-icon-color: var(--nl-note-content-background-color);
+}
+
+.nl-note--test-icon-column-error {
+  --nl-note-error-icon-background-color: var(--nl-note-error-border-color);
+  --nl-note-error-icon-color: var(--nl-note-content-background-color);
+}
+
+.nl-note--test-icon-column-success {
+  --nl-note-success-icon-background-color: var(--nl-note-success-border-color);
+  --nl-note-success-icon-color: var(--nl-note-content-background-color);
+}
+
+.nl-note--test-icon-column-warning {
+  --nl-note-warning-icon-background-color: var(--nl-note-warning-border-color);
+  --nl-note-warning-icon-color: var(--nl-note-content-background-color);
+}
+
+.nl-note--test-icon-column-accent-1 {
+  --nl-note-accent-1-icon-background-color: var(--nl-note-accent-1-border-color);
+  --nl-note-accent-1-icon-color: var(--nl-note-content-background-color);
+}
+
+.nl-note--test-icon-column-accent-2 {
+  --nl-note-accent-2-icon-background-color: var(--nl-note-accent-2-border-color);
+  --nl-note-accent-2-icon-color: var(--nl-note-content-background-color);
+}
+
+.nl-note--test-icon-column-accent-3 {
+  --nl-note-accent-3-icon-background-color: var(--nl-note-accent-3-border-color);
+  --nl-note-accent-3-icon-color: var(--nl-note-content-background-color);
+}
+
+/*
+ * Style variation: a thicker border at the start of the Note.
+ */
+.nl-note--test-border-inline-start {
+  --nl-note-border-inline-start-width: var(--basis-border-width-lg);
+}
