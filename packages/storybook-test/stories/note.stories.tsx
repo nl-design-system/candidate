@@ -1478,13 +1478,14 @@ export const NoteWithHeader: Story = {
   name: 'Note met header',
   args: {
     children: 'De aanvraagperiode voor deze subsidie is gesloten.',
-    header: <strong>Aanvragen is niet meer mogelijk</strong>,
+    header: 'Aanvragen is niet meer mogelijk',
+    headingLevel: 3,
     purpose: 'error',
   },
   parameters: {
     docs: {
       description: {
-        story: 'De header is optioneel. Deze Note heeft eigen inhoud in de header, zonder Heading component.',
+        story: 'De header is optioneel. Deze Note heeft eigen inhoud in de header, als Heading van niveau 3.',
       },
     },
     testResult: {
@@ -1505,6 +1506,7 @@ export const NoteWithHeader: Story = {
       ],
       pass: [
         WCAG22_111_NON_TEXT_CONTENT,
+        WCAG22_131_INFO_AND_RELATIONSHIPS,
         WCAG22_132_MEANINGFUL_SEQUENCE,
         WCAG22_133_SENSORY_CHARACTERISTICS,
         WCAG22_134_ORIENTATION,
@@ -1521,7 +1523,6 @@ export const NoteWithHeader: Story = {
         WCAG22_243_FOCUS_ORDER,
         WCAG22_246_HEADINGS_AND_LABELS,
       ],
-      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
     },
     status: { type: [] },
   },
