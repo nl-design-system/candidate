@@ -7,6 +7,7 @@ import {
 } from '@tabler/icons-react';
 import '../../components-css/icon-css/src/icon.scss';
 import '../../components-css/ordered-list-css/src/ordered-list.scss';
+import '../../components-css/paragraph-css/src/paragraph.scss';
 import '../../storybook-shared/src/ordered-list-test.css';
 import packageJSON from '../../components-react/ordered-list-react/package.json';
 import { NonConformingDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
@@ -21,6 +22,7 @@ import {
   type OrderedListProps,
 } from '../../components-react/ordered-list-react/src/ordered-list';
 import { Icon } from '../../components-react/icon-react/src/icon';
+import { Paragraph } from '../../components-react/paragraph-react/src/paragraph';
 import acceptanceCriteria from '../../docs/button-docs/stories/acceptance-criteria';
 import commonAcceptanceCriteria from '@nl-design-system-candidate/storybook-shared/src/common-acceptance-criteria';
 
@@ -859,5 +861,52 @@ Context: wanneer je een Custom Marker hebt, dan kun je de standaard markers verb
         ],
       },
     ],
+  },
+};
+
+export const OrderedListParagraphNumbers: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
+  name: 'Fout: Paragraph met nummer in plaats van een Ordered List',
+  render: () => (
+    <>
+      <Paragraph>1. Verzamel documenten.</Paragraph>
+      <Paragraph>2. Maak een afspraak.</Paragraph>
+      <Paragraph>3. Neem je documenten mee naar de afspraak.</Paragraph>
+    </>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: `Alinea's die beginnen met een nummer.
+
+Stappen in een vaste volgorde moeten in een Ordered List gezet worden, niet in losse alinea's. Screenreadergebruikers horen dan niet dat het om een lijst gaat, en niet hoeveel stappen er zijn.`,
+      },
+    },
+  },
+};
+
+export const OrderedListMissingNumber: Story = {
+  globals: { lang: 'nl', dir: 'ltr' },
+  name: 'Fout: Paragraph met regeleinden in plaats van een Ordered List',
+  render: () => (
+    <Paragraph>
+      1. Verzamel documenten.
+      <br />
+      2. Maak een afspraak.
+      <br />
+      3. Neem je documenten mee naar de afspraak.
+    </Paragraph>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: `De stappen staan als genummerde regels in één alinea, gescheiden door het HTML-element \`br\`.
+
+Visueel lijkt het een lijst, maar screenreadergebruikers horen niet dat het een lijst is, en niet hoeveel stappen er zijn. Gebruik een Ordered List.`,
+      },
+    },
+    acceptanceCriteriaResult: {
+      fail: [WCAG22_131_INFO_AND_RELATIONSHIPS],
+    },
   },
 };
