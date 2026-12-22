@@ -5,6 +5,7 @@ title: '{component-name} - 📝 HTML bepaald'
 labels:
   - 📝 Candidate Voorbereidingsfase
   - developer relations
+type: Task
 ---
 
 ## 📝 HTML bepaald
