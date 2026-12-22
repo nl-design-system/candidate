@@ -1,6 +1,7 @@
 import { CandidateDisableCssDecorator } from '@nl-design-system-candidate/storybook-shared/src/CandidateDisableCssDecorator';
 import { ExampleBodyTextDecorator } from '@nl-design-system-candidate/storybook-shared/src/ExampleBodyTextDecorator';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { type CSSProperties, Fragment, isValidElement, type ReactNode } from 'react';
 import {
   IconNumber1 as ExampleIconStep1,
   IconNumber2 as ExampleIconStep2,
@@ -19,7 +20,11 @@ import '../../storybook-shared/src/ordered-list-test.css';
 import { Icon } from '../../components-react/icon-react/src/icon';
 import { Link } from '../../components-react/link-react/src/link';
 import packageJSON from '../../components-react/ordered-list-react/package.json';
-import { OrderedList, OrderedListItem } from '../../components-react/ordered-list-react/src/ordered-list';
+import {
+  OrderedList,
+  OrderedListItem,
+  type OrderedListProps,
+} from '../../components-react/ordered-list-react/src/ordered-list';
 import listAcceptanceCriteria from '../../docs/ordered-list-docs/docs/acceptance-criteria';
 import componentMarkdown from '../../docs/ordered-list-docs/docs/component.md?raw';
 import { CustomDocsStory } from '@nl-design-system-candidate/storybook-shared/src/custom-docs';
@@ -91,9 +96,15 @@ import acceptanceCriteria from '../../docs/button-docs/stories/acceptance-criter
 import commonAcceptanceCriteria from '@nl-design-system-candidate/storybook-shared/src/common-acceptance-criteria';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 
+// Stories pass their items as a fragment in `args.children`. Unwrap it, so "Show code" shows the items
+// directly inside `<OrderedList>` instead of inside `<React.Fragment key=".0">`.
+const unwrapFragment = (children: ReactNode) =>
+  isValidElement<{ children?: ReactNode }>(children) && children.type === Fragment ? children.props.children : children;
+
 const meta = {
   component: OrderedList,
   subcomponents: { OrderedListItem },
+  render: ({ children, ...args }: OrderedListProps) => <OrderedList {...args}>{unwrapFragment(children)}</OrderedList>,
   decorators: ExampleBodyTextDecorator,
   parameters: {
     acceptanceCriteria,
@@ -191,13 +202,15 @@ type Story = StoryObj<typeof meta>;
 export const OrderedListDefault: Story = {
   name: 'Ordered List',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
-      <OrderedListItem>Je oude paspoort</OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
+        <OrderedListItem>Je oude paspoort</OrderedListItem>
+        <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     docs: {
       description: {
@@ -299,19 +312,20 @@ export const OrderedListDefault: Story = {
 export const OrderedListNestedOrderedList: Story = {
   name: 'Ordered List met geneste Ordered List',
   globals: { lang: 'nl', dir: 'ltr' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>
-        Verzamel de benodigde documenten
-        <OrderedList>
-          <OrderedListItem>Geldig identiteitsbewijs</OrderedListItem>
-          <OrderedListItem>Bewijs van inschrijving</OrderedListItem>
-        </OrderedList>
-      </OrderedListItem>
-      <OrderedListItem>Dien de aanvraag in</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <OrderedListItem>
+          Verzamel de benodigde documenten
+          <OrderedList>
+            <OrderedListItem>Geldig identiteitsbewijs</OrderedListItem>
+            <OrderedListItem>Bewijs van inschrijving</OrderedListItem>
+          </OrderedList>
+        </OrderedListItem>
+        <OrderedListItem>Dien de aanvraag in</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     docs: {
       description: {
@@ -415,19 +429,20 @@ De twee lijsten zijn ook voor hulpsoftware te onderscheiden: eerst is er een lij
 export const OrderedListNestedUnorderedList: Story = {
   name: 'Ordered List met geneste Unordered List',
   globals: { lang: 'nl', dir: 'ltr' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>
-        Geef je keuze aan voor de afspraak. Je kunt kiezen uit:
-        <ul role="list">
-          <li>Online</li>
-          <li>Bij de balie</li>
-        </ul>
-      </OrderedListItem>
-      <OrderedListItem>Kies een datum en tijd</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <OrderedListItem>
+          Geef je keuze aan voor de afspraak. Je kunt kiezen uit:
+          <ul role="list">
+            <li>Online</li>
+            <li>Bij de balie</li>
+          </ul>
+        </OrderedListItem>
+        <OrderedListItem>Kies een datum en tijd</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['b306c549-a18d-4ab6-85a2-c4bbebbb9fab'],
@@ -474,25 +489,26 @@ export const OrderedListNestedUnorderedList: Story = {
 export const OrderedListThreeLevelsNesting: Story = {
   name: 'Ordered List van drie niveaus',
   globals: { lang: 'nl', dir: 'ltr' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>
-        Fase 1: Voorbereiding
-        <OrderedList>
-          <OrderedListItem>
-            Verzamel documenten
-            <OrderedList>
-              <OrderedListItem>Identiteitsbewijs</OrderedListItem>
-              <OrderedListItem>Bewijs van inschrijving</OrderedListItem>
-            </OrderedList>
-          </OrderedListItem>
-          <OrderedListItem>Plan een afspraak</OrderedListItem>
-        </OrderedList>
-      </OrderedListItem>
-      <OrderedListItem>Fase 2: Uitvoering</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <OrderedListItem>
+          Fase 1: Voorbereiding
+          <OrderedList>
+            <OrderedListItem>
+              Verzamel documenten
+              <OrderedList>
+                <OrderedListItem>Identiteitsbewijs</OrderedListItem>
+                <OrderedListItem>Bewijs van inschrijving</OrderedListItem>
+              </OrderedList>
+            </OrderedListItem>
+            <OrderedListItem>Plan een afspraak</OrderedListItem>
+          </OrderedList>
+        </OrderedListItem>
+        <OrderedListItem>Fase 2: Uitvoering</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['b306c549-a18d-4ab6-85a2-c4bbebbb9fab'],
@@ -653,14 +669,16 @@ export const OrderedListReversed: Story = {
 export const OrderedListLowercaseLetters: Story = {
   name: 'Ordered List met kleine letters via HTML-attribuut type="a"',
   globals: { lang: 'nl', dir: 'ltr' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args} type="a">
-      <OrderedListItem>Amsterdam</OrderedListItem>
-      <OrderedListItem>Rotterdam</OrderedListItem>
-      <OrderedListItem>Den Haag</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    type: 'a',
+    children: (
+      <>
+        <OrderedListItem>Amsterdam</OrderedListItem>
+        <OrderedListItem>Rotterdam</OrderedListItem>
+        <OrderedListItem>Den Haag</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
@@ -707,14 +725,16 @@ export const OrderedListLowercaseLetters: Story = {
 export const OrderedListUppercaseLetters: Story = {
   name: 'Ordered List met hoofdletters via HTML-attribuut type="A"',
   globals: { lang: 'nl', dir: 'ltr' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args} type="A">
-      <OrderedListItem>Aanvraag indienen</OrderedListItem>
-      <OrderedListItem>Documenten uploaden</OrderedListItem>
-      <OrderedListItem>Bevestiging afwachten</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    type: 'A',
+    children: (
+      <>
+        <OrderedListItem>Aanvraag indienen</OrderedListItem>
+        <OrderedListItem>Documenten uploaden</OrderedListItem>
+        <OrderedListItem>Bevestiging afwachten</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
@@ -761,14 +781,16 @@ export const OrderedListUppercaseLetters: Story = {
 export const OrderedListLowercaseRomanNum: Story = {
   name: 'Ordered List met kleine Romeinse cijfers via HTML-attribuut type="i"',
   globals: { lang: 'nl', dir: 'ltr' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args} type="i">
-      <OrderedListItem>Algemene bepalingen</OrderedListItem>
-      <OrderedListItem>Duur van de overeenkomst</OrderedListItem>
-      <OrderedListItem>Beëindiging</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    type: 'i',
+    children: (
+      <>
+        <OrderedListItem>Algemene bepalingen</OrderedListItem>
+        <OrderedListItem>Duur van de overeenkomst</OrderedListItem>
+        <OrderedListItem>Beëindiging</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
@@ -855,14 +877,16 @@ export const OrderedListLowercaseRomanNum: Story = {
 export const OrderedListUppercaseRomanNum: Story = {
   name: 'Ordered List met hoofdletters Romeinse cijfers via HTML-attribuut type="I"',
   globals: { lang: 'nl', dir: 'ltr' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args} type="I">
-      <OrderedListItem>Inleiding</OrderedListItem>
-      <OrderedListItem>Doelstellingen</OrderedListItem>
-      <OrderedListItem>Conclusie</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    type: 'I',
+    children: (
+      <>
+        <OrderedListItem>Inleiding</OrderedListItem>
+        <OrderedListItem>Doelstellingen</OrderedListItem>
+        <OrderedListItem>Conclusie</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
@@ -1060,13 +1084,17 @@ export const OrderedListEnglishItem: Story = {
 export const OrderedListArabicNumDirRTL: Story = {
   name: 'Ordered List met Arabische nummering via HTML-attribuut lang="ar" en schrijfrichting via HTML-attribuut dir="rtl"',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args} lang="ar" dir="rtl">
-      <OrderedListItem>تحميل المستندات</OrderedListItem>
-      <OrderedListItem>تقديم الطلب</OrderedListItem>
-      <OrderedListItem>انتظار التأكيد</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    lang: 'ar',
+    dir: 'rtl',
+    children: (
+      <>
+        <OrderedListItem>تحميل المستندات</OrderedListItem>
+        <OrderedListItem>تقديم الطلب</OrderedListItem>
+        <OrderedListItem>انتظار التأكيد</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['2a409ac6-531b-4d71-82cd-2b82a85b63b8'],
@@ -1120,14 +1148,15 @@ Deze functionaliteit kan gemakkelijk uitgebreid worden voor andere talen middels
 export const OrderedListLangDirOnHTML: Story = {
   name: 'Ordered List met Arabische tekst waarbij HTML-attributen lang en dir alleen op HTML-element html staat',
   globals: { lang: 'ar', dir: 'rtl' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>تحميل المستندات</OrderedListItem>
-      <OrderedListItem>تقديم الطلب</OrderedListItem>
-      <OrderedListItem>انتظار التأكيد</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <OrderedListItem>تحميل المستندات</OrderedListItem>
+        <OrderedListItem>تقديم الطلب</OrderedListItem>
+        <OrderedListItem>انتظار التأكيد</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
@@ -1178,14 +1207,17 @@ Deze functionaliteit kan gemakkelijk uitgebreid worden voor andere talen middels
 export const OrderedListTypeOverridesLanguage: Story = {
   name: 'Ordered List waarbij HTML-attribuut type de nummering bepaalt ondanks HTML-attribuut lang',
   globals: { lang: 'ar', dir: 'rtl' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args} lang="ar" type="i">
-      <OrderedListItem>تحميل المستندات</OrderedListItem>
-      <OrderedListItem>تقديم الطلب</OrderedListItem>
-      <OrderedListItem>انتظار التأكيد</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    lang: 'ar',
+    type: 'i',
+    children: (
+      <>
+        <OrderedListItem>تحميل المستندات</OrderedListItem>
+        <OrderedListItem>تقديم الطلب</OrderedListItem>
+        <OrderedListItem>انتظار التأكيد</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
@@ -1234,31 +1266,32 @@ Echter de HTML-attribuut \`type="i"\` heeft voorrang op de nummering, waardoor d
 export const OrderedListCustomMarkerLabel: Story = {
   name: 'Ordered List met Custom Marker en toegankelijke tekst die visueel verborgen is',
   globals: { lang: 'nl', dir: 'ltr' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem
-        marker={
-          <Icon>
-            <ExampleIconStep1 />
-          </Icon>
-        }
-        markerLabel="Stap 1."
-      >
-        Verzamel documenten
-      </OrderedListItem>
-      <OrderedListItem
-        marker={
-          <Icon>
-            <ExampleIconStep2 />
-          </Icon>
-        }
-        markerLabel="Stap 2."
-      >
-        Maak een afspraak
-      </OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <OrderedListItem
+          marker={
+            <Icon>
+              <ExampleIconStep1 />
+            </Icon>
+          }
+          markerLabel="Stap 1."
+        >
+          Verzamel documenten
+        </OrderedListItem>
+        <OrderedListItem
+          marker={
+            <Icon>
+              <ExampleIconStep2 />
+            </Icon>
+          }
+          markerLabel="Stap 2."
+        >
+          Maak een afspraak
+        </OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
@@ -1332,31 +1365,32 @@ export const OrderedListCustomMarkerLabel: Story = {
 export const OrderedListCustomMarkerInformativeIconAccessible: Story = {
   name: 'Ordered List met Custom Marker met informatief icoon met alternatieve tekst',
   globals: { lang: 'nl', dir: 'ltr' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args}>
-      {/* @ts-expect-error markerLabel ontbreekt bewust: de alternatieve tekst staat als aria-label op de Icon */}
-      <OrderedListItem
-        marker={
-          <Icon role="img" aria-label="Stap 1.">
-            <ExampleIconStep1 />
-          </Icon>
-        }
-      >
-        Verzamel documenten
-      </OrderedListItem>
-      {/* @ts-expect-error markerLabel ontbreekt bewust: de alternatieve tekst staat als aria-label op de Icon */}
-      <OrderedListItem
-        marker={
-          <Icon role="img" aria-label="Stap 2.">
-            <ExampleIconStep2 />
-          </Icon>
-        }
-      >
-        Maak een afspraak
-      </OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        {/* @ts-expect-error markerLabel ontbreekt bewust: de alternatieve tekst staat als aria-label op de Icon */}
+        <OrderedListItem
+          marker={
+            <Icon role="img" aria-label="Stap 1.">
+              <ExampleIconStep1 />
+            </Icon>
+          }
+        >
+          Verzamel documenten
+        </OrderedListItem>
+        {/* @ts-expect-error markerLabel ontbreekt bewust: de alternatieve tekst staat als aria-label op de Icon */}
+        <OrderedListItem
+          marker={
+            <Icon role="img" aria-label="Stap 2.">
+              <ExampleIconStep2 />
+            </Icon>
+          }
+        >
+          Maak een afspraak
+        </OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
@@ -1434,31 +1468,32 @@ export const OrderedListCustomMarkerInformativeIconAccessible: Story = {
 export const OrderedListCustomMarkerLabelRTL: Story = {
   name: 'Ordered List met Custom Marker en toegankelijke tekst die visueel verborgen is',
   globals: { lang: 'ar', dir: 'rtl' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem
-        marker={
-          <Icon>
-            <ExampleIconStep1 />
-          </Icon>
-        }
-        markerLabel="الخطوة 1"
-      >
-        جَمْع المستندات
-      </OrderedListItem>
-      <OrderedListItem
-        marker={
-          <Icon>
-            <ExampleIconStep2 />
-          </Icon>
-        }
-        markerLabel="الخطوة 2"
-      >
-        حجز موعد
-      </OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <OrderedListItem
+          marker={
+            <Icon>
+              <ExampleIconStep1 />
+            </Icon>
+          }
+          markerLabel="الخطوة 1"
+        >
+          جَمْع المستندات
+        </OrderedListItem>
+        <OrderedListItem
+          marker={
+            <Icon>
+              <ExampleIconStep2 />
+            </Icon>
+          }
+          markerLabel="الخطوة 2"
+        >
+          حجز موعد
+        </OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['db46b84e-c927-4fe4-9129-6581d369aceb'],
@@ -1505,14 +1540,15 @@ export const OrderedListCustomMarkerLabelVerticalWritingModeIcon: Story = {
   name: 'Ordered List met Custom Marker en toegankelijke tekst die visueel verborgen is, in vertical writing mode',
   globals: { dir: 'ltr', lang: 'ja', writingMode: 'vertical-rl' },
   decorators: [VerticalWritingModeDecorator],
-  args: {},
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem marker="(1)">仕込む前に生芋を１／４ぐらいの大きさにカット。</OrderedListItem>
-      <OrderedListItem marker="(2)">すり潰した生芋</OrderedListItem>
-      <OrderedListItem marker="(3)">ながらのパケット式の定量練り、通称バタ練り機</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <OrderedListItem marker="(1)">仕込む前に生芋を１／４ぐらいの大きさにカット。</OrderedListItem>
+        <OrderedListItem marker="(2)">すり潰した生芋</OrderedListItem>
+        <OrderedListItem marker="(3)">ながらのパケット式の定量練り、通称バタ練り機</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['ef625a00-8dd7-402d-bedd-acfad6311a8e'],
@@ -1601,38 +1637,39 @@ export const OrderedListCustomMarkerLabelVerticalWritingMode: Story = {
   name: 'Ordered List met Custom Marker en toegankelijke tekst die visueel verborgen is, in vertical writing mode',
   globals: { dir: 'ltr', lang: 'ja', writingMode: 'vertical-rl' },
   decorators: [VerticalWritingModeDecorator],
-  args: {},
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem
-        marker={
-          <Icon>
-            <ExampleIconCircleNumber1 />
-          </Icon>
-        }
-      >
-        仕込む前に生芋を１／４ぐらいの大きさにカット。
-      </OrderedListItem>
-      <OrderedListItem
-        marker={
-          <Icon>
-            <ExampleIconCircleNumber2 />
-          </Icon>
-        }
-      >
-        すり潰した生芋
-      </OrderedListItem>
-      <OrderedListItem
-        marker={
-          <Icon>
-            <ExampleIconCircleNumber3 />
-          </Icon>
-        }
-      >
-        ながらのパケット式の定量練り、通称バタ練り機
-      </OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <OrderedListItem
+          marker={
+            <Icon>
+              <ExampleIconCircleNumber1 />
+            </Icon>
+          }
+        >
+          仕込む前に生芋を１／４ぐらいの大きさにカット。
+        </OrderedListItem>
+        <OrderedListItem
+          marker={
+            <Icon>
+              <ExampleIconCircleNumber2 />
+            </Icon>
+          }
+        >
+          すり潰した生芋
+        </OrderedListItem>
+        <OrderedListItem
+          marker={
+            <Icon>
+              <ExampleIconCircleNumber3 />
+            </Icon>
+          }
+        >
+          ながらのパケット式の定量練り、通称バタ練り機
+        </OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['ef625a00-8dd7-402d-bedd-acfad6311a8e'],
@@ -1718,14 +1755,16 @@ export const OrderedListCustomMarkerLabelVerticalWritingMode: Story = {
 export const OrderedListHidden: Story = {
   name: 'Ordered List verstopt via HTML-attribuut hidden',
   globals: { lang: 'nl', dir: 'ltr' },
-  args: {},
-  render: (args) => (
-    <OrderedList {...args} hidden>
-      <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
-      <OrderedListItem>Je oude paspoort</OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    hidden: true,
+    children: (
+      <>
+        <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
+        <OrderedListItem>Je oude paspoort</OrderedListItem>
+        <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['c94c4733-5390-4412-8e68-64d4500f0a07'],
@@ -1772,14 +1811,17 @@ export const OrderedListHidden: Story = {
 export const OrderedListDirParentOnly: Story = {
   name: 'Ordered List met Arabische tekst waarbij HTML-attribuut dir alleen op HTML-element ol staat',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args} lang="ar" dir="rtl">
-      <OrderedListItem>تحميل المستندات</OrderedListItem>
-      <OrderedListItem>تقديم الطلب</OrderedListItem>
-      <OrderedListItem>انتظار التأكيد</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    lang: 'ar',
+    dir: 'rtl',
+    children: (
+      <>
+        <OrderedListItem>تحميل المستندات</OrderedListItem>
+        <OrderedListItem>تقديم الطلب</OrderedListItem>
+        <OrderedListItem>انتظار التأكيد</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['db46b84e-c927-4fe4-9129-6581d369aceb'],
@@ -2018,20 +2060,21 @@ export const OrderedListAlternativeHTMLSpans: Story = {
 export const OrderedListHTMLParagraphsInListItem: Story = {
   name: 'Ordered List met HTML-elementen p',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>
-        Paspoortfoto, niet ouder dan 6 maanden
-        <p>Je oude paspoort</p>
-        <p>Je afspraakbevestiging</p>
-      </OrderedListItem>
-      <OrderedListItem>
-        Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een paspoort
-      </OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    children: (
+      <>
+        <OrderedListItem>
+          Paspoortfoto, niet ouder dan 6 maanden
+          <p>Je oude paspoort</p>
+          <p>Je afspraakbevestiging</p>
+        </OrderedListItem>
+        <OrderedListItem>
+          Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een paspoort
+        </OrderedListItem>
+        <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
@@ -2074,20 +2117,21 @@ export const OrderedListHTMLParagraphsInListItem: Story = {
 export const OrderedListNLParagraphsInListItem: Story = {
   name: 'Ordered List met NL Paragraph-componenten',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>
-        Paspoortfoto, niet ouder dan 6 maanden
-        <Paragraph>Je oude paspoort</Paragraph>
-        <Paragraph>Je afspraakbevestiging</Paragraph>
-      </OrderedListItem>
-      <OrderedListItem>
-        Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een paspoort
-      </OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    children: (
+      <>
+        <OrderedListItem>
+          Paspoortfoto, niet ouder dan 6 maanden
+          <Paragraph>Je oude paspoort</Paragraph>
+          <Paragraph>Je afspraakbevestiging</Paragraph>
+        </OrderedListItem>
+        <OrderedListItem>
+          Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een paspoort
+        </OrderedListItem>
+        <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
@@ -2265,40 +2309,41 @@ export const OrderedListHorizontalScrollMobile: Story = {
       </div>
     ),
   ],
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>
-        Hoofdstuk Aanvraag van een reisdocument
-        <OrderedList>
-          <OrderedListItem>
-            Afdeling Benodigde documenten
-            <OrderedList>
-              <OrderedListItem>
-                Paragraaf Identiteit van de aanvrager
-                <OrderedList>
-                  <OrderedListItem>
-                    Artikel Geldig identiteitsbewijs
-                    <OrderedList>
-                      <OrderedListItem>
-                        Lid Het identiteitsbewijs is niet ouder dan 10 jaar
-                        <OrderedList>
-                          <OrderedListItem>Onderdeel Paspoort of identiteitskaart</OrderedListItem>
-                          <OrderedListItem>Onderdeel Rijbewijs</OrderedListItem>
-                        </OrderedList>
-                      </OrderedListItem>
-                      <OrderedListItem>Lid De pasfoto is niet ouder dan 6 maanden</OrderedListItem>
-                    </OrderedList>
-                  </OrderedListItem>
-                </OrderedList>
-              </OrderedListItem>
-            </OrderedList>
-          </OrderedListItem>
-        </OrderedList>
-      </OrderedListItem>
-      <OrderedListItem>Hoofdstuk Afhalen van een reisdocument</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    children: (
+      <>
+        <OrderedListItem>
+          Hoofdstuk Aanvraag van een reisdocument
+          <OrderedList>
+            <OrderedListItem>
+              Afdeling Benodigde documenten
+              <OrderedList>
+                <OrderedListItem>
+                  Paragraaf Identiteit van de aanvrager
+                  <OrderedList>
+                    <OrderedListItem>
+                      Artikel Geldig identiteitsbewijs
+                      <OrderedList>
+                        <OrderedListItem>
+                          Lid Het identiteitsbewijs is niet ouder dan 10 jaar
+                          <OrderedList>
+                            <OrderedListItem>Onderdeel Paspoort of identiteitskaart</OrderedListItem>
+                            <OrderedListItem>Onderdeel Rijbewijs</OrderedListItem>
+                          </OrderedList>
+                        </OrderedListItem>
+                        <OrderedListItem>Lid De pasfoto is niet ouder dan 6 maanden</OrderedListItem>
+                      </OrderedList>
+                    </OrderedListItem>
+                  </OrderedList>
+                </OrderedListItem>
+              </OrderedList>
+            </OrderedListItem>
+          </OrderedList>
+        </OrderedListItem>
+        <OrderedListItem>Hoofdstuk Afhalen van een reisdocument</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
@@ -2518,14 +2563,16 @@ export const OrderedListVanillaHtmlNested: Story = {
 export const OrderedListCentered: Story = {
   name: 'Ordered List gecentreerd',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args} className="nl-ordered-list--example-center">
-      <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
-      <OrderedListItem>Je oude paspoort</OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    className: 'nl-ordered-list--example-center',
+    children: (
+      <>
+        <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
+        <OrderedListItem>Je oude paspoort</OrderedListItem>
+        <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
@@ -2570,16 +2617,17 @@ export const OrderedListIncreasedTextSpacing: Story = {
   name: 'Ordered List met vergrote tekstafstand',
   globals: { lang: 'nl', dir: 'ltr' },
   decorators: [LargeLetterSpacingDecorator, LargeWordSpacingDecorator, LargeLineHeightDecorator],
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
-      <OrderedListItem>
-        Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een paspoort
-      </OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    children: (
+      <>
+        <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
+        <OrderedListItem>
+          Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een paspoort
+        </OrderedListItem>
+        <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: [
@@ -2638,16 +2686,17 @@ export const OrderedList200PercentZoom: Story = {
   name: 'Ordered List met tekst vergroot naar 200%',
   globals: { lang: 'nl', dir: 'ltr' },
   decorators: [UserPreference2rem],
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
-      <OrderedListItem>
-        Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een paspoort
-      </OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    children: (
+      <>
+        <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
+        <OrderedListItem>
+          Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een paspoort
+        </OrderedListItem>
+        <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['3352a56a-2b68-49d9-8638-b4cd5fc4eecc'],
@@ -2700,14 +2749,15 @@ export const OrderedListForcedColors: Story = {
     dir: 'ltr',
     forcedColors: 'active',
   },
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
-      <OrderedListItem>Je oude paspoort</OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    children: (
+      <>
+        <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
+        <OrderedListItem>Je oude paspoort</OrderedListItem>
+        <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['d0f97da6-9c70-45fb-b825-b71d651942da'],
@@ -2754,15 +2804,14 @@ export const OrderedListForcedColors: Story = {
 export const OrderedListOneItem: Story = {
   name: 'Ordered List met één item',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args}>
+  args: {
+    children: (
       <OrderedListItem>
         Doet u uw aanvraag op een werkdag voor 14.00 uur? U kunt uw paspoort of ID-kaart de werkdag na uw aanvraag
         ophalen vanaf 12.00 uur.
       </OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
@@ -2806,41 +2855,42 @@ export const OrderedListOneItem: Story = {
 export const OrderedListSoManyItems: Story = {
   name: 'Ordered List met zeer veel items',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>Amsterdam</OrderedListItem>
-      <OrderedListItem>Rotterdam</OrderedListItem>
-      <OrderedListItem>Den Haag</OrderedListItem>
-      <OrderedListItem>Utrecht</OrderedListItem>
-      <OrderedListItem>Eindhoven</OrderedListItem>
-      <OrderedListItem>Groningen</OrderedListItem>
-      <OrderedListItem>Tilburg</OrderedListItem>
-      <OrderedListItem>Almere</OrderedListItem>
-      <OrderedListItem>Breda</OrderedListItem>
-      <OrderedListItem>Nijmegen</OrderedListItem>
-      <OrderedListItem>Apeldoorn</OrderedListItem>
-      <OrderedListItem>Haarlem</OrderedListItem>
-      <OrderedListItem>Arnhem</OrderedListItem>
-      <OrderedListItem>Enschede</OrderedListItem>
-      <OrderedListItem>Haarlemmermeer</OrderedListItem>
-      <OrderedListItem>Amersfoort</OrderedListItem>
-      <OrderedListItem>Zaanstad</OrderedListItem>
-      <OrderedListItem>&apos;s-Hertogenbosch</OrderedListItem>
-      <OrderedListItem>Zwolle</OrderedListItem>
-      <OrderedListItem>Leiden</OrderedListItem>
-      <OrderedListItem>Zoetermeer</OrderedListItem>
-      <OrderedListItem>Leeuwarden</OrderedListItem>
-      <OrderedListItem>Ede</OrderedListItem>
-      <OrderedListItem>Maastricht</OrderedListItem>
-      <OrderedListItem>Dordrecht</OrderedListItem>
-      <OrderedListItem>Westland</OrderedListItem>
-      <OrderedListItem>Alphen aan den Rijn</OrderedListItem>
-      <OrderedListItem>Alkmaar</OrderedListItem>
-      <OrderedListItem>Emmen</OrderedListItem>
-      <OrderedListItem>Delft</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    children: (
+      <>
+        <OrderedListItem>Amsterdam</OrderedListItem>
+        <OrderedListItem>Rotterdam</OrderedListItem>
+        <OrderedListItem>Den Haag</OrderedListItem>
+        <OrderedListItem>Utrecht</OrderedListItem>
+        <OrderedListItem>Eindhoven</OrderedListItem>
+        <OrderedListItem>Groningen</OrderedListItem>
+        <OrderedListItem>Tilburg</OrderedListItem>
+        <OrderedListItem>Almere</OrderedListItem>
+        <OrderedListItem>Breda</OrderedListItem>
+        <OrderedListItem>Nijmegen</OrderedListItem>
+        <OrderedListItem>Apeldoorn</OrderedListItem>
+        <OrderedListItem>Haarlem</OrderedListItem>
+        <OrderedListItem>Arnhem</OrderedListItem>
+        <OrderedListItem>Enschede</OrderedListItem>
+        <OrderedListItem>Haarlemmermeer</OrderedListItem>
+        <OrderedListItem>Amersfoort</OrderedListItem>
+        <OrderedListItem>Zaanstad</OrderedListItem>
+        <OrderedListItem>&apos;s-Hertogenbosch</OrderedListItem>
+        <OrderedListItem>Zwolle</OrderedListItem>
+        <OrderedListItem>Leiden</OrderedListItem>
+        <OrderedListItem>Zoetermeer</OrderedListItem>
+        <OrderedListItem>Leeuwarden</OrderedListItem>
+        <OrderedListItem>Ede</OrderedListItem>
+        <OrderedListItem>Maastricht</OrderedListItem>
+        <OrderedListItem>Dordrecht</OrderedListItem>
+        <OrderedListItem>Westland</OrderedListItem>
+        <OrderedListItem>Alphen aan den Rijn</OrderedListItem>
+        <OrderedListItem>Alkmaar</OrderedListItem>
+        <OrderedListItem>Emmen</OrderedListItem>
+        <OrderedListItem>Delft</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResults: {
       pass: ['7d0711b9-e418-4580-bac0-38c672da6bc1'],
@@ -2891,16 +2941,17 @@ export const OrderedListVeryLargeScreen: Story = {
     dir: 'ltr',
     viewport: { value: 'desktop' },
   },
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
-      <OrderedListItem>
-        Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een paspoort
-      </OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    children: (
+      <>
+        <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
+        <OrderedListItem>
+          Kinderen jonger dan 12 jaar hebben toestemming nodig bij de aanvraag van een paspoort
+        </OrderedListItem>
+        <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
@@ -2948,25 +2999,25 @@ export const OrderedListMarkerFontWeight: Story = {
     dir: 'ltr',
     viewport: { value: 'desktop' },
   },
+  // https://wetten.overheid.nl/jci1.3:c:BWBR0001840&hoofdstuk=1&artikel=2&z=2023-02-22&g=2023-02-22
   args: {
     style: {
       '--nl-ordered-list-marker-font-weight': 700,
-    },
+    } as CSSProperties,
+    children: (
+      <>
+        <OrderedListItem>De wet regelt wie Nederlander is.</OrderedListItem>
+        <OrderedListItem>De wet regelt de toelating en de uitzetting van vreemdelingen.</OrderedListItem>
+        <OrderedListItem>
+          Uitlevering kan slechts geschieden krachtens verdrag. Verdere voorschriften omtrent uitlevering worden bij de
+          wet gegeven.
+        </OrderedListItem>
+        <OrderedListItem>
+          Ieder heeft het recht het land te verlaten, behoudens in de gevallen, bij de wet bepaald.
+        </OrderedListItem>
+      </>
+    ),
   },
-  render: (args) => (
-    // https://wetten.overheid.nl/jci1.3:c:BWBR0001840&hoofdstuk=1&artikel=2&z=2023-02-22&g=2023-02-22
-    <OrderedList {...args}>
-      <OrderedListItem>De wet regelt wie Nederlander is.</OrderedListItem>
-      <OrderedListItem>De wet regelt de toelating en de uitzetting van vreemdelingen.</OrderedListItem>
-      <OrderedListItem>
-        Uitlevering kan slechts geschieden krachtens verdrag. Verdere voorschriften omtrent uitlevering worden bij de
-        wet gegeven.
-      </OrderedListItem>
-      <OrderedListItem>
-        Ieder heeft het recht het land te verlaten, behoudens in de gevallen, bij de wet bepaald.
-      </OrderedListItem>
-    </OrderedList>
-  ),
   parameters: {
     docs: {
       description: {
@@ -2984,25 +3035,25 @@ export const OrderedListCustomMarkerFontWeight: Story = {
     dir: 'ltr',
     viewport: { value: 'desktop' },
   },
+  // https://wetten.overheid.nl/jci1.3:c:BWBR0001840&hoofdstuk=1&artikel=2&z=2023-02-22&g=2023-02-22
   args: {
     style: {
       '--nl-ordered-list-marker-font-weight': 700,
-    },
+    } as CSSProperties,
+    children: (
+      <>
+        <OrderedListItem marker="1">De wet regelt wie Nederlander is.</OrderedListItem>
+        <OrderedListItem marker="2">De wet regelt de toelating en de uitzetting van vreemdelingen.</OrderedListItem>
+        <OrderedListItem marker="3">
+          Uitlevering kan slechts geschieden krachtens verdrag. Verdere voorschriften omtrent uitlevering worden bij de
+          wet gegeven.
+        </OrderedListItem>
+        <OrderedListItem marker="4">
+          Ieder heeft het recht het land te verlaten, behoudens in de gevallen, bij de wet bepaald.
+        </OrderedListItem>
+      </>
+    ),
   },
-  render: (args) => (
-    // https://wetten.overheid.nl/jci1.3:c:BWBR0001840&hoofdstuk=1&artikel=2&z=2023-02-22&g=2023-02-22
-    <OrderedList {...args}>
-      <OrderedListItem marker="1">De wet regelt wie Nederlander is.</OrderedListItem>
-      <OrderedListItem marker="2">De wet regelt de toelating en de uitzetting van vreemdelingen.</OrderedListItem>
-      <OrderedListItem marker="3">
-        Uitlevering kan slechts geschieden krachtens verdrag. Verdere voorschriften omtrent uitlevering worden bij de
-        wet gegeven.
-      </OrderedListItem>
-      <OrderedListItem marker="4">
-        Ieder heeft het recht het land te verlaten, behoudens in de gevallen, bij de wet bepaald.
-      </OrderedListItem>
-    </OrderedList>
-  ),
   parameters: {
     docs: {
       description: {
@@ -3016,20 +3067,21 @@ export const OrderedListCustomMarkerFontWeight: Story = {
 export const OrderedListLinkInItem: Story = {
   name: 'Ordered List met NL Link-componenten',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>
-        <Link href="https://example.com/afspraak">Maak een afspraak</Link>
-      </OrderedListItem>
-      <OrderedListItem>
-        <Link href="https://example.com/formulier">Vul het aanvraagformulier in</Link>
-      </OrderedListItem>
-      <OrderedListItem>
-        <Link href="https://example.com/ophalen">Haal je paspoort op</Link>
-      </OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    children: (
+      <>
+        <OrderedListItem>
+          <Link href="https://example.com/afspraak">Maak een afspraak</Link>
+        </OrderedListItem>
+        <OrderedListItem>
+          <Link href="https://example.com/formulier">Vul het aanvraagformulier in</Link>
+        </OrderedListItem>
+        <OrderedListItem>
+          <Link href="https://example.com/ophalen">Haal je paspoort op</Link>
+        </OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
@@ -3069,39 +3121,40 @@ export const OrderedListLinkInItem: Story = {
 export const OrderedListTableInItem: Story = {
   name: 'Ordered List met tabel',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>Kies het reisdocument dat je wilt aanvragen</OrderedListItem>
-      <OrderedListItem>
-        Controleer hoe lang het document geldig is:
-        <table>
-          <caption>Geldigheid van reisdocumenten</caption>
-          <thead>
-            <tr>
-              <th scope="col">Reisdocument</th>
-              <th scope="col">Geldig</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Paspoort, 18 jaar of ouder</th>
-              <td>10 jaar</td>
-            </tr>
-            <tr>
-              <th scope="row">Paspoort, jonger dan 18 jaar</th>
-              <td>5 jaar</td>
-            </tr>
-            <tr>
-              <th scope="row">Identiteitskaart, 18 jaar of ouder</th>
-              <td>10 jaar</td>
-            </tr>
-          </tbody>
-        </table>
-      </OrderedListItem>
-      <OrderedListItem>Maak een afspraak</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    children: (
+      <>
+        <OrderedListItem>Kies het reisdocument dat je wilt aanvragen</OrderedListItem>
+        <OrderedListItem>
+          Controleer hoe lang het document geldig is:
+          <table>
+            <caption>Geldigheid van reisdocumenten</caption>
+            <thead>
+              <tr>
+                <th scope="col">Reisdocument</th>
+                <th scope="col">Geldig</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Paspoort, 18 jaar of ouder</th>
+                <td>10 jaar</td>
+              </tr>
+              <tr>
+                <th scope="row">Paspoort, jonger dan 18 jaar</th>
+                <td>5 jaar</td>
+              </tr>
+              <tr>
+                <th scope="row">Identiteitskaart, 18 jaar of ouder</th>
+                <td>10 jaar</td>
+              </tr>
+            </tbody>
+          </table>
+        </OrderedListItem>
+        <OrderedListItem>Maak een afspraak</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: ['b306c549-a18d-4ab6-85a2-c4bbebbb9fab'],
     testResult: {
@@ -3203,14 +3256,17 @@ export const OrderedListReversedAndStart: Story = {
 export const OrderedListUpperCaseAlphabeticAndStart: Story = {
   name: 'Ordered List met HTML-attributen type="A" en start',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args} type="A" start={4}>
-      <OrderedListItem>Aanvraag indienen</OrderedListItem>
-      <OrderedListItem>Documenten uploaden</OrderedListItem>
-      <OrderedListItem>Bevestiging afwachten</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    type: 'A',
+    start: 4,
+    children: (
+      <>
+        <OrderedListItem>Aanvraag indienen</OrderedListItem>
+        <OrderedListItem>Documenten uploaden</OrderedListItem>
+        <OrderedListItem>Bevestiging afwachten</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
@@ -3257,14 +3313,18 @@ export const OrderedListUpperCaseAlphabeticAndStart: Story = {
 export const OrderedListLangArabicReversed: Story = {
   name: 'Ordered List met HTML-attributen lang="ar" en reversed',
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args} lang="ar" dir="rtl" reversed>
-      <OrderedListItem>تحميل المستندات</OrderedListItem>
-      <OrderedListItem>تقديم الطلب</OrderedListItem>
-      <OrderedListItem>انتظار التأكيد</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    lang: 'ar',
+    dir: 'rtl',
+    reversed: true,
+    children: (
+      <>
+        <OrderedListItem>تحميل المستندات</OrderedListItem>
+        <OrderedListItem>تقديم الطلب</OrderedListItem>
+        <OrderedListItem>انتظار التأكيد</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['fa9cd3f7-17e1-4cfb-8593-315a080af636'],
@@ -3312,14 +3372,15 @@ export const OrderedListCssResetFull: Story = {
   name: 'Ordered List met CSS reset op component en thema',
   decorators: [CandidateDisableCssDecorator],
   globals: { lang: 'nl', dir: 'ltr' },
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
-      <OrderedListItem>Je oude paspoort</OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    children: (
+      <>
+        <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
+        <OrderedListItem>Je oude paspoort</OrderedListItem>
+        <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
@@ -3424,14 +3485,15 @@ export const OrderedListNoCssVariables: Story = {
     dir: 'ltr',
     storyRootClassname: '',
   },
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
-      <OrderedListItem>Je oude paspoort</OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
-    </OrderedList>
-  ),
-  args: {},
+  args: {
+    children: (
+      <>
+        <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden</OrderedListItem>
+        <OrderedListItem>Je oude paspoort</OrderedListItem>
+        <OrderedListItem>Je afspraakbevestiging</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     testResult: {
       pass: [
