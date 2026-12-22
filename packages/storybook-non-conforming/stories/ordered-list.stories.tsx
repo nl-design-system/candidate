@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Fragment, isValidElement } from 'react';
 import componentMarkdown from '../../docs/ordered-list-docs/docs/component.md?raw';
 import {
   IconCircleNumber1Filled as ExampleIconStep1,
@@ -24,11 +25,19 @@ import { Icon } from '../../components-react/icon-react/src/icon';
 import acceptanceCriteria from '../../docs/button-docs/stories/acceptance-criteria';
 import commonAcceptanceCriteria from '@nl-design-system-candidate/storybook-shared/src/common-acceptance-criteria';
 
+// Stories pass their items as a fragment in `args.children`. Unwrap it, so "Show code" shows the items
+// directly inside `<OrderedList>` instead of inside `<React.Fragment key=".0">`.
+const unwrapFragment = (children: OrderedListProps['children']) =>
+  isValidElement<Pick<OrderedListProps, 'children'>>(children) && children.type === Fragment
+    ? children.props.children
+    : children;
+
 const meta = {
   argTypes: {
     // Vul aan door developer
   },
   component: OrderedList,
+  render: ({ children, ...args }: OrderedListProps) => <OrderedList {...args}>{unwrapFragment(children)}</OrderedList>,
   parameters: {
     acceptanceCriteriaList: [...acceptanceCriteria, ...commonAcceptanceCriteria],
     docs: {
@@ -54,7 +63,7 @@ const meta = {
     ],
   },
   title: 'Componenten/Ordered List',
-} satisfies Meta<typeof OrderedList>;
+} satisfies Meta<OrderedListProps>;
 
 export default meta;
 
@@ -243,13 +252,16 @@ De React-component zet \`role="list"\` automatisch; deze fout ontstaat alleen bi
 export const OrderedListTabIndex: Story = {
   globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met HTML-attribuut tabindex',
-  render: (args) => (
-    <OrderedList {...args} tabIndex={0}>
-      <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden.</OrderedListItem>
-      <OrderedListItem>Je oude paspoort.</OrderedListItem>
-      <OrderedListItem>Je afspraakbevestiging.</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    tabIndex: 0,
+    children: (
+      <>
+        <OrderedListItem>Paspoortfoto, niet ouder dan 6 maanden.</OrderedListItem>
+        <OrderedListItem>Je oude paspoort.</OrderedListItem>
+        <OrderedListItem>Je afspraakbevestiging.</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     docs: {
       description: {
@@ -267,16 +279,18 @@ Het probleem ontstaat omdat een niet-interactief element via het HTML-attribuut 
 export const OrderedListAriaPosSetSize: Story = {
   globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met HTML-attributen aria-posinset en aria-setsize',
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem aria-posinset={2} aria-setsize={5}>
-        Paspoortfoto, niet ouder dan 6 maanden.
-      </OrderedListItem>
-      <OrderedListItem aria-posinset={4} aria-setsize={5}>
-        Je oude paspoort.
-      </OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <OrderedListItem aria-posinset={2} aria-setsize={5}>
+          Paspoortfoto, niet ouder dan 6 maanden.
+        </OrderedListItem>
+        <OrderedListItem aria-posinset={4} aria-setsize={5}>
+          Je oude paspoort.
+        </OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     docs: {
       description: {
@@ -326,14 +340,16 @@ Het probleem ontstaat doordat de WAI-ARIA-attributen \`aria-posinset\` en \`aria
 export const OrderedListEmojiNoAlt: Story = {
   globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met Unicode emoji Custom Marker zonder toegankelijk alternatief',
-  render: (args) => (
-    <OrderedList {...args}>
-      {/* @ts-expect-error Fout met opzet: Custom Marker zonder markerLabel */}
-      <OrderedListItem marker="1️⃣">Verzamel documenten.</OrderedListItem>
-      {/* @ts-expect-error Fout met opzet: Custom Marker zonder markerLabel */}
-      <OrderedListItem marker="2️⃣">Plan een afspraak.</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        {/* @ts-expect-error Fout met opzet: Custom Marker zonder markerLabel */}
+        <OrderedListItem marker="1️⃣">Verzamel documenten.</OrderedListItem>
+        {/* @ts-expect-error Fout met opzet: Custom Marker zonder markerLabel */}
+        <OrderedListItem marker="2️⃣">Plan een afspraak.</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     docs: {
       description: {
@@ -384,12 +400,15 @@ Het probleem ontstaat omdat de emoji als marker is gebruikt zonder toegankelijke
 export const OrderedListEmojiAltInCssContent: Story = {
   globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met Unicode emoji Custom Marker via CSS-eigenschap content',
-  render: (args) => (
-    <OrderedList {...args} className="nl-ordered-list--example-emoji-marker">
-      <OrderedListItem>Verzamel documenten.</OrderedListItem>
-      <OrderedListItem>Plan een afspraak.</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    className: 'nl-ordered-list--example-emoji-marker',
+    children: (
+      <>
+        <OrderedListItem>Verzamel documenten.</OrderedListItem>
+        <OrderedListItem>Plan een afspraak.</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     docs: {
       description: {
@@ -462,12 +481,15 @@ De test is uitgevoerd op 19 mei 2026 met:
 export const OrderedListListStyleImage: Story = {
   globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met Custom Marker via CSS-eigenschap list-style-image en pseudo-element marker',
-  render: (args) => (
-    <OrderedList {...args} className="nl-ordered-list--example-image-marker">
-      <OrderedListItem>Verzamel documenten.</OrderedListItem>
-      <OrderedListItem>Plan een afspraak.</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    className: 'nl-ordered-list--example-image-marker',
+    children: (
+      <>
+        <OrderedListItem>Verzamel documenten.</OrderedListItem>
+        <OrderedListItem>Plan een afspraak.</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     docs: {
       description: {
@@ -518,12 +540,15 @@ Het probleem ontstaat omdat de marker via de CSS-eigenschap \`list-style-image\`
 export const OrderedListCounterContent: Story = {
   globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met Custom Marker via CSS-eigenschappen counter-reset en counter-increment in CSS-eigenschap content',
-  render: (args) => (
-    <OrderedList {...args} className="nl-ordered-list--example-counter-marker">
-      <OrderedListItem>Verzamel documenten.</OrderedListItem>
-      <OrderedListItem>Plan een afspraak.</OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    className: 'nl-ordered-list--example-counter-marker',
+    children: (
+      <>
+        <OrderedListItem>Verzamel documenten.</OrderedListItem>
+        <OrderedListItem>Plan een afspraak.</OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     docs: {
       description: {
@@ -575,30 +600,32 @@ Het probleem ontstaat omdat de tekst met de CSS-eigenschappen \`counter-reset\` 
 export const OrderedListSVGNotAccessible: Story = {
   globals: { lang: 'nl', dir: 'ltr' },
   name: "Fout: Ordered List met SVG's als leestekens zonder toegankelijke implementatie",
-  render: (args) => (
-    <OrderedList {...args}>
-      {/* @ts-expect-error Fout met opzet: Custom Marker zonder markerLabel */}
-      <OrderedListItem
-        marker={
-          <Icon>
-            <ExampleIconStep1 />
-          </Icon>
-        }
-      >
-        Verzamel documenten.
-      </OrderedListItem>
-      {/* @ts-expect-error Fout met opzet: Custom Marker zonder markerLabel */}
-      <OrderedListItem
-        marker={
-          <Icon>
-            <ExampleIconStep2 />
-          </Icon>
-        }
-      >
-        Maak een afspraak.
-      </OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        {/* @ts-expect-error Fout met opzet: Custom Marker zonder markerLabel */}
+        <OrderedListItem
+          marker={
+            <Icon>
+              <ExampleIconStep1 />
+            </Icon>
+          }
+        >
+          Verzamel documenten.
+        </OrderedListItem>
+        {/* @ts-expect-error Fout met opzet: Custom Marker zonder markerLabel */}
+        <OrderedListItem
+          marker={
+            <Icon>
+              <ExampleIconStep2 />
+            </Icon>
+          }
+        >
+          Maak een afspraak.
+        </OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       pass: ['e7c1c1b8-f6b2-41bb-83ce-998a54d78963'],
@@ -667,37 +694,39 @@ Als een lijst wel leestekens nodig heeft voor nummering, dan is het de bedoeling
 export const OrderedListInformativeIconBadAlt: Story = {
   globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met Custom Marker met informatief icoon met ontoegankelijk tekst-alternatief',
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem
-        marker={
-          <Icon role="img" aria-label="Nummer Eén Icoon.">
-            <ExampleIconStep1 />
-          </Icon>
-        }
-      >
-        Verzamel documenten.
-      </OrderedListItem>
-      <OrderedListItem
-        marker={
-          <Icon role="img" aria-label="Nummer Twee Icoon.">
-            <ExampleIconStep2 />
-          </Icon>
-        }
-      >
-        Maak een afspraak.
-      </OrderedListItem>
-      <OrderedListItem
-        marker={
-          <Icon role="img" aria-label="Nummer Drie Icoon.">
-            <ExampleIconStep3 />
-          </Icon>
-        }
-      >
-        Haal uw nieuwe paspoort op.
-      </OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <OrderedListItem
+          marker={
+            <Icon role="img" aria-label="Nummer Eén Icoon.">
+              <ExampleIconStep1 />
+            </Icon>
+          }
+        >
+          Verzamel documenten.
+        </OrderedListItem>
+        <OrderedListItem
+          marker={
+            <Icon role="img" aria-label="Nummer Twee Icoon.">
+              <ExampleIconStep2 />
+            </Icon>
+          }
+        >
+          Maak een afspraak.
+        </OrderedListItem>
+        <OrderedListItem
+          marker={
+            <Icon role="img" aria-label="Nummer Drie Icoon.">
+              <ExampleIconStep3 />
+            </Icon>
+          }
+        >
+          Haal uw nieuwe paspoort op.
+        </OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     docs: {
       description: {
@@ -718,40 +747,42 @@ Gebruik een standaard lijstmarker, of stel een toegankelijke alternatieve tekst 
 export const OrderedListInformativeIconBadCustomMakerLabel: Story = {
   globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List met Custom Marker met informatief icoon met ontoegankelijke Custom Marker Label',
-  render: (args) => (
-    <OrderedList {...args}>
-      <OrderedListItem
-        marker={
-          <Icon>
-            <ExampleIconStep1 />
-          </Icon>
-        }
-        markerLabel="Nummer Eén Icoon."
-      >
-        Verzamel documenten.
-      </OrderedListItem>
-      <OrderedListItem
-        marker={
-          <Icon>
-            <ExampleIconStep2 />
-          </Icon>
-        }
-        markerLabel="Nummer Twee Icoon."
-      >
-        Maak een afspraak.
-      </OrderedListItem>
-      <OrderedListItem
-        marker={
-          <Icon>
-            <ExampleIconStep3 />
-          </Icon>
-        }
-        markerLabel="Nummer Drie Icoon."
-      >
-        Haal uw nieuwe paspoort op.
-      </OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    children: (
+      <>
+        <OrderedListItem
+          marker={
+            <Icon>
+              <ExampleIconStep1 />
+            </Icon>
+          }
+          markerLabel="Nummer Eén Icoon."
+        >
+          Verzamel documenten.
+        </OrderedListItem>
+        <OrderedListItem
+          marker={
+            <Icon>
+              <ExampleIconStep2 />
+            </Icon>
+          }
+          markerLabel="Nummer Twee Icoon."
+        >
+          Maak een afspraak.
+        </OrderedListItem>
+        <OrderedListItem
+          marker={
+            <Icon>
+              <ExampleIconStep3 />
+            </Icon>
+          }
+          markerLabel="Nummer Drie Icoon."
+        >
+          Haal uw nieuwe paspoort op.
+        </OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     docs: {
       description: {
@@ -772,30 +803,33 @@ Gebruik een standaard lijstmarker, of stel een toegankelijke alternatieve tekst 
 export const OrderedListListStyleTypeEmptyString: Story = {
   globals: { lang: 'nl', dir: 'ltr' },
   name: 'Fout: Ordered List zonder `role="list"` en met `list-style-type: ""`',
-  render: (args) => (
-    <OrderedList role="" {...args}>
-      <OrderedListItem
-        marker={
-          <Icon role="img" aria-label="Stap 1.">
-            <ExampleIconStep1 />
-          </Icon>
-        }
-        style={{ listStyleType: '' }}
-      >
-        Verzamel documenten.
-      </OrderedListItem>
-      <OrderedListItem
-        marker={
-          <Icon role="img" aria-label="Stap 2.">
-            <ExampleIconStep2 />
-          </Icon>
-        }
-        style={{ listStyleType: '' }}
-      >
-        Maak een afspraak.
-      </OrderedListItem>
-    </OrderedList>
-  ),
+  args: {
+    role: '',
+    children: (
+      <>
+        <OrderedListItem
+          marker={
+            <Icon role="img" aria-label="Stap 1.">
+              <ExampleIconStep1 />
+            </Icon>
+          }
+          style={{ listStyleType: '' }}
+        >
+          Verzamel documenten.
+        </OrderedListItem>
+        <OrderedListItem
+          marker={
+            <Icon role="img" aria-label="Stap 2.">
+              <ExampleIconStep2 />
+            </Icon>
+          }
+          style={{ listStyleType: '' }}
+        >
+          Maak een afspraak.
+        </OrderedListItem>
+      </>
+    ),
+  },
   parameters: {
     acceptanceCriteriaResult: {
       fail: ['ece8f667-c222-47ee-acb2-a1e85a19df90'],
