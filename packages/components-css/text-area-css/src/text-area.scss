@@ -6,16 +6,34 @@
   @include mixin.nl-text-area;
 }
 
+.nl-text-area:where(:not([hidden])) {
+  @include mixin.nl-text-area--visible;
+}
+
+.nl-text-area:where(:not([cols])) {
+  @include mixin.nl-text-area--stretch;
+}
+
 .nl-text-area::placeholder,
 .nl-text-area__placeholder {
   @include mixin.nl-text-area__placeholder;
 }
 
+@media screen and (forced-colors: active) {
+  .nl-text-area__placeholder {
+    @include mixin.nl-text-area__placeholder--forced-colors;
+  }
+}
+
 /* No hover style on fields that can't be changed, or in Forced Colors mode, where it would shift the layout. */
-@media (forced-colors: none) {
-  .nl-text-area:where(:hover:not(:disabled, [readonly], .nl-text-area--disabled, .nl-text-area--read-only)) {
+@media (hover: hover) and (forced-colors: none) {
+  .nl-text-area:where(:hover:not(:disabled, textarea:read-only, .nl-text-area--disabled, .nl-text-area--read-only)) {
     @include mixin.nl-text-area--hover;
   }
+}
+
+.nl-text-area:where(:active) {
+  @include mixin.nl-text-area--active;
 }
 
 .nl-text-area:where(:focus-visible) {
@@ -27,7 +45,7 @@
 }
 
 .nl-text-area--read-only,
-.nl-text-area:where([readonly]) {
+.nl-text-area:where(textarea:read-only) {
   @include mixin.nl-text-area--read-only;
 }
 

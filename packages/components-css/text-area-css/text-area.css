@@ -1,0 +1,98 @@
+.nl-text-area {
+  --_nl-text-area-border-color: var(--nl-text-area-border-color);
+  --_nl-text-area-border-width: var(--nl-text-area-border-width);
+
+  background-color: var(--nl-text-area-background-color, Field);
+  block-size: initial;
+  border-color: var(--_nl-text-area-border-color, currentColor);
+  border-radius: var(--nl-text-area-border-radius);
+  border-style: solid;
+  border-width: var(--nl-text-area-border-width, 1px);
+  box-shadow:
+    inset 0 0 0 calc(var(--_nl-text-area-border-width) - var(--nl-text-area-border-width))
+      var(--_nl-text-area-border-color),
+    var(--nl-text-area-box-shadow);
+  box-sizing: border-box;
+  color: var(--nl-text-area-color, FieldText);
+  font-family: var(--nl-text-area-font-family);
+  font-feature-settings: inherit;
+  font-size: var(--nl-text-area-font-size, inherit);
+  font-weight: var(--nl-text-area-font-weight);
+  letter-spacing: inherit;
+  line-height: var(--nl-text-area-line-height, inherit);
+  max-inline-size: min(var(--nl-text-area-max-inline-size, 100%), 100%);
+  min-block-size: max(var(--nl-text-area-min-block-size, 44px), 24px);
+  min-inline-size: max(min(var(--nl-text-area-min-inline-size, 44px), 100%), 24px);
+  padding-block-end: var(--nl-text-area-padding-block-end);
+  padding-block-start: var(--nl-text-area-padding-block-start);
+  padding-inline-end: var(--nl-text-area-padding-inline-end, 1ch);
+  padding-inline-start: var(--nl-text-area-padding-inline-start, 1ch);
+  text-align: start;
+  text-rendering: inherit;
+  -moz-text-size-adjust: inherit;
+  -webkit-text-size-adjust: inherit;
+  text-size-adjust: inherit;
+  touch-action: manipulation;
+  word-spacing: inherit;
+}
+.nl-text-input:where(:not([hidden])) {
+  display: inline-block;
+}
+.nl-text-input:where(:not([cols])) {
+  inline-size: max(100%, 24px);
+}
+.nl-text-area::placeholder,
+.nl-text-area__placeholder {
+  color: var(--nl-text-area-placeholder-color, GrayText);
+  opacity: 100%;
+}
+@media screen and (forced-colors: active) {
+  .nl-text-area__placeholder {
+    color: GrayText;
+  }
+}
+@media (hover: hover) and (forced-colors: none) {
+  .nl-text-area:where(:hover:not(:disabled, :read-only, .nl-text-area--disabled, .nl-text-area--read-only)) {
+    --_nl-text-area-border-width: var(--nl-text-area-hover-border-width);
+  }
+}
+.nl-text-area:where(:focus-visible) {
+  --_nl-text-area-border-color: var(--nl-text-area-focus-border-color);
+  --_nl-text-area-border-width: var(--nl-text-area-focus-border-width);
+
+  background-color: var(--nl-text-area-focus-background-color, Field);
+  color: var(--nl-text-area-focus-color, FieldText);
+}
+.nl-text-area--invalid {
+  --_nl-text-area-border-color: var(--nl-text-area-invalid-border-color);
+  --_nl-text-area-border-width: var(--nl-text-area-invalid-border-width);
+
+  background-color: var(--nl-text-area-invalid-background-color, Field);
+  color: var(--nl-text-area-invalid-color, FieldText);
+}
+.nl-text-area--read-only,
+.nl-text-area:where(:read-only) {
+  --_nl-text-area-border-color: var(--nl-text-area-read-only-border-color);
+
+  background-color: var(--nl-text-area-read-only-background-color, Field);
+  color: var(--nl-text-area-read-only-color, FieldText);
+}
+.nl-text-area--disabled,
+.nl-text-area:where(:disabled) {
+  --_nl-text-area-border-color: var(--nl-text-area-disabled-border-color);
+  --_nl-text-area-border-width: var(--nl-text-area-border-width);
+
+  background-color: var(--nl-text-area-disabled-background-color, Field);
+  color: var(--nl-text-area-disabled-color, FieldText);
+  cursor: not-allowed;
+}
+@media screen and (forced-colors: active) {
+  .nl-text-area {
+    border-width: max(var(--_nl-text-area-border-width), 1px);
+  }
+  .nl-text-area--disabled,
+  .nl-text-area:where(:disabled) {
+    border-color: GrayText !important;
+    color: FieldText !important;
+  }
+} /*# sourceMappingURL=text-area.css.map */
