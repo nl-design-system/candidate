@@ -1,87 +1,168 @@
+@mixin reset-placeholder {
+  /* Firefox lowers the `::placeholder` opacity by default, revert that effect to avoid color contrast issues. */
+  opacity: 100%;
+}
+
+/**
+ * Explicitly inherit certain typography settings, for HTML-elements that would ignore
+ * the typography defined in a parent element.
+ *
+ * HTML-elements with native rendering don't inherit these properties as regular elements such as `div` and `span` do.
+ *
+ * Examples of such elements are:
+ *
+ * - `button`
+ * - `input`
+ * - `select`
+ * - `textarea`
+ *
+ * Enabling `inherit` behavior for `letter-spacing` and `word-spacing` helps to make
+ * the text spacing configurable for WCAG SC 1.4.12, even when the `<input>` element
+ * is inside the Shadow DOM.
+ *
+ * The `* { letter-spacing: 0.12em; word-spacing: 0.16em; }` user stylesheet that is typically
+ * used for testing, would otherwise only affect Text Input in light DOM.
+ */
+@mixin inherit-typography {
+  font-feature-settings: inherit;
+  letter-spacing: inherit;
+  text-rendering: inherit;
+  -moz-text-size-adjust: inherit;
+  -webkit-text-size-adjust: inherit;
+  text-size-adjust: inherit;
+  word-spacing: inherit;
+}
+
 @mixin nl-text-area {
+  /*
+   * TODO: Replace `text-wrap: stable` shorthand property with `text-wrap-mode: stable` when
+   * `text-wrap-mode` has baseline support.
+   */
   --_nl-text-area-border-color: var(--nl-text-area-border-color);
   --_nl-text-area-border-width: var(--nl-text-area-border-width);
 
-  background-color: var(--nl-text-area-background-color);
-  border-color: var(--_nl-text-area-border-color);
+  @include inherit-typography;
+
+  /* Ensure the "tap highlight color" is kept at user agent defaults
+   * unless the design token for active background color is configured.
+   * The assumption is that the active.background-color is chosen carefully
+   * to maintain a clear visual indication of which component is activated.
+   *
+   * When `--nl-text-area-active-background-color` is configured, use
+   * `-webkit-tap-highlight-color: transparent`, otherwise
+   * use a value that is effectively `-webkit-tap-highlight-color: transparent`.
+   */
+  --_nl-text-area-tap-highlight-color: color-mix(
+    in oklab,
+    oklab(100% 0 0 / 0%) 100%,
+    var(--nl-text-area-active-background-color) 0%
+  );
+
+  background-color: var(--nl-text-area-background-color, Field);
+  block-size: initial; /* harden */
+  border-color: var(--_nl-text-area-border-color, currentColor);
   border-radius: var(--nl-text-area-border-radius);
   border-style: solid;
-  border-width: var(--nl-text-area-border-width);
-  box-shadow: inset 0 0 0 calc(var(--_nl-text-area-border-width) - var(--nl-text-area-border-width))
-    var(--_nl-text-area-border-color);
+  border-width: var(--nl-text-area-border-width, 1px);
+  box-shadow:
+    inset 0 0 0 calc(var(--_nl-text-area-border-width) - var(--nl-text-area-border-width))
+      var(--_nl-text-area-border-color),
+    var(--nl-text-area-box-shadow, 0 0 0 transparent);
   box-sizing: border-box;
-  color: var(--nl-text-area-color);
+  color: var(--nl-text-area-color, FieldText);
   font-family: var(--nl-text-area-font-family);
-  font-size: var(--nl-text-area-font-size);
+  font-size: var(--nl-text-area-font-size, inherit);
   font-weight: var(--nl-text-area-font-weight);
-  line-height: var(--nl-text-area-line-height);
+  line-height: var(--nl-text-area-line-height, inherit);
 
   /* Don't overflow the container on a small screen. */
   max-inline-size: min(var(--nl-text-area-max-inline-size, 100%), 100%);
-  min-block-size: var(--nl-text-area-min-block-size);
+  min-block-size: max(var(--nl-text-area-min-block-size, 44px), 24px);
+  min-inline-size: max(min(var(--nl-text-area-min-inline-size, 44px), 100%), 24px);
   padding-block-end: var(--nl-text-area-padding-block-end);
   padding-block-start: var(--nl-text-area-padding-block-start);
-  padding-inline-end: var(--nl-text-area-padding-inline-end);
-  padding-inline-start: var(--nl-text-area-padding-inline-start);
+  padding-inline-end: var(--nl-text-area-padding-inline-end, 1ch);
+  padding-inline-start: var(--nl-text-area-padding-inline-start, 1ch);
+  -webkit-tap-highlight-color: var(--_nl-text-area-tap-highlight-color, inherit);
+  text-align: start;
+  text-wrap: stable;
+  touch-action: manipulation;
 }
 
 /* Forced Colors mode removes `box-shadow`: use a real border, so the invalid state doesn't rely on color only. */
 @mixin nl-text-area--forced-colors {
-  border-width: var(--_nl-text-area-border-width);
+  border-width: max(var(--_nl-text-area-border-width), 1px);
+}
+
+@mixin nl-text-area--stretch {
+  inline-size: max(100%, 24px);
+}
+
+@mixin nl-text-area--visible {
+  display: inline-block;
 }
 
 @mixin nl-text-area__placeholder {
-  color: var(--nl-text-area-placeholder-color);
+  color: var(--nl-text-area-placeholder-color, GrayText);
 
-  /* Firefox lowers the placeholder opacity by default, revert that effect to avoid color contrast issues. */
-  opacity: 100%;
+  @include reset-placeholder;
+}
+
+@mixin nl-text-area__placeholder--forced-colors {
+  color: GrayText;
 }
 
 /* Do not use this state when the component is not interactive, for example when it is disabled or readonly. */
 @mixin nl-text-area--hover {
   --_nl-text-area-border-width: var(--nl-text-area-hover-border-width);
+
+  background-color: var(--nl-text-area-hover-background-color, Field);
+  color: var(--nl-text-area-hover-color, FieldText);
 }
 
-/*
- * The `focus-border-*` tokens style the focus ring, the border itself doesn't change: a solid border next to the
- * dashed ring would hide the dashes.
- */
+@mixin nl-text-area--active {
+  --_nl-text-area-border-color: var(--nl-text-area-active-border-color);
+  --_nl-text-area-border-width: var(--nl-text-area-active-border-width);
+
+  background-color: var(--nl-text-area-active-background-color, Field);
+  color: var(--nl-text-area-active-color, FieldText);
+}
+
 @mixin nl-text-area--focus-visible {
-  background-color: var(--nl-text-area-focus-background-color);
-  color: var(--nl-text-area-focus-color);
-  outline-color: var(--nl-text-area-focus-border-color);
-  outline-offset: 0;
-  outline-style: dashed;
-  outline-width: var(--nl-text-area-focus-border-width);
+  --_nl-text-area-border-color: var(--nl-text-area-focus-border-color);
+  --_nl-text-area-border-width: var(--nl-text-area-focus-border-width);
+
+  background-color: var(--nl-text-area-focus-background-color, Field);
+  color: var(--nl-text-area-focus-color, FieldText);
 }
 
 @mixin nl-text-area--invalid {
   --_nl-text-area-border-color: var(--nl-text-area-invalid-border-color);
   --_nl-text-area-border-width: var(--nl-text-area-invalid-border-width);
 
-  background-color: var(--nl-text-area-invalid-background-color);
-  color: var(--nl-text-area-invalid-color);
+  background-color: var(--nl-text-area-invalid-background-color, Field);
+  color: var(--nl-text-area-invalid-color, FieldText);
 }
 
 @mixin nl-text-area--read-only {
   --_nl-text-area-border-color: var(--nl-text-area-read-only-border-color);
 
-  background-color: var(--nl-text-area-read-only-background-color);
-  color: var(--nl-text-area-read-only-color);
+  background-color: var(--nl-text-area-read-only-background-color, Field);
+  color: var(--nl-text-area-read-only-color, FieldText);
 }
 
 /* Resets the border width, in case `--invalid` is also set. */
 @mixin nl-text-area--disabled {
-  --_nl-text-area-border-color: var(--nl-text-area-disabled-border-color);
+  --_nl-text-area-border-color: var(--nl-text-area-disabled-border-color, GrayText);
   --_nl-text-area-border-width: var(--nl-text-area-border-width);
 
-  background-color: var(--nl-text-area-disabled-background-color);
-  color: var(--nl-text-area-disabled-color);
+  background-color: var(--nl-text-area-disabled-background-color, Field);
+  color: var(--nl-text-area-disabled-color, FieldText);
   cursor: not-allowed;
 }
 
 /* Forcefully apply CSS system-color values using `!important`. */
 @mixin nl-text-area--forced-colors-disabled {
   border-color: GrayText !important;
-  color: GrayText !important;
+  color: FieldText !important;
 }

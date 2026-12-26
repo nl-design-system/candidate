@@ -6,11 +6,19 @@
     @include mixin.nl-text-area;
   }
 
+  textarea:where(:not([cols])) {
+    @include mixin.nl-text-area--stretch;
+  }
+
+  textarea:where(:not([hidden])) {
+    @include mixin.nl-text-area--visible;
+  }
+
   textarea::placeholder {
     @include mixin.nl-text-area__placeholder;
   }
 
-  @media (forced-colors: none) {
+  @media (hover: hover) and (forced-colors: none) {
     textarea:where(:hover:not(:disabled, :read-only)) {
       @include mixin.nl-text-area--hover;
     }
