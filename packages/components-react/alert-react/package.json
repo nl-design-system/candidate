@@ -1,7 +1,7 @@
 {
   "name": "@nl-design-system-candidate/alert-react",
   "version": "0.0.0",
-  "description": "React implementation of the NL Design System Alert component",
+  "description": "React implementatie voor de Alert component",
   "license": "EUPL-1.2",
   "homepage": "https://github.com/nl-design-system/candidate/tree/main/packages/components-react/alert-react#readme",
   "bugs": {
