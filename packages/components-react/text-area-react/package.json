@@ -1,7 +1,7 @@
 {
   "name": "@nl-design-system-candidate/text-area-react",
   "version": "1.0.0",
-  "description": "React implementation of the NL Design System Text Area component",
+  "description": "React implementatie voor de Text Area component",
   "license": "EUPL-1.2",
   "homepage": "https://github.com/nl-design-system/candidate/tree/main/packages/components-react/text-area-react#readme",
   "bugs": {

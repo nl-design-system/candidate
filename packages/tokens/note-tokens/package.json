@@ -1,7 +1,7 @@
 {
   "name": "@nl-design-system-candidate/note-tokens",
   "version": "0.0.0",
-  "description": "Design tokens of the NL Design System Note component",
+  "description": "React implementatie voor de Note component",
   "license": "EUPL-1.2",
   "homepage": "https://github.com/nl-design-system/candidate/tree/main/packages/tokens/note-tokens#readme",
   "bugs": {

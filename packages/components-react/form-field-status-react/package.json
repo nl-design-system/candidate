@@ -1,7 +1,7 @@
 {
   "name": "@nl-design-system-candidate/form-field-status-react",
   "version": "0.0.0",
-  "description": "React implementation of the NL Design System Form Field Status component",
+  "description": "React implementatie voor de Form Field Status component",
   "license": "EUPL-1.2",
   "homepage": "https://github.com/nl-design-system/candidate/tree/main/packages/components-react/form-field-status-react#readme",
   "bugs": {
