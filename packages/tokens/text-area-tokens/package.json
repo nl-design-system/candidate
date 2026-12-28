@@ -1,6 +1,6 @@
 {
   "name": "@nl-design-system-candidate/text-area-tokens",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Design tokens of the NL Design System Text Area component",
   "license": "EUPL-1.2",
   "homepage": "https://github.com/nl-design-system/candidate/tree/main/packages/tokens/text-area-tokens#readme",
