@@ -31,6 +31,6 @@
 }
 
 /* No hover style in Forced Colors mode, see `text-input.scss`. */
-.nl-text-input--test-forced-colors:where(:hover, .nl-text-input--hover-test):not(.nl-text-input--invalid) {
+.nl-text-input--test-forced-colors:where(:hover, .nl-text-input--test-hover):not(.nl-text-input--invalid) {
   --_nl-text-input-border-width: var(--nl-text-input-border-width);
 }
