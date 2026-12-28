@@ -5,9 +5,9 @@
  */
 
 /* Like `:hover` in `text-area.scss`: no hover style on fields that can't be changed, or that are invalid. */
-.nl-text-area.nl-text-area--hover-test:not(
+.nl-text-area.nl-text-area--test-hover:not(
     :disabled,
-    [readonly],
+    textarea:read-only,
     .nl-text-area--disabled,
     .nl-text-area--read-only,
     .nl-text-area--invalid
@@ -15,20 +15,20 @@
   @include mixin.nl-text-area--hover;
 }
 
-.nl-text-area.nl-text-area--focus-visible-test {
+.nl-text-area.nl-text-area--test-focus-visible {
   @include mixin.nl-text-area--focus-visible;
 }
 
 /* Forced colors */
-.nl-text-area.nl-text-area--forced-colors-test {
+.nl-text-area.nl-text-area--test-forced-colors {
   @include mixin.nl-text-area--forced-colors;
 }
 
-.nl-text-area.nl-text-area--forced-colors-test:where(:disabled, .nl-text-area--disabled) {
+.nl-text-area.nl-text-area--test-forced-colors:where(:disabled, .nl-text-area--disabled) {
   @include mixin.nl-text-area--forced-colors-disabled;
 }
 
 /* No hover style in Forced Colors mode, see `text-area.scss`. */
-.nl-text-area.nl-text-area--forced-colors-test:where(:hover, .nl-text-area--hover-test):not(.nl-text-area--invalid) {
+.nl-text-area.nl-text-area--test-forced-colors:where(:hover, .nl-text-area--test-hover):not(.nl-text-area--invalid) {
   --_nl-text-area-border-width: var(--nl-text-area-border-width);
 }

@@ -715,7 +715,7 @@ export const TextAreaHover: Story = {
         <label htmlFor="d753f2dd-6e0c-4a3f-9470-cb102dd7c2bb">Bericht</label>
       </div>
       <div>
-        <TextArea id="d753f2dd-6e0c-4a3f-9470-cb102dd7c2bb" className="nl-text-area--hover-test" />
+        <TextArea id="d753f2dd-6e0c-4a3f-9470-cb102dd7c2bb" className="nl-text-area--test-hover" />
       </div>
     </>
   ),
@@ -776,7 +776,7 @@ export const TextAreaFocusVisible: Story = {
         <label htmlFor="0bd667ec-ce55-45f3-a547-648a3d36bad6">Bericht</label>
       </div>
       <div>
-        <TextArea id="0bd667ec-ce55-45f3-a547-648a3d36bad6" className="nl-text-area--focus-visible-test" />
+        <TextArea id="0bd667ec-ce55-45f3-a547-648a3d36bad6" className="nl-text-area--test-focus-visible" />
       </div>
     </>
   ),
@@ -840,7 +840,7 @@ export const TextAreaFocusVisibleAndHover: Story = {
       <div>
         <TextArea
           id="cc3ca77a-7a33-4c1e-bd68-fcb6b589e13e"
-          className="nl-text-area--focus-visible-test nl-text-area--hover-test"
+          className="nl-text-area--test-focus-visible nl-text-area--test-hover"
           defaultValue="Ik heb een vraag over mijn aanvraag."
         />
       </div>
