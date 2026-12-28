@@ -27,7 +27,6 @@
     "url": "git@github.com:nl-design-system/candidate.git",
     "directory": "packages/components-css/text-area-css"
   },
-  "private": true,
   "publishConfig": {
     "access": "public",
     "provenance": true
