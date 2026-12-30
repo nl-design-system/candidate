@@ -1,6 +1,5 @@
 @use "../vanilla/mixin";
 
-.nl-html--all,
-.nl-html--text-area {
+:is(.nl-html--all, .nl-html--text-area) {
   @include mixin.nl-html--text-area;
 }
